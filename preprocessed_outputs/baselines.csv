@@ -1,0 +1,10 @@
+set,baseline,MAE,RMSE,MAPE_%(y>100)
+val,persistence (y=lag_0),489.4,717.0,23.8
+val,same hour last week,193.6,421.0,8.5
+val,historical avg (train weekday-hour median),188.0,370.5,8.4
+test,persistence (y=lag_0),452.6,666.4,23.5
+test,same hour last week,339.9,692.1,16.1
+test,historical avg (train weekday-hour median),318.0,626.6,15.8
+test_holdout_sensors,persistence (y=lag_0),429.6,653.7,24.1
+test_holdout_sensors,same hour last week,356.8,717.5,19.1
+test_holdout_sensors,historical avg (train weekday-hour median),371.7,723.3,22.3
