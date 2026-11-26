@@ -167,3 +167,48 @@ All numbers below were computed or verified on the current preprocessed files.
 
 ## 16. Environment
 Python 3.14 · pandas 3.1.1 · pyarrow 26.0.1 · numpy 2.5.5 · matplotlib 3.11.2 (model libraries: see MODELS_GUIDE.md)
+
+---
+
+## 17. Model Benchmarking Results (from `model_results.csv`, `02_models.ipynb`)
+| Model | Val MAE / RMSE / MAPE% | Test MAE / RMSE / MAPE% | Holdout Test MAE / RMSE / MAPE% | Train Time (s) |
+|---|---|---|---|---|
+| PCA + LinearRegression (95% var) | 253.8 / 385.8 / 13.4 | 256.1 / 389.1 / 14.5 | 256.2 / 391.0 / 16.3 | 0.7 |
+| Decision Tree (depth=16) | 156.4 / 269.5 / 6.8 | 204.6 / 350.5 / 9.7 | 218.3 / 374.8 / 12.1 | 10.9 |
+| Random Forest | 123.4 / 218.4 / 5.3 | 156.9 / 265.8 / 7.4 | 173.8 / 292.8 / 9.6 | 110.1 |
+| HistGradientBoosting (sklearn) | 129.9 / 218.1 / 5.8 | 160.7 / 263.9 / 7.7 | 171.5 / 282.7 / 9.6 | 29.5 |
+| LightGBM | 118.6 / 203.8 / 5.2 | 145.1 / 245.6 / 6.7 | **163.6 / 277.3 / 8.9** | 30.2 |
+| **XGBoost** | **117.0 / 203.5 / 5.0** | **143.0 / 245.6 / 6.5** | 166.5 / 284.6 / 8.9 | 47.9 |
+
+- **XGBoost** and **LightGBM** cut Test MAE by ~55% vs the best baseline (Historical Avg MAE 318.0 -> 143.0 / 145.1).
+- **LightGBM** generalises slightly better to unseen holdout sensors (163.6 vs 166.5 MAE).
+
+## 18. Section 3.3 Analyses (A–F, `preprocessed_outputs/analysis_and_visualization/03_analyses.ipynb`)
+- **A. Feature Analysis & Ablation (`analysis_A_ablation.csv`, `figures/analysis_A_ablation.png`):**
+  - Leave-one-group-out on LightGBM (Full Test MAE 150.0, Holdout Test MAE 166.0):
+  - Removing **calendar** hurts Test most (+14.7 MAE -> 164.7), followed by **recent_lags** (+7.1 -> 157.1) and **static** (+5.3 -> 155.3).
+  - On **holdout sensors**, **recent_lags** hurts most (+17.2 -> 183.2), then **calendar** (+16.0 -> 182.0) and **seasonal_lags** (+10.9 -> 176.9).
+  - Removing `seasonal_lags` slightly lowered Test MAE (150.0 -> 146.2) because `lag_week` carries Thanksgiving/Christmas anomalies into the next week, though it hurt Val (121.9 -> 132.2) and Holdout (166.0 -> 176.9).
+  - Full 31-feature LightGBM (145.1 Test MAE) vastly outperforms linear PCA (95% var, 256.1 MAE), showing non-linear interactions matter.
+- **B. Traffic Pattern & Prediction Visualization (`figures/analysis_B_actual_vs_pred.png`, `figures/analysis_B_profiles.png`):**
+  - Actual vs predicted plots for AM-peak and PM-peak sensors across Normal Week vs Thanksgiving Week (Nov 18 – Dec 1) and Weekday vs Weekend hourly profiles.
+  - XGBoost/LightGBM track sharp morning/afternoon peaks closely; Decision Tree is noisier and PCA+LR under-predicts peaks.
+- **C. Model Efficiency (`analysis_C_efficiency.csv`, `figures/analysis_C_efficiency.png`):**
+  - PCA+LR: 0.7s train, 0.132s batch (146k rows), 5.80 ms/row, 0.01 MB.
+  - Decision Tree: 10.9s train, 0.055s batch, 1.00 ms/row, 1.05 MB.
+  - HistGradientBoosting: 29.5s train, 3.456s batch, 65.90 ms/row, 3.60 MB.
+  - LightGBM: 30.2s train, 15.493s batch, 8.98 ms/row, 15.74 MB.
+  - XGBoost: 47.9s train, 4.601s batch, 11.27 ms/row, 42.77 MB.
+  - Random Forest: 110.1s train, >100 MB (exceeded GitHub file limit). LightGBM/XGBoost dominate RF on both accuracy and size; LightGBM (15.7 MB, 9 ms/row) is ideal for real-time UI.
+- **D. Robustness & Sensitivity (`analysis_D_robustness.csv`, `figures/analysis_D_robustness.png`):**
+  - **Sensor noise (5% / 10% / 20% Gaussian on lags/rolling):** XGBoost degrades smoothly (143.0 -> 163.7 -> 210.1 -> 326.2 MAE); PCA+LR degrades severely (256.1 -> 623.4 MAE at 20%).
+  - **Sensor dropout (10% / 25% / 50% `lag_0` & `nbr_0` fallback to `lag_1`):** XGBoost MAE rises to 167.5 / 202.6 / 264.5.
+  - **Reduced training history (25% / 50% / 75% / 100%):** LightGBM Test MAE improves from 166.1 (25%) -> 158.9 (50%) -> 158.3 (75%) -> 149.7 (100%).
+- **E. Error Analysis (`analysis_E_error_breakdown.csv`, `analysis_E_sensor_errors.csv`, `figures/analysis_E_error_analysis.png`):**
+  - **Time of day (XGBoost Test MAE):** PM Peak 14–18 (211.0) > AM Peak 06–09 (188.5) > Midday 10–13 (151.3) > Off-Peak/Night 19–05 (92.6, though MAPE 7.9% due to low night flow).
+  - **Day type (XGBoost Test MAE / MAPE%):** Holiday (188.9 / 13.1%) > Weekday (155.2 / 6.4%) > Weekend (108.4 / 5.6%).
+  - **Worst sensors (XGBoost MAE):** `1123114` (I15-N, 432.7), `1116105` (SR163-S, 329.7).
+- **F. Interpretability & Explainability (`analysis_F_importance.csv`, `figures/analysis_F_interpretability.png`):**
+  - **Top Mean |TreeSHAP| (LightGBM, veh/h):** `lag_week` (935.7), `lag_0` (662.8), `lag_day` (115.5), `diff_1` (110.2), `hour` (67.7), `hour_cos` (67.4), `roll_mean_24` (55.5), `dow` (35.8), `nbr_0` (31.3), `nbr_1` (29.0).
+  - **Top Permutation Importance (MAE increase):** `lag_0` (+1200.4), `lag_week` (+202.1), `lag_day` (+101.0), `diff_1` (+88.6), `hour` (+65.1).
+  - Physically plausible: next-hour flow is governed by current flow (`lag_0`), weekly/daily periodicity, current ramp (`diff_1`), time of day, and upstream/downstream neighbours (`nbr_0`, `nbr_1`).
