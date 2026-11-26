@@ -62,15 +62,19 @@ Simple prediction rules that every model must beat (test set, vehicles/hour):
 - A shared scoring file (`evaluation.py`) makes sure all models are measured the same way.
 
 ## Next steps
-- Train and compare models: PCA, Decision Tree, Random Forest and boosting methods.
-- Analyse the results (where the models do well or badly, and which features matter).
-- Build a user interface to view predictions.
+- [x] Train and compare models: PCA, Decision Tree, Random Forest and boosting methods (`02_models.ipynb`, `model_results.csv` — XGBoost Test MAE 143.0, LightGBM 145.1, Random Forest 156.9, HGB 160.7, DT 204.6, PCA+LR 256.1).
+- [x] Analyse the results — all 6 Section 3.3 analyses A–F completed (`preprocessed_outputs/analysis_and_visualization/`).
+- [ ] Build a user interface to view predictions (Het).
+- [ ] Final PDF report & README.
 
 ## Files
 | File / folder | What it is |
 |---|---|
 | `traffic_eda_preprocessing_sd.ipynb` | Cleaning, sensor selection and feature creation |
 | `preprocessed_outputs/01_eda.ipynb` | Data exploration and checks |
+| `preprocessed_outputs/02_models.ipynb` | Model training, tuning & benchmarking |
+| `preprocessed_outputs/model_results.csv` | Consolidated model + baseline metrics |
+| `preprocessed_outputs/analysis_and_visualization/` | All 6 Section 3.3 analyses (`03_analyses.ipynb`, CSVs, and `figures/`) |
 | `preprocessed_outputs/features_*.parquet` | Model-ready data: training, validation, test and holdout sensors |
 | `preprocessed_outputs/flow_hourly_clean.parquet` | Hourly flow, real readings only |
 | `preprocessed_outputs/flow_hourly_filled.parquet` | Hourly flow with gaps filled |
