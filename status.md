@@ -62,10 +62,14 @@ Simple prediction rules that every model must beat (test set, vehicles/hour):
 - A shared scoring file (`evaluation.py`) makes sure all models are measured the same way.
 
 ## Next steps
-- [x] Train and compare models: PCA, Decision Tree, Random Forest and boosting methods (`02_models.ipynb`, `model_results.csv` — XGBoost Test MAE 143.0, LightGBM 145.1, Random Forest 156.9, HGB 160.7, DT 204.6, PCA+LR 256.1).
-- [x] Analyse the results — all 6 Section 3.3 analyses A–F completed (`preprocessed_outputs/analysis_and_visualization/`).
-- [ ] Build a user interface to view predictions (Het).
-- [ ] Final PDF report & README.
+- [x] Train and compare models (`02_models.ipynb`, `model_results.csv`), all tuned on validation only.
+  Test MAE: LightGBM 142.9, HGB 143.4, XGBoost 143.4 (tied), Random Forest 158.6 (shipped, 85 MB; val-best 157.7 at 134 MB),
+  Decision Tree 204.6, PCA + Linear Regression 253.1. Best baseline 318.0 → **−55%**, better on 100/100 test and 20/20 unseen sensors.
+  Consistency: day-level bootstrap CIs, per-sensor win rates, seed spread (see `PROJECT_NOTES.md` §17).
+- [x] Analyses A–F (`preprocessed_outputs/analysis_and_visualization/03_analyses.ipynb`), with written interpretations.
+- [x] README and pinned `requirements.txt`.
+- [ ] Build a user interface to view predictions (Het) — use `model_lightgbm.joblib`; install `requirements.txt` first.
+- [ ] Final PDF report.
 
 ## Files
 | File / folder | What it is |
@@ -74,12 +78,15 @@ Simple prediction rules that every model must beat (test set, vehicles/hour):
 | `preprocessed_outputs/01_eda.ipynb` | Data exploration and checks |
 | `preprocessed_outputs/02_models.ipynb` | Model training, tuning & benchmarking |
 | `preprocessed_outputs/model_results.csv` | Consolidated model + baseline metrics |
+| `preprocessed_outputs/model_*.joblib` | The six trained models (LightGBM is the one for the UI) |
+| `preprocessed_outputs/model_tuning_log.csv`, `model_hparams.json` | Every configuration tried; the selected settings |
+| `preprocessed_outputs/model_bootstrap_ci.csv`, `model_sensor_win_rates.csv`, `model_seed_consistency.csv` | Consistency checks |
 | `preprocessed_outputs/analysis_and_visualization/` | All 6 Section 3.3 analyses (`03_analyses.ipynb`, CSVs, and `figures/`) |
 | `preprocessed_outputs/features_*.parquet` | Model-ready data: training, validation, test and holdout sensors |
 | `preprocessed_outputs/flow_hourly_clean.parquet` | Hourly flow, real readings only |
 | `preprocessed_outputs/flow_hourly_filled.parquet` | Hourly flow with gaps filled |
 | `preprocessed_outputs/config.json` | Settings: split dates, feature list, sensor lists |
-| `preprocessed_outputs/evaluation.py` | Shared scoring (MAE, RMSE, MAPE) |
+| `preprocessed_outputs/evaluation.py` | Shared scoring (MAE, RMSE, MAPE), official baseline, day-level bootstrap |
 | `preprocessed_outputs/baselines.csv` | Baseline results |
 | `preprocessed_outputs/sensor_quality.csv` | Quality check per sensor and why some were excluded |
 | `preprocessed_outputs/figures/` | All EDA figures |

@@ -1,28 +1,34 @@
-set,model,MAE,RMSE,MAPE_%(y>100),train_time_s
-val,persistence (y=lag_0),489.4,717.0,23.8,
-val,same hour last week,193.6,421.0,8.5,
-val,historical avg (train weekday-hour median),188.0,370.5,8.4,
-test,persistence (y=lag_0),452.6,666.4,23.5,
-test,same hour last week,339.9,692.1,16.1,
-test,historical avg (train weekday-hour median),318.0,626.6,15.8,
-test_holdout_sensors,persistence (y=lag_0),429.6,653.7,24.1,
-test_holdout_sensors,same hour last week,356.8,717.5,19.1,
-test_holdout_sensors,historical avg (train weekday-hour median),371.7,723.3,22.3,
-val,PCA + LinearRegression (95% var),253.8,385.8,13.4,0.7
-test,PCA + LinearRegression (95% var),256.1,389.1,14.5,0.7
-test_holdout_sensors,PCA + LinearRegression (95% var),256.2,391.0,16.3,0.7
-val,Decision Tree (depth=16),156.4,269.5,6.8,10.9
-test,Decision Tree (depth=16),204.6,350.5,9.7,10.9
-test_holdout_sensors,Decision Tree (depth=16),218.3,374.8,12.1,10.9
-val,Random Forest,123.4,218.4,5.3,110.1
-test,Random Forest,156.9,265.8,7.4,110.1
-test_holdout_sensors,Random Forest,173.8,292.8,9.6,110.1
-val,HistGradientBoosting (sklearn),129.9,218.1,5.8,29.5
-test,HistGradientBoosting (sklearn),160.7,263.9,7.7,29.5
-test_holdout_sensors,HistGradientBoosting (sklearn),171.5,282.7,9.6,29.5
-val,LightGBM,118.6,203.8,5.2,30.2
-test,LightGBM,145.1,245.6,6.7,30.2
-test_holdout_sensors,LightGBM,163.6,277.3,8.9,30.2
-val,XGBoost,117.0,203.5,5.0,47.9
-test,XGBoost,143.0,245.6,6.5,47.9
-test_holdout_sensors,XGBoost,166.5,284.6,8.9,47.9
+model,set,MAE,RMSE,MAPE_%(y>100),train_time_s
+persistence (y=lag_0),val,489.4,717.0,23.8,
+same hour last week,val,193.6,421.0,8.5,
+historical avg (train weekday-hour median),val,188.0,370.5,8.4,
+persistence (y=lag_0),test,452.6,666.4,23.5,
+same hour last week,test,339.9,692.1,16.1,
+historical avg (train weekday-hour median),test,318.0,626.6,15.8,
+persistence (y=lag_0),test_holdout_sensors,429.6,653.7,24.1,
+same hour last week,test_holdout_sensors,356.8,717.5,19.1,
+historical avg (train weekday-hour median),test_holdout_sensors,371.7,723.3,22.3,
+PCA (n=28) + LinearRegression,val,234.7,358.7,12.5,2.4
+PCA (n=28) + LinearRegression,test,253.1,388.4,14.7,2.4
+PCA (n=28) + LinearRegression,test_holdout_sensors,255.5,395.9,16.6,2.4
+"Linear Regression, no PCA [reference]",val,198.7,323.2,10.1,4.4
+"Linear Regression, no PCA [reference]",test,242.8,406.7,13.0,4.4
+"Linear Regression, no PCA [reference]",test_holdout_sensors,248.5,419.4,15.0,4.4
+"Decision Tree (depth=16, leaf=20)",val,156.4,269.5,6.8,18.3
+"Decision Tree (depth=16, leaf=20)",test,204.6,350.5,9.7,18.3
+"Decision Tree (depth=16, leaf=20)",test_holdout_sensors,218.3,374.8,12.1,18.3
+"Random Forest (depth=None, leaf=5; val-best, 134 MB, not shipped)",val,124.1,219.2,5.3,175.6
+"Random Forest (depth=None, leaf=5; val-best, 134 MB, not shipped)",test,157.7,267.0,7.4,175.6
+"Random Forest (depth=None, leaf=5; val-best, 134 MB, not shipped)",test_holdout_sensors,174.5,294.1,9.7,175.6
+"Random Forest (depth=20, leaf=5; best under 95 MB, shipped)",val,124.7,219.5,5.4,173.3
+"Random Forest (depth=20, leaf=5; best under 95 MB, shipped)",test,158.6,266.9,7.5,173.3
+"Random Forest (depth=20, leaf=5; best under 95 MB, shipped)",test_holdout_sensors,175.0,293.0,9.8,173.3
+HistGradientBoosting (leaves=127),val,117.2,203.6,5.0,120.8
+HistGradientBoosting (leaves=127),test,143.4,246.0,6.5,120.8
+HistGradientBoosting (leaves=127),test_holdout_sensors,164.7,281.6,8.7,120.8
+LightGBM (leaves=127),val,117.0,203.5,5.0,74.5
+LightGBM (leaves=127),test,142.9,245.8,6.4,74.5
+LightGBM (leaves=127),test_holdout_sensors,164.8,281.3,8.7,74.5
+XGBoost (depth=8),val,117.3,204.5,4.9,123.4
+XGBoost (depth=8),test,143.4,246.7,6.5,123.4
+XGBoost (depth=8),test_holdout_sensors,170.5,289.8,9.2,123.4

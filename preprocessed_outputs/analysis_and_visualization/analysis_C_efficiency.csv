@@ -1,7 +1,8 @@
-model,test_MAE,test_RMSE,train_time_s,batch_infer_s_146k,single_row_ms,model_size_mb
-PCA + LinearRegression,256.1,389.1,0.7,0.132,5.8,0.01
-Decision Tree,204.6,350.5,10.9,0.055,1.0,1.05
-HistGradientBoosting,160.7,263.9,29.5,3.456,65.9,3.6
-LightGBM,145.1,245.6,30.2,15.493,8.98,15.74
-XGBoost,143.0,245.6,47.9,4.601,11.27,42.77
-Random Forest (from results),156.9,265.8,110.1,,,
+model,test_MAE,train_time_s,batch_infer_s_146k_rows,single_row_ms,model_size_mb
+PCA + LR,253.1,2.4,0.121,5.95,0.02
+Decision Tree,204.6,18.3,0.043,1.15,1.05
+Random Forest,158.6,173.3,1.35,24.82,85.23
+HGB,143.4,120.8,5.675,25.09,30.97
+LightGBM,142.9,74.5,23.155,2.91,27.35
+XGBoost,143.4,123.4,7.032,8.33,37.07
+"Random Forest (val-best, not shipped)",157.7,175.6,,,134.46

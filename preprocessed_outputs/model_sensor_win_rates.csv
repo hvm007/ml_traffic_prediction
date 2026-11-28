@@ -1,0 +1,15 @@
+set,model,sensors_beating_hist_avg,total_sensors,median_sensor_MAE_change,worst_sensor_MAE_change
+test,PCA (n=28) + LinearRegression,84,100,-45.6,39.0
+test,"Decision Tree (depth=16, leaf=20)",100,100,-96.2,-5.2
+test,"Random Forest (depth=None, leaf=5; val-best, 134 MB, not shipped)",100,100,-151.3,-24.4
+test,"Random Forest (depth=20, leaf=5; best under 95 MB, shipped)",100,100,-151.7,-23.2
+test,HistGradientBoosting (leaves=127),100,100,-167.1,-31.7
+test,LightGBM (leaves=127),100,100,-169.2,-31.9
+test,XGBoost (depth=8),100,100,-165.7,-33.8
+test_holdout_sensors,PCA (n=28) + LinearRegression,18,20,-55.9,13.2
+test_holdout_sensors,"Decision Tree (depth=16, leaf=20)",20,20,-103.3,-4.5
+test_holdout_sensors,"Random Forest (depth=None, leaf=5; val-best, 134 MB, not shipped)",20,20,-151.4,-27.8
+test_holdout_sensors,"Random Forest (depth=20, leaf=5; best under 95 MB, shipped)",20,20,-150.4,-27.7
+test_holdout_sensors,HistGradientBoosting (leaves=127),20,20,-156.3,-31.0
+test_holdout_sensors,LightGBM (leaves=127),20,20,-156.6,-34.1
+test_holdout_sensors,XGBoost (depth=8),20,20,-154.2,-25.5
