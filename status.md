@@ -68,7 +68,7 @@ Simple prediction rules that every model must beat (test set, vehicles/hour):
   Consistency: day-level bootstrap CIs, per-sensor win rates, seed spread (see `PROJECT_NOTES.md` §17).
 - [x] Analyses A–F (`preprocessed_outputs/analysis_and_visualization/03_analyses.ipynb`), with written interpretations.
 - [x] README and pinned `requirements.txt`.
-- [ ] Build a user interface to view predictions (Het) — use `model_lightgbm.joblib`; install `requirements.txt` first.
+- [x] Build a user interface to view predictions (Het) — `ui/` (SD Flow map explorer); see `ui/README.md`.
 - [ ] Final PDF report.
 
 ## Files
