@@ -1,20 +1,16 @@
 import { typicalAt, valueAt, type Dataset } from "./data";
 import type { Layer } from "./color";
 
-/** Row names used in model_results.csv for each key in the UI. */
+/** Fallback row names in model_results.csv; precompute.py now writes the exact name into the manifest (resultName). */
 export const RESULT_NAME: Record<string, string> = {
-  lightgbm: "LightGBM",
-  xgboost: "XGBoost",
-  hgb: "HistGradientBoosting (sklearn)",
-  decision_tree: "Decision Tree (depth=16)",
-  pca_lr: "PCA + LinearRegression (95% var)",
   persistence: "persistence (y=lag_0)",
   last_week: "same hour last week",
   hist_avg: "historical avg (train weekday-hour median)",
 };
 
 export function reported(d: Dataset, key: string, set: "test" | "test_holdout_sensors" | "val") {
-  return d.m.results.find((r) => r.model === RESULT_NAME[key] && r.set === set) ?? null;
+  const name = [...d.m.models, ...d.m.baselines].find((x) => x.key === key)?.resultName ?? RESULT_NAME[key];
+  return d.m.results.find((r) => r.model === name && r.set === set) ?? null;
 }
 
 export const labelOf = (d: Dataset, key: string) =>

@@ -78,7 +78,7 @@ def features(df, categorical):
     return X
 
 
-# ---------------------------------------------------------------- SHAP-only mode (slow: ~30-60 min, 3000 trees)
+# ---------------------------------------------------------------- SHAP-only mode (slow: ~30-60 min, ~2700 trees)
 # `precompute.py --shap-only` writes shap_lightgbm.bin and exits. The UI works without it (the
 # "Why this prediction" panel just says the explanation is unavailable).
 if "--shap-only" in sys.argv:
@@ -136,13 +136,15 @@ MODELS = {  # key -> (file, label, categorical input?)
     "lightgbm": ("model_lightgbm.joblib", "LightGBM", True),
     "xgboost": ("model_xgboost.joblib", "XGBoost", True),
     "hgb": ("model_hgb.joblib", "HistGradientBoosting", True),
+    "random_forest": ("model_random_forest.joblib", "Random Forest", False),
     "decision_tree": ("model_decision_tree.joblib", "Decision Tree", False),
     "pca_lr": ("model_pca_lr.joblib", "PCA + Linear Regression", False),
 }
-LABEL_IN_RESULTS = {
-    "lightgbm": "LightGBM", "xgboost": "XGBoost", "hgb": "HistGradientBoosting (sklearn)",
-    "decision_tree": "Decision Tree (depth=16)", "pca_lr": "PCA + LinearRegression (95% var)",
-}
+# Row names in model_results.csv, written by 02_models.ipynb into model_hparams.json (so they never go stale)
+HP = json.load(open(DATA / "model_hparams.json"))
+LABEL_IN_RESULTS = {k: HP["names"][k] for k in MODELS}
+BASELINE_IN_RESULTS = {"persistence": "persistence (y=lag_0)", "last_week": "same hour last week",
+                       "hist_avg": "historical avg (train weekday-hour median)"}
 
 series = {}  # name -> float array [NS][NT]
 y = rows["target"].to_numpy(float)
@@ -178,8 +180,7 @@ series["persistence"] = scatter(rows["lag_0"].to_numpy(float))
 series["last_week"] = scatter(rows["lag_week"].to_numpy(float))
 hist = typical[rows["s"].to_numpy(), (rows["dow"].to_numpy() * 24 + rows["hour"].to_numpy())]
 series["hist_avg"] = scatter(hist)
-for key, label in [("persistence", "persistence (y=lag_0)"), ("last_week", "same hour last week"),
-                   ("hist_avg", "historical avg (train weekday-hour median)")]:
+for key, label in BASELINE_IN_RESULTS.items():
     p = series[key][rows["s"].to_numpy(), rows["t"].to_numpy()]
     m_mask = ~rows["is_holdout"].to_numpy()
     mae_t = evaluate(y[m_mask], p[m_mask])["MAE"]
@@ -222,10 +223,10 @@ manifest = {
     "missing": MISSING,
     "features": FEATS,
     "featureGroups": cfg["feature_groups"],
-    "models": [{"key": k, "label": v[1]} for k, v in MODELS.items()],
-    "baselines": [{"key": "persistence", "label": "Persistence (next = now)"},
-                  {"key": "last_week", "label": "Same hour last week"},
-                  {"key": "hist_avg", "label": "Historical average"}],
+    "models": [{"key": k, "label": v[1], "resultName": LABEL_IN_RESULTS[k]} for k, v in MODELS.items()],
+    "baselines": [{"key": "persistence", "label": "Persistence (next = now)", "resultName": BASELINE_IN_RESULTS["persistence"]},
+                  {"key": "last_week", "label": "Same hour last week", "resultName": BASELINE_IN_RESULTS["last_week"]},
+                  {"key": "hist_avg", "label": "Historical average", "resultName": BASELINE_IN_RESULTS["hist_avg"]}],
     "sensors": [{"id": s, "lat": round(float(meta.loc[s, "lat"]), 6), "lng": round(float(meta.loc[s, "lng"]), 6),
                  "fwy": str(meta.loc[s, "fwy"]), "dir": str(meta.loc[s, "dir"]),
                  "lanes": int(meta.loc[s, "lanes"]), "holdout": bool(meta.loc[s, "holdout"])} for s in sensors],

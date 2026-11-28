@@ -27,8 +27,8 @@ export interface Manifest {
   missing: number;
   features: string[];
   featureGroups: Record<string, string[]>;
-  models: { key: string; label: string }[];
-  baselines: { key: string; label: string }[];
+  models: { key: string; label: string; resultName?: string }[];
+  baselines: { key: string; label: string; resultName?: string }[];
   sensors: Sensor[];
   sensorMae: Record<string, (number | null)[]>;
   holidays: { date: string; name: string; hour: number }[];
