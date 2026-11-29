@@ -203,7 +203,8 @@ Tuning results worth knowing:
 - **Random Forest:** depth matters most (depth 12: 138.5 → unlimited: 124.1); leaf 5 beats leaf 20 at every depth.
   Converged by ~50 trees (val MAE with 5/10/20/30/40/50/60 trees: 136.0/129.7/126.2/125.1/124.7/124.2/124.1).
   The 100 MB GitHub limit costs only 0.6 val / 0.9 test MAE (134 MB → 85 MB forest).
-- **Boosting:** all nine configurations within 117.0–118.7 val MAE; capacity barely matters. Only HGB with 31 leaves hit the
+- **Boosting:** all nine configurations within 117.0–118.7 val MAE; capacity barely matters. Two selections sit at the edge of the grid (XGBoost depth 8 = smallest tried,
+  HGB 127 leaves = largest tried); the spread is at most 1.4 val MAE, so the conclusion does not depend on it. Only HGB with 31 leaves hit the
   5000-iteration cap (worst HGB setting, does not change the selection).
 
 **Consistency of the gains** (`model_bootstrap_ci.csv`, `model_sensor_win_rates.csv`, `model_seed_consistency.csv`):
@@ -213,7 +214,8 @@ Tuning results worth knowing:
   of LightGBM ±0.35 (RF ±0.45).
 - **XGBoost generalises worse to unseen sensors:** +5.8 vs best on holdout (CI +4.1 to +7.6).
 - RF (shipped) is significantly behind boosting: +15.6 test MAE (CI +11.2 to +20.3).
-- Ranking identical on val and test; on holdout only LightGBM/HGB swap (164.8 vs 164.7).
+- Ranking of the tree models (LightGBM < HGB < XGBoost < RF < DT) is identical on val and test; on holdout only LightGBM/HGB swap (164.8 vs 164.7).
+  The weaker rows do not keep their order: on validation the historical average (188.0) beats linear regression (198.7) and PCA + LR (234.7); on test both linear models beat it (242.8, 253.1 vs 318.0).
 - **PCA + LR is not consistently better than the baselines:** better on test (253.1 vs 318.0, 84/100 sensors) but **worse on
   validation** (234.7 vs 188.0 historical avg and 193.6 last week). Test only looks better because the holidays hurt the baselines more.
 - Absolute-MAE CIs are wide (≈ ±11) because holiday days are much harder; paired differences are the right comparison.
@@ -227,17 +229,19 @@ B/C/D as extra material.
 
 - **A. Ablation (`analysis_A_ablation.csv`)**: change in MAE when a group is removed, test / unseen sensors (95% CI):
   calendar +12.0 [6.7, 16.6] / +19.6; recent lags +6.2 / +18.5; static +6.6 / +2.9; seasonal lags −1.6 [−7.9, 4.5] (n.s.) / **+20.2**;
-  rolling +0.5 (n.s.) / +4.2; spatial **+1.7 [0.8, 2.8] / −0.7 (n.s.)**; quality +0.5 / +0.5 (n.s.).
+  rolling +0.5 (n.s.) / +4.2; spatial **+1.7 [0.8, 2.8] / −0.7 (n.s.)**; quality +0.5 [0.06, 1.2] (borderline) / +0.5 (n.s.).
+  Reading the groups: removing a group understates its importance when other groups hold the same information. Recent lags cost only +6.2 because
+  roll_mean_3, roll_max_24 and nbr_diff_0 still contain lag_0, whereas permuting lag_0 alone costs +1,199 (analysis F).
   No group qualifies for removal (rule: upper CI ≤ +1 on both sets) → keep all 31.
   PCA (28 comps) → LightGBM: +12.3 [8.9, 17.0] / +29.4 → PCA hurts tree models too (mixes the single variables trees split on).
-- **B. Patterns & predictions (figures `analysis_B_*`)**: LightGBM follows the AM ramp/PM plateau; PCA+LR smooths peaks (+164 at 08:00, −59 at 17:00).
+- **B. Patterns & predictions (figures `analysis_B_*`)**: LightGBM follows the AM ramp/PM plateau; PCA+LR smooths peaks (mean error +164 at 08:00, −59 at 17:00 on non-holiday days, weekends included; weekdays only +187 / −57).
   Holidays: mean error LightGBM +10, RF ≈ +105, DT ≈ +99, PCA+LR +173, baseline +1038. Normal weekdays: all over-predict slightly (LightGBM +16).
 - **C. Efficiency (`analysis_C_efficiency.csv`, 2-core machine)**: train / one prediction / 146k-row batch / file:
   LightGBM 75 s / 2.9 ms / 23.2 s / 27 MB; XGBoost 123 s / 8.3 ms / 7.0 s / 37 MB; HGB 121 s / 25.1 ms / 5.7 s / 31 MB;
   RF 173 s / 24.8 ms / 1.35 s / 85 MB (134 MB unrestricted); DT 18 s / 1.2 ms / 0.04 s / 1 MB; PCA+LR 2 s / 6.0 ms / 0.12 s / 0.02 MB.
   LightGBM: tied-best accuracy + fastest single prediction → UI. Slowest in batch → HGB/XGBoost for bulk scoring. Simpler models not worth it (DT +43% error).
 - **D. Robustness (`analysis_D_robustness.csv`)**: noise 0/5/10/20% → LightGBM 142.9/171.0/231.7/378.0, RF 158.6/186.6/244.5/386.7, PCA+LR 253.1/…/528.0;
-  boosting lead over RF vanishes at 20%. Latest reading missing 10/25/50% → LightGBM 166.0/199.5/257.8, RF 178.9/208.0/258.8, XGBoost 254.1 at 50%.
+  boosting lead over RF shrinks with noise (LightGBM −15.6 vs RF at 0%, −8.7 at 20%: 378.0 vs 386.7; HGB 377.1) and is gone for XGBoost (387.3). Latest reading missing 10/25/50% → LightGBM 166.0/199.5/257.8, RF 178.9/208.0/258.8, XGBoost 254.1 at 50%.
   Training history 25/50/75/100% → test 165.3/155.2/152.7/142.9, unseen sensors 180.7/172.1/169.7/164.8 (biggest gain from the oldest quarter, the only winter data).
   New sensors: +15% error, still −56% vs baseline.
 - **E. Errors (`analysis_E_error_breakdown.csv`, `analysis_E_sensor_errors.csv`)**: LightGBM MAE by period: PM peak 210.7, AM peak 187.5, midday 152.5,

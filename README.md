@@ -118,6 +118,8 @@ preprocessed_outputs/
   analysis_and_visualization/
     03_analyses.ipynb                     step 4: analyses A–F
     analysis_*.csv, figures/analysis_*.png
+report/                                   project report (PDF) and its HTML source
+ui/                                       SD Flow: map-based prediction explorer (React) + live prediction server, see ui/README.md
 PROJECT_NOTES.md                          all numbers and decisions (for the report and viva)
 MODELS_GUIDE.md                           rules for a fair comparison
 ```
@@ -135,6 +137,19 @@ rows["predicted_flow"] = model.predict(X)
 ```
 
 PCA + LR, Decision Tree and Random Forest take the same 31 columns without the `category` conversion.
+
+## User interface
+
+A map-based explorer for the trained models (`ui/`, React + MapLibre): scrub through the Nov–Dec 2019 test period, compare
+actual and predicted flow per sensor, switch between the six models, see why a prediction was made (SHAP), and run
+the model live for any sensor and hour, with a "what if" on the latest reading.
+
+```bash
+cd ui && npm install && npm run dev                # http://localhost:5173  (needs Node 18+)
+.venv/bin/python ui/server/serve.py                # second terminal: live model server (optional)
+```
+
+Details, shortcuts and how the data is produced: [`ui/README.md`](ui/README.md).
 
 ## Limitations
 
