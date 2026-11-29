@@ -50,6 +50,7 @@
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcolumntype{R}{>{\raggedleft\arraybackslash}X}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\member}[2]{\begin{tabular}[t]{@{}c@{}}\textbf{#1}\\[-1pt]#2\end{tabular}}
 \newcommand{\best}{\rowcolor{blue!6}}
 \newcommand{\basel}{\rowcolor{gray!10}}
 
@@ -60,11 +61,23 @@
 \thispagestyle{fancy}
 
 % ------------------------------------------------------------------ title block
-{\LARGE\bfseries Predicting next-hour traffic flow on San Diego freeways\par}
-{\small\color{black!70}Machine Learning project report, Topic 4 \quad\textperiodcentered\quad PCA, Decision Tree, Random Forest and boosting against baselines, with ablation, error and interpretability analyses and a map-based prediction explorer\par}
-\vspace{2pt}
-{\small\textbf{Team members:} \rule[-2pt]{50mm}{0.5pt}\hfill \url{github.com/hvm007/ml_traffic_prediction}\hfill November 2026\par}
-\vspace{-2pt}\hrule\vspace{2pt}
+\begin{center}
+{\LARGE\bfseries Predicting next-hour traffic flow\\[2pt] on San Diego freeways\par}
+\vspace{5pt}
+{\normalsize\color{black!70}Machine Learning project report -- Topic 4: Traffic Prediction\par}
+{\small\color{black!60}PCA, Decision Tree, Random Forest and boosting against baselines, with ablation, error and interpretability analyses and a map-based prediction explorer\par}
+\vspace{7pt}
+\small
+\begin{tabular}{@{}c@{\hspace{16mm}}c@{\hspace{16mm}}c@{}}
+\member{Het}{BT20204052} & \member{HarshVardhan}{BT2024251} & \member{Rudra Patel}{BT2024178}\\[5pt]
+\end{tabular}\\
+\begin{tabular}{@{}c@{\hspace{16mm}}c@{}}
+\member{Abhigjna Goru}{IMT2024081} & \member{Tanisha Deepak Balani}{BT2024267}\\
+\end{tabular}\par
+\vspace{6pt}
+{\footnotesize\color{black!60}Code: \url{github.com/hvm007/ml_traffic_prediction} \quad|\quad November 2026\par}
+\end{center}
+\vspace{-4pt}\hrule\vspace{4pt}
 
 % ------------------------------------------------------------------ 1
 \section{Task and data}
@@ -96,7 +109,7 @@ EDA only describes the data; nothing was fitted on validation or test months.
 \begingroup\footnotesize
 \begin{tabularx}{\textwidth}{@{}>{\bfseries}p{23mm}X@{}}
 \toprule
-\normalfont\bfseries Feature group (31) & Features\\
+\normalfont\bfseries Group & Features (31 in total)\\
 \midrule
 Recent lags & \code{lag_0} (latest hour), \code{lag_1}, \code{lag_2}, \code{lag_3}, \code{diff_1}\\
 Seasonal lags & \code{lag_day}, \code{lag_week}: flow 24 h / 168 h before the predicted hour\\
@@ -107,6 +120,7 @@ Static, quality & lanes, latitude, longitude, freeway and direction (categorical
 \bottomrule
 \end{tabularx}
 \endgroup
+\par\smallskip
 A month feature was dropped: training covers months 1--8, testing 11--12, and trees cannot extrapolate.
 
 % ------------------------------------------------------------------ 4
@@ -127,6 +141,7 @@ Holdout sensors & same test period & 29,135 & 20 unseen sensors\\
 \bottomrule
 \end{tabularx}
 \endgroup
+\par\smallskip
 
 % ------------------------------------------------------------------ 5
 \section{Models and tuning}
@@ -146,6 +161,7 @@ XGBoost & depth \{8,10,12\} & depth 8, 2,496 trees & 117.3 & 37 MB\\
 \bottomrule
 \end{tabularx}
 \endgroup
+\par\smallskip
 PCA hurts: validation MAE falls as components are added (5: 341.9, 28: 234.7) and plain linear regression on all features is better (198.7); PCA keeps high-variance input directions, not predictive ones. Random Forest depends mostly on depth and converges by about 50 trees. All nine boosting configurations lie within 117.0--118.7, so capacity barely matters.
 
 % ------------------------------------------------------------------ 6
@@ -169,6 +185,7 @@ PCA + linear regression & 234.7 & 253.1 & 388.4 & 14.7 & 255.5\\
 \bottomrule
 \end{tabularx}
 \endgroup
+\par\smallskip
 {\scriptsize MAE, RMSE in veh/h. Test: 100 modelling sensors, Nov--Dec. Unseen: 20 holdout sensors, same months. An unshipped 134 MB forest scores 157.7.\par}
 
 \begin{itemize}
@@ -203,6 +220,7 @@ Neighbours & $+1.7$ [0.8, 2.8] & $-0.7$ (n.s.) & PCA (28 comp.) & $+12.3$ [8.9, 
 \bottomrule
 \end{tabularx}
 \endgroup
+\par\smallskip
 Calendar information matters most on known sensors. Seasonal lags look unnecessary on the test sensors (other features carry the level) but cost 20 veh/h on unseen sensors: \emph{last week's value at the same hour tells the model a new sensor's typical level}. Neighbours help slightly on known sensors only. Recent lags look small because rolling features and \code{nbr_diff_0} still contain the latest reading (permuting \code{lag_0} alone costs $+1{,}199$, analysis F). No group meets the removal rule (upper CI $\leq+1$ on both sets), so all 31 features are kept, and PCA before LightGBM is worse on both sets.
 
 \needspace{75mm}
@@ -226,6 +244,7 @@ Stable hour / sudden change (top 10\%) & 104.9 / 287.0 & 116.9 / 322.1 & 153.6 /
 \bottomrule
 \end{tabularx}
 \endgroup
+\par\smallskip
 Errors are largest at the peaks and smallest at night. \textbf{Sudden changes} cause the largest errors (LightGBM 287, nearly three times a stable hour); for PCA + LR (575.6) they are even worse than the historical average (424.8), since a smoothing linear model cannot follow abrupt changes. \textbf{Holidays} separate the models most: the historical average predicts a normal day (MAE 1,148), while LightGBM stays at 187 with almost no bias ($+10$) because the latest readings reveal the unusual level. Error grows with volume (correlation 0.79 with a sensor's mean flow); the worst relative sensors are 1114228 (I-5 S, 10.6\% of flow) and 1123114 (I-15 N, 10.0\%). The order LightGBM $<$ Random Forest $<$ Decision Tree $<$ PCA + LR holds in every bucket.
 
 \needspace{75mm}

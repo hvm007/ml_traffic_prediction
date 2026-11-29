@@ -7,4 +7,4 @@ Rebuild after editing (any TeX Live with `pdflatex`; run twice so the table of c
     cd report
     pdflatex report.tex && pdflatex report.tex
 
-The "Team members" line on the title page is left blank: fill it in `report.tex` and rebuild.
+Team names and roll numbers are in the title block of `report.tex`.
