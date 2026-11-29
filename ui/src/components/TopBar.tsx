@@ -17,7 +17,7 @@ export default function TopBar({ d, view, setView, metric, setMetric, model, set
   const nHold = d.m.sensors.filter((s) => s.holdout).length;
   const views: [View, string, string][] = [
     ["actual", "Actual", "What really happened"],
-    ["pred", "Predicted", "What the selected model forecast one hour earlier"],
+    ["pred", "Predicted", "What the selected model forecast for this hour, from the data up to the start of the hour"],
     ["error", "Error", "How far the forecast was from reality"],
   ];
   const metrics: [Metric, string, string][] = [

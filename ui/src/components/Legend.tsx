@@ -2,7 +2,7 @@ import { RAMPS, type Layer } from "../color";
 
 const CAPTION: Record<string, string> = {
   "flow:actual": "How busy each sensor's lanes are right now. Red = packed, blue = quiet.",
-  "flow:pred": "How busy the model expects each sensor to be, forecast one hour earlier.",
+  "flow:pred": "How busy the model expected each sensor to be, from the data up to the start of this hour.",
   "typical:actual": "Blue = quieter than a normal day at this hour. Orange/red = busier.",
   "typical:pred": "Forecast compared with a normal day at this hour. Blue = quieter than usual.",
   "error:actual": "Brighter = the forecast missed by more at this hour.",

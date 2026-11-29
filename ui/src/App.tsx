@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { dateToHour, fmtInt, loadDataset, type Dataset } from "./data";
 import type { Layer } from "./color";
 import { actualAt, predAt } from "./metrics";
+import { PRECOMPUTE_CMD } from "./live";
 import MapView from "./components/MapView";
 import TopBar, { type Metric, type View } from "./components/TopBar";
 import TimeBar from "./components/TimeBar";
@@ -63,7 +64,7 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [d, dismiss]);
 
-  if (err) return <div className="err">Could not load data: {err}<br />Run <span className="num">.venv/bin/python ui/scripts/precompute.py</span> from the repo root first.</div>;
+  if (err) return <div className="err">Could not load data: {err}<br />Run <span className="num">{PRECOMPUTE_CMD}</span> from the repo root first.</div>;
   if (!d) return <div className="loading">Loading data</div>;
 
   const tip = hover ? d.m.sensors[hover.i] : null;

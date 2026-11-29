@@ -1,5 +1,11 @@
 // Client for the optional live prediction server (ui/server/serve.py). Without it the UI shows the stored replay.
 
+/** Python inside the project's virtual environment, written the way this computer's terminal expects. */
+export const VENV_PYTHON = navigator.userAgent.includes("Windows") ? ".venv\\Scripts\\python" : ".venv/bin/python";
+const SEP = navigator.userAgent.includes("Windows") ? "\\" : "/";
+export const SERVER_CMD = `${VENV_PYTHON} ${["ui", "server", "serve.py"].join(SEP)}`;
+export const PRECOMPUTE_CMD = `${VENV_PYTHON} ${["ui", "scripts", "precompute.py"].join(SEP)}`;
+
 export interface LiveResult {
   model: string;
   sensor: number;

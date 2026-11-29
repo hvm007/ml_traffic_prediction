@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { fmtInt, type Dataset } from "../data";
 import { C } from "../color";
 import { labelOf, predAt } from "../metrics";
-import { liveHealth, livePredict, type LiveResult } from "../live";
+import { liveHealth, livePredict, SERVER_CMD, type LiveResult } from "../live";
 
 interface Props {
   d: Dataset;
@@ -62,7 +62,7 @@ export default function LivePanel({ d, s, h, model, playing }: Props) {
           The numbers above are the stored output of the same trained models. To call a model right now, start the server
           from the repo root:
         </div>
-        <div className="cmd num">.venv/bin/python ui/server/serve.py</div>
+        <div className="cmd num">{SERVER_CMD}</div>
         <button className="chip retry" onClick={check}>Check again</button>
       </div>
     );

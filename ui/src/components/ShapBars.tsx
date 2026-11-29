@@ -46,7 +46,7 @@ export default function ShapBars({ d, s, h }: { d: Dataset; s: number; h: number
         })}
       </div>
       <div className="note">
-        Model baseline {fmtInt(bias)} → this prediction {fmtInt(total)} veh/h (LightGBM).
+        Model baseline {fmtInt(bias)} → this prediction ≈ {fmtInt(total)} veh/h (LightGBM; contributions are rounded to whole veh/h).
         Bars show how much each input pushed it up (amber) or down (blue).
       </div>
     </>

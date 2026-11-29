@@ -16,7 +16,7 @@ export function reported(d: Dataset, key: string, set: "test" | "test_holdout_se
 export const labelOf = (d: Dataset, key: string) =>
   [...d.m.models, ...d.m.baselines].find((x) => x.key === key)?.label ?? key;
 
-/** Predicted flow for sensor index s at hour h (what the model said one hour earlier). Raw output is clamped at 0 for display only. */
+/** Predicted flow for sensor index s at hour h (forecast made at the start of hour h from the data up to then). Raw output is clamped at 0 for display only. */
 export function predAt(d: Dataset, key: string, s: number, h: number): number | null {
   const v = valueAt(d, d.pred[key], s, h);
   return v == null ? null : Math.max(0, v);

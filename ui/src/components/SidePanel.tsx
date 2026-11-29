@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { fmtInt, fmtStamp, typicalAt, type Dataset } from "../data";
+import { fmtClock, fmtInt, fmtStamp, typicalAt, type Dataset } from "../data";
 import { C } from "../color";
 import { actualAt, holidayAt, labelOf, networkAt, predAt, reported } from "../metrics";
 import LineChart, { type Series } from "./LineChart";
@@ -180,7 +180,7 @@ function SensorPanel({ d, h, setH, model, selected, onSelect, playing }: Props &
           })}
           <div className="k">Usual for this weekday and hour</div><div className="v">{fmtInt(typ)}</div><div className="e" />
         </div>
-        <div className="note">Prediction was made one hour earlier, from data up to {fmtStamp(h - 1).split(" · ")[1]}. Error = predicted − actual; red when off by more than 20%.</div>
+        <div className="note">Forecast of the average flow from {fmtClock(h)} to {fmtClock(h + 1)}, made at {fmtClock(h)} from the readings up to then. Error = predicted − actual; red when off by more than 20%.</div>
       </div>
 
       <LivePanel d={d} s={selected} h={h} model={model} playing={playing} />
