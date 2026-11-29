@@ -4,10 +4,12 @@ import { C } from "../color";
 import { actualAt, holidayAt, labelOf, networkAt, predAt, reported } from "../metrics";
 import LineChart, { type Series } from "./LineChart";
 import ShapBars from "./ShapBars";
+import LivePanel from "./LivePanel";
 
 interface Props {
   d: Dataset;
   h: number;
+  playing: boolean;
   setH: (h: number) => void;
   model: string;
   setModel: (m: string) => void;
@@ -121,7 +123,7 @@ function Verdict({ d, s, h, model }: { d: Dataset; s: number; h: number; model: 
 }
 
 // ------------------------------------------------------------------ one sensor
-function SensorPanel({ d, h, setH, model, selected, onSelect }: Props & { selected: number }) {
+function SensorPanel({ d, h, setH, model, selected, onSelect, playing }: Props & { selected: number }) {
   const s = d.m.sensors[selected];
   const a = actualAt(d, selected, h);
   const p = predAt(d, model, selected, h);
@@ -180,6 +182,8 @@ function SensorPanel({ d, h, setH, model, selected, onSelect }: Props & { select
         </div>
         <div className="note">Prediction was made one hour earlier, from data up to {fmtStamp(h - 1).split(" · ")[1]}. Error = predicted − actual; red when off by more than 20%.</div>
       </div>
+
+      <LivePanel d={d} s={selected} h={h} model={model} playing={playing} />
 
       <div className="sec">
         <h3 className="cap">Three days around this hour</h3>

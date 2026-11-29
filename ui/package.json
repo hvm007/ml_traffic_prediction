@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "api": "../.venv/bin/python server/serve.py",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },

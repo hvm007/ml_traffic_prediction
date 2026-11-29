@@ -27,7 +27,7 @@ export default function TopBar({ d, view, setView, metric, setMetric, model, set
   return (
     <header className="top">
       <div className="brand"><b>SD FLOW</b><span>1-hour-ahead freeway flow · San Diego</span></div>
-      <span className="badge replay" title="Everything shown is recorded 2019 data. Predictions are stored model outputs for days that have already happened, not live forecasts.">Replay · recorded 2019 data</span>
+      <span className="badge replay" title="Everything shown is recorded 2019 data (a backtest). The map and charts use stored model outputs for days that have already happened. The Run the model live panel calls the trained model on request.">Replay · recorded 2019 data</span>
       <div className="ctl">
         <span className="cap">Map shows</span>
         <div className="seg">

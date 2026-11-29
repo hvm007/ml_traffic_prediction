@@ -225,3 +225,18 @@ kbd { font: 500 11px var(--mono); border: 1px solid var(--line-2); border-radius
 .typed input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
 
 .badge.replay { color: var(--pred); border-color: #6b4a1d; padding: 2px 8px; cursor: help; }
+
+/* ---------- live model panel ---------- */
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--faint); margin-right: 6px; vertical-align: 1px; }
+.dot.on { background: var(--good); box-shadow: 0 0 0 3px rgba(79,178,134,.18); }
+.okc { color: var(--good); }
+.faint { color: var(--faint); }
+.cmd { margin: 9px 0 11px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line-2); border-radius: 3px; color: var(--text-hi); font-size: 12px; user-select: all; overflow-x: auto; white-space: nowrap; }
+.retry { margin-top: 2px; }
+.whatif .wi-head { display: flex; justify-content: space-between; align-items: center; color: var(--text); margin-bottom: 9px; min-height: 22px; }
+.whatif .wi-row { display: flex; align-items: baseline; gap: 8px; color: var(--muted); }
+.whatif .wi-row b { color: var(--text-hi); font-weight: 500; font-size: 15px; }
+.whatif .slide { margin: 8px 0 2px; }
+.wi-check { display: flex; align-items: center; gap: 9px; margin-top: 12px; color: var(--text); cursor: pointer; }
+.wi-check input { accent-color: var(--accent); width: 14px; height: 14px; margin: 0; cursor: pointer; }
+.wi-check input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

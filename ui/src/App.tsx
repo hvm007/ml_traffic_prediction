@@ -95,7 +95,7 @@ export default function App() {
       )}
       <Legend layer={layer} source={source} />
       <TimeBar d={d} h={h} setH={seek} playing={playing} setPlaying={(p) => { dismiss(); setPlaying(p); }} speed={speed} setSpeed={setSpeed} model={model} />
-      <SidePanel d={d} h={h} setH={seek} model={model} setModel={setModel} selected={selected} onSelect={pick} />
+      <SidePanel d={d} h={h} playing={playing} setH={seek} model={model} setModel={setModel} selected={selected} onSelect={pick} />
     </div>
   );
 }
