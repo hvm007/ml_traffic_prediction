@@ -46,7 +46,8 @@ validation (Sep–Oct) only. Full table, tuning log and confidence intervals: `p
 | Coverage | 716 sensors, 1 Jan – 31 Dec 2019, 105,120 five-minute timestamps |
 
 The raw files are not in this repository (size). The model-ready files built from them **are** included in
-`preprocessed_outputs/`, so steps 2–4 below run without downloading anything.
+`preprocessed_outputs/`, so steps 3–4 below and the UI run without downloading anything. Steps 1–2 need the raw
+files in a `data/` folder at the repository root.
 
 ## Setup
 
@@ -68,7 +69,7 @@ Run the notebooks in this order (each one reads the outputs of the previous one)
 | Step | Notebook | Run from | What it does |
 |---|---|---|---|
 | 1 (optional) | `traffic_eda_preprocessing_sd.ipynb` | repo root | Cleaning, sensor selection, gap filling, features, chronological split, baselines. Needs the raw files: put them in `./data/` (or set `DATA_DIR`). Writes to `outputs/`; copy its contents to `preprocessed_outputs/`. |
-| 2 | `preprocessed_outputs/01_eda.ipynb` | `preprocessed_outputs/` | Exploratory analysis and leakage / consistency checks on the preprocessed files |
+| 2 | `preprocessed_outputs/01_eda.ipynb` | `preprocessed_outputs/` | Exploratory analysis and leakage / consistency checks on the preprocessed files. Also reads `sd_2019_5min.parquet` and `sd_meta.csv` from `./data/`. |
 | 3 | `preprocessed_outputs/02_models.ipynb` | `preprocessed_outputs/` | Tunes and benchmarks all models on validation, scores test and holdout sensors once, bootstrap CIs, saves `model_*.joblib` |
 | 4 | `preprocessed_outputs/analysis_and_visualization/03_analyses.ipynb` | its own folder | Analyses A–F with figures |
 
@@ -84,7 +85,7 @@ cd analysis_and_visualization
 jupyter nbconvert --to notebook --execute --inplace 03_analyses.ipynb
 ```
 
-Every notebook also has a quick test mode on a small sample (`SMOKE=1` environment variable); its outputs go to a
+Steps 3 and 4 also have a quick test mode on a small sample (`SMOKE=1` environment variable); its outputs go to a
 temporary folder and are never used for reported results.
 
 ## Method in brief
