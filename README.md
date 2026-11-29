@@ -1,13 +1,17 @@
-# Traffic Flow Prediction — San Diego freeways (Topic 4)
+# Traffic Flow Prediction — San Diego freeways
+
+**PID 4: Traffic Prediction** · Team **TrafficIN**: Het Chavadia, Harshvardhan Mishra, Rudra Patel, Abhigjna Goru, Tanisha Deepak Balani
+
+Report: [`report/PID4_TrafficIN.pdf`](report/PID4_TrafficIN.pdf)
 
 Predict the **traffic flow in the next hour** (vehicles/hour) at freeway sensors in San Diego, using only
 information that is available at the time of the prediction: the sensor's own recent readings, readings
 from neighbouring sensors on the road network, calendar information and fixed sensor properties.
 
 One global model is trained for 100 sensors; 20 further sensors are never used in training and test how
-well the model works at new locations. The project follows the Topic 4 brief (`docs/Topic4_Traffic_Prediction.pdf`):
-EDA and preprocessing (3.1), benchmarking of PCA, Decision Tree, Random Forest and three boosting variants (3.2),
-and the Section 3.3 analyses.
+well the model works at new locations. The project follows the course brief:
+EDA and preprocessing, benchmarking of PCA, Decision Tree, Random Forest and three boosting variants,
+six additional analyses (A–F) and a user interface.
 
 ## Results
 
@@ -28,7 +32,7 @@ validation (Sep–Oct) only. Full table, tuning log and confidence intervals: `p
 - Boosting cuts the error of the best baseline by **55%** and beats it on every one of the 100 test sensors and 20 unseen sensors.
 - The three boosting variants are statistically tied on test (day-level bootstrap); XGBoost is worse on unseen sensors.
 - Largest remaining errors: hours where flow changes suddenly (top 10% of changes, MAE 287), the afternoon peak (211) and holidays (187);
-  Thanksgiving and Christmas are much deeper than any holiday in the training months. Details: `PROJECT_NOTES.md` §17–18.
+  Thanksgiving and Christmas are much deeper than any holiday in the training months. Details: sections 8–9 of the report.
 
 
 ## Dataset
@@ -47,7 +51,7 @@ The raw files are not in this repository (size). The model-ready files built fro
 ## Setup
 
 ```bash
-git clone https://github.com/hvm007/ml_traffic_prediction.git
+git clone --depth 1 https://github.com/hvm007/ml_traffic_prediction.git   # --depth 1: latest version only, much smaller download
 cd ml_traffic_prediction
 python -m venv .venv
 # Windows: .venv\Scripts\activate      macOS/Linux: source .venv/bin/activate
@@ -93,15 +97,14 @@ temporary folder and are never used for reported results.
   an hour is kept only with ≥ 9 of 12 valid readings. Input gaps are filled from the past only; targets are never filled.
 - **Split (by `target_time`):** train Jan–Aug, validation Sep–Oct, test Nov–Dec; plus 20 holdout sensors that are also
   excluded as neighbours. Sensor selection and all thresholds use training months only.
-- **Leakage checks:** every feature was rebuilt independently from the raw hourly flow and matched for all training rows
-  (`PROJECT_NOTES.md`, section 8).
+- **Leakage checks:** every feature was rebuilt independently from the raw hourly flow and matched for all 566,104 training rows
+  (report, section 5).
 - **Evaluation:** one shared `evaluate()` (`preprocessed_outputs/evaluation.py`): MAE, RMSE, and MAPE where true flow > 100 veh/h.
   Hyperparameters are chosen on validation only; test and holdout sensors are scored once.
 
 ## Repository layout
 
 ```
-docs/Topic4_Traffic_Prediction.pdf        project brief
 traffic_eda_preprocessing_sd.ipynb        step 1: cleaning, features, split, baselines
 preprocessed_outputs/
   01_eda.ipynb                            step 2: EDA and checks
@@ -118,10 +121,8 @@ preprocessed_outputs/
   analysis_and_visualization/
     03_analyses.ipynb                     step 4: analyses A–F
     analysis_*.csv, figures/analysis_*.png
-report/                                   project report: LaTeX source (report.tex) and PDF
+report/                                   project report: PID4_TrafficIN.pdf, LaTeX source (report.tex), figures
 ui/                                       SD Flow: map-based prediction explorer (React) + live prediction server, see ui/README.md
-PROJECT_NOTES.md                          all numbers and decisions (for the report and viva)
-MODELS_GUIDE.md                           rules for a fair comparison
 ```
 
 ## Using a trained model

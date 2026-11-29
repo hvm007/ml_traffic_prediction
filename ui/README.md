@@ -37,7 +37,7 @@ server the panel explains how to start it and everything else keeps working from
 
 ## Notes
 - Needs internet only for the basemap tiles. Offline, sensors still render on a plain dark canvas.
-- All six models are in the UI, including Random Forest (the shipped forest under 95 MB; see `PROJECT_NOTES.md` §17).
+- All six models are in the UI, including Random Forest (the best forest under 95 MB; see section 7 of the report).
 - Keys: Space play/pause, ←/→ ±1 h, Shift+←/→ ±1 day, `[` / `]` slower / faster, Esc deselect sensor.
 - Playback speed: presets, a slider and an exact value (0.25–72 hours of data per second).
 - This is a backtest on recorded 2019 data (Nov–Dec): predictions exist for days that have already happened, so the

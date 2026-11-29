@@ -1,10 +1,11 @@
 # Report
 
-`report.tex` is the source of the report; `Traffic_Prediction_Report.pdf` is the compiled result (6 pages). Figures are in `figures/`.
+`PID4_TrafficIN.pdf` is the project report (11 pages); `report.tex` is its LaTeX source. Figures are in `figures/`;
+`make_results_figure.py` draws `figures/results_overview.png` from `preprocessed_outputs/model_results.csv` and
+`model_bootstrap_ci.csv`.
 
-Rebuild after editing (any TeX Live with `pdflatex`; run twice so the table of contents is correct):
+Rebuild after editing (any TeX Live with `pdflatex`; run twice so references are resolved):
 
     cd report
     pdflatex report.tex && pdflatex report.tex
-
-Team names and roll numbers are in the title block of `report.tex`.
+    copy report.pdf PID4_TrafficIN.pdf      (Windows)   or   cp report.pdf PID4_TrafficIN.pdf
