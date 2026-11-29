@@ -76,7 +76,7 @@ Run the notebooks in this order (each one reads the outputs of the previous one)
 On a 2-core machine step 3 takes about 65 minutes and step 4 about 50 minutes; a normal laptop is several times faster.
 
 
-From the command line:
+From the command line (steps 3 and 4 need no raw data):
 
 ```bash
 cd preprocessed_outputs
@@ -106,8 +106,9 @@ temporary folder and are never used for reported results.
 ## Repository layout
 
 ```
+requirements.txt                          pinned Python packages (needed to load the saved models)
 traffic_eda_preprocessing_sd.ipynb        step 1: cleaning, features, split, baselines
-preprocessed_outputs/
+preprocessed_outputs/                     data, models and results, plus the notebooks for steps 2-3
   01_eda.ipynb                            step 2: EDA and checks
   02_models.ipynb                         step 3: benchmarking
   config.json                             features, groups, split dates, sensor lists
@@ -118,7 +119,11 @@ preprocessed_outputs/
   model_results.csv                       consolidated results (val / test / holdout sensors)
   model_tuning_log.csv, model_hparams.json   every configuration tried, and the ones selected
   model_bootstrap_ci.csv, model_sensor_win_rates.csv, model_seed_consistency.csv   consistency checks
-  baselines.csv, sensor_quality.csv, sensor_monthly_missing.csv, figures/
+  baselines.csv                           baseline scores: persistence, same hour last week, historical average
+  baselines_recomputed.csv                the same baselines recomputed independently in 01_eda (a check)
+  sensor_quality.csv                      per sensor: role, flagged readings, missing %, lane check, road neighbours
+  sensor_monthly_missing.csv              per sensor: missing % per month and the test for the September increase
+  figures/                                01_*.png to 11_*.png from step 1, eda_*.png from step 2
   analysis_and_visualization/
     03_analyses.ipynb                     step 4: analyses A–F
     analysis_*.csv, figures/analysis_*.png
@@ -148,7 +153,8 @@ the model live for any sensor and hour, with a "what if" on the latest reading.
 
 ```bash
 cd ui && npm install && npm run dev                # http://localhost:5173  (needs Node 18+)
-.venv/bin/python ui/server/serve.py                # second terminal: live model server (optional)
+.venv/bin/python ui/server/serve.py                # second terminal, from the repo root: live model server (optional)
+                                                   # Windows: .venv\Scripts\python ui\server\serve.py
 ```
 
 Details, shortcuts and how the data is produced: [`ui/README.md`](ui/README.md).

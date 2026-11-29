@@ -15,6 +15,8 @@ To regenerate, from the repo root:
     .venv/bin/python ui/scripts/precompute.py              # ~15 s, writes ui/public/data/
     .venv/bin/python ui/scripts/precompute.py --shap-only  # optional, ~35 min, powers "Why this prediction"
 
+On Windows use `.venv\Scripts\pip` and `.venv\Scripts\python` instead of `.venv/bin/...`.
+
 Then:
 
     cd ui && npm install && npm run dev      # http://localhost:5173
@@ -23,6 +25,7 @@ Then:
 In a second terminal, from the repo root:
 
     .venv/bin/python ui/server/serve.py      # http://127.0.0.1:8000, or `npm run api` from ui/
+    .venv\Scripts\python ui\server\serve.py   # the same on Windows (`npm run api` works only on macOS/Linux)
 
 Select a sensor and the **Run the model live** panel calls the trained model right now through `/api/predict`
 (Vite proxies `/api` to the server). It takes the model-ready feature row for that sensor and hour from
