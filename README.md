@@ -118,7 +118,7 @@ preprocessed_outputs/
   analysis_and_visualization/
     03_analyses.ipynb                     step 4: analyses A–F
     analysis_*.csv, figures/analysis_*.png
-report/                                   project report (PDF) and its HTML source
+report/                                   project report: LaTeX source (report.tex) and PDF
 ui/                                       SD Flow: map-based prediction explorer (React) + live prediction server, see ui/README.md
 PROJECT_NOTES.md                          all numbers and decisions (for the report and viva)
 MODELS_GUIDE.md                           rules for a fair comparison

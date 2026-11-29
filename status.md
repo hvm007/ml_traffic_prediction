@@ -69,7 +69,7 @@ Simple prediction rules that every model must beat (test set, vehicles/hour):
 - [x] Analyses A–F (`preprocessed_outputs/analysis_and_visualization/03_analyses.ipynb`), with written interpretations.
 - [x] README and pinned `requirements.txt`.
 - [x] Build a user interface to view predictions (Het) — `ui/` (SD Flow map explorer); see `ui/README.md`.
-- [x] Final PDF report: `report/Traffic_Prediction_Report.pdf` (source `report/report.html`).
+- [x] Final PDF report: `report/Traffic_Prediction_Report.pdf` (source `report/report.tex`).
 
 ## Files
 | File / folder | What it is |
