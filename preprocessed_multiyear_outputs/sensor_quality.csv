@@ -1,0 +1,717 @@
+sensor,Fwy,role,flagged_readings_5min,outage_days,raw_missing_%,train_missing_after_clean_%,flow_per_lane_vs_neighbours,lane_check,has_road_nbrs,spikes_5min_kept
+1114091,I5-N,modelling,0,0,0.014,0.015,1.04,passed,1,6
+1118333,I5-N,eligible (neighbour only),0,0,0.016,0.015,0.622,passed,1,11
+1118348,I5-N,eligible (neighbour only),39,0,0.015,0.046,0.524,passed,1,12
+1114720,I5-N,eligible (neighbour only),0,0,0.013,0.015,0.716,passed,1,4
+1118352,I5-N,eligible (neighbour only),0,0,0.014,0.015,0.588,passed,1,11
+1118743,I5-N,holdout,0,0,0.013,0.015,1.246,passed,1,4
+1120362,I5-N,eligible (neighbour only),0,0,0.015,0.015,0.923,passed,1,6
+1118796,I5-N,eligible (neighbour only),0,0,0.015,0.015,1.001,passed,1,6
+1118735,I5-N,eligible (neighbour only),0,0,0.013,0.015,1.229,passed,1,5
+1118450,I5-N,eligible (neighbour only),0,0,0.015,0.015,0.95,passed,1,111
+1114190,I5-N,modelling,0,0,0.017,0.015,0.85,passed,1,48
+1118458,I5-N,eligible (neighbour only),1,1,14.809,0.015,1.126,passed,1,2
+1118479,I5-N,holdout,0,0,0.013,0.015,0.972,passed,1,3
+1114205,I5-N,eligible (neighbour only),0,0,0.014,0.015,0.928,passed,1,21
+1125469,I5-N,eligible (neighbour only),0,0,0.016,0.015,1.056,passed,1,62
+1114211,I5-N,eligible (neighbour only),0,0,0.016,0.015,1.14,passed,1,8
+1126864,I5-N,not used,0,0,52.884,100.0,,not assessed (no same-direction neighbour),1,1
+1117762,I5-N,eligible (neighbour only),0,0,0.012,0.015,1.04,passed,1,9
+1114219,I5-N,eligible (neighbour only),0,0,0.107,0.015,0.798,passed,1,8
+1117782,I5-N,eligible (neighbour only),0,0,0.015,0.015,0.842,passed,1,160
+1117809,I5-N,eligible (neighbour only),0,0,0.016,0.015,1.045,passed,1,6
+1117748,I5-N,eligible (neighbour only),0,0,0.977,1.259,1.082,passed,1,7
+1113976,I5-N,eligible (neighbour only),0,0,0.016,0.015,1.049,passed,1,3
+1117741,I5-N,modelling,0,0,0.013,0.015,1.021,passed,1,6
+1108603,I5-N,eligible (neighbour only),0,0,0.013,0.015,0.986,passed,1,9
+1117835,I5-N,eligible (neighbour only),0,0,0.013,0.015,0.776,passed,1,8
+1117717,I5-N,eligible (neighbour only),0,0,0.013,0.015,0.939,passed,1,6
+1118078,I5-N,modelling,0,0,0.013,0.015,1.012,passed,1,8
+1108611,I5-N,eligible (neighbour only),0,0,0.012,0.015,0.83,passed,1,10
+1108613,I5-N,eligible (neighbour only),0,0,0.013,0.015,0.949,passed,1,2
+1114050,I5-N,eligible (neighbour only),0,0,0.014,0.015,1.096,passed,1,4
+1108617,I5-N,eligible (neighbour only),0,0,0.014,0.015,1.163,passed,1,3
+1118496,I5-N,eligible (neighbour only),0,0,0.016,0.015,1.032,passed,1,13
+1126411,I5-N,eligible (neighbour only),0,0,0.015,0.015,0.846,passed,1,7
+1114805,I5-N,eligible (neighbour only),722,0,0.015,0.595,0.902,passed,1,97
+1114035,I5-N,eligible (neighbour only),154,0,0.015,0.137,1.186,passed,1,12
+1108547,I5-N,modelling,0,0,0.013,0.015,1.299,passed,1,8
+1118707,I5-N,eligible (neighbour only),0,0,0.015,0.015,1.119,passed,1,29
+1118521,I5-N,eligible (neighbour only),0,0,0.016,0.015,0.982,passed,1,7
+1108665,I5-N,eligible (neighbour only),0,0,0.015,0.015,1.054,passed,1,33
+1119637,I5-N,modelling,116,0,0.016,0.038,0.973,passed,1,27
+1122594,I5-N,modelling,303,0,0.014,0.069,0.918,passed,1,34
+1118537,I5-N,eligible (neighbour only),276,0,0.013,0.031,1.056,passed,1,41
+1114296,I5-N,eligible (neighbour only),153,0,0.015,0.015,1.061,passed,1,19
+1118544,I5-N,holdout,77,0,0.013,0.069,0.997,passed,1,25
+1108719,I5-N,modelling,824,0,0.014,0.176,1.215,passed,1,47
+1123086,I5-N,eligible (neighbour only),1140,0,0.016,0.336,1.075,passed,1,17
+1123087,I5-N,eligible (neighbour only),1443,1,14.81,0.397,0.852,passed,1,28
+1122536,I5-N,eligible (neighbour only),0,0,0.016,0.015,0.98,passed,1,22
+1118170,I5-N,eligible (neighbour only),91,0,0.014,0.061,0.499,passed,1,19
+1122552,I5-N,eligible (neighbour only),0,0,0.016,0.015,1.165,passed,1,7
+1122575,I5-N,eligible (neighbour only),0,0,0.016,0.015,0.903,passed,1,6
+1108437,I5-N,eligible (neighbour only),0,0,0.014,0.015,1.245,passed,1,24
+1115277,I5-N,eligible (neighbour only),83,0,0.013,0.015,0.495,passed,1,59
+1119828,I5-N,eligible (neighbour only),19,0,0.014,0.015,1.041,passed,1,45
+1108507,I5-N,eligible (neighbour only),0,0,0.016,0.015,0.92,passed,1,7
+1119679,I5-N,modelling,0,0,0.014,0.015,0.944,passed,1,8
+1119850,I5-N,eligible (neighbour only),0,0,0.014,0.015,0.937,passed,1,17
+1108509,I5-N,eligible (neighbour only),0,0,0.015,0.015,1.064,passed,1,13
+1126614,I5-N,not used,576,2,6.043,12.103,0.878,passed,1,10
+1108512,I5-N,eligible (neighbour only),0,0,0.015,0.015,0.921,passed,1,7
+1119659,I5-N,eligible (neighbour only),0,0,0.016,0.015,1.03,passed,1,15
+1122507,I5-N,eligible (neighbour only),0,0,0.014,0.015,1.008,passed,1,9
+1119865,I5-N,eligible (neighbour only),288,1,0.013,0.015,0.986,passed,1,85
+1125314,I5-N,modelling,0,0,0.014,0.015,1.014,passed,1,20
+1119871,I5-N,eligible (neighbour only),0,0,0.013,0.015,0.989,passed,1,20
+1122512,I5-N,eligible (neighbour only),0,0,0.016,0.015,0.964,passed,1,21
+1119879,I5-N,eligible (neighbour only),0,0,0.015,0.015,1.072,passed,1,21
+1108651,I5-N,eligible (neighbour only),18,0,0.016,0.015,1.01,passed,1,16
+1119890,I5-N,modelling,0,0,0.014,0.015,1.098,passed,1,79
+1108663,I5-N,eligible (neighbour only),37,0,0.014,0.015,1.02,passed,1,17
+1119903,I5-N,eligible (neighbour only),0,0,0.013,0.015,0.96,passed,1,31
+1108682,I5-N,eligible (neighbour only),91,0,0.014,0.076,1.011,passed,1,15
+1119921,I5-N,eligible (neighbour only),0,0,0.013,0.015,1.047,passed,1,93
+1108687,I5-N,modelling,0,0,0.015,0.015,0.895,passed,1,21
+1108659,I5-N,eligible (neighbour only),0,0,0.013,0.015,0.938,passed,1,13
+1119928,I5-N,eligible (neighbour only),0,0,0.013,0.015,1.048,passed,1,72
+1119934,I5-N,eligible (neighbour only),0,0,0.015,0.015,1.123,passed,1,65
+1119941,I5-N,eligible (neighbour only),0,0,0.014,0.015,1.073,passed,1,94
+1119947,I5-N,eligible (neighbour only),0,0,0.015,0.015,1.072,passed,1,86
+1115289,I5-N,eligible (neighbour only),0,0,0.015,0.015,0.817,passed,1,13
+1115304,I5-N,eligible (neighbour only),82,0,0.013,0.015,1.221,passed,1,11
+1115306,I5-N,eligible (neighbour only),0,0,0.013,0.015,1.183,passed,1,17
+1115314,I5-N,eligible (neighbour only),0,0,0.014,0.015,1.163,passed,1,22
+1115323,I5-N,eligible (neighbour only),0,0,0.014,0.015,1.08,passed,1,23
+1119960,I5-N,modelling,450,0,0.015,0.343,0.845,passed,1,21
+1119972,I5-N,eligible (neighbour only),0,0,0.014,0.015,1.013,passed,1,97
+1119984,I5-N,eligible (neighbour only),0,0,0.015,0.015,0.997,passed,1,72
+1119990,I5-N,eligible (neighbour only),0,0,0.013,0.015,1.038,passed,1,46
+1121692,I5-N,eligible (neighbour only),0,0,0.013,0.015,0.866,passed,1,19
+1121707,I5-N,eligible (neighbour only),0,0,0.015,0.015,,not assessed (no same-direction neighbour),0,16
+1121715,I5-N,modelling,0,0,0.014,0.015,,not assessed (no same-direction neighbour),0,35
+1121724,I5-N,eligible (neighbour only),0,0,0.014,0.015,,not assessed (no same-direction neighbour),0,40
+1121731,I5-N,eligible (neighbour only),0,0,0.014,0.015,0.945,passed,1,29
+1121737,I5-N,not used,0,0,31.701,63.561,,not assessed (no same-direction neighbour),1,18
+1114228,I5-S,modelling,620,2,0.016,0.221,1.06,passed,1,100
+1118326,I5-S,holdout,319,1,0.015,0.206,0.951,passed,1,24
+1118341,I5-S,eligible (neighbour only),429,1,0.015,0.206,0.779,passed,1,5
+1114721,I5-S,eligible (neighbour only),458,1,0.014,0.206,1.11,passed,1,13
+1118365,I5-S,modelling,385,1,0.014,0.198,0.992,passed,1,8
+1118372,I5-S,eligible (neighbour only),0,0,0.015,0.015,1.387,passed,1,15
+1118379,I5-S,eligible (neighbour only),161,0,0.015,0.015,0.804,passed,1,18
+1118695,I5-S,not used,0,0,6.043,12.103,1.403,passed,1,41
+1123133,I5-S,eligible (neighbour only),161,0,0.015,0.015,1.228,passed,1,2
+1120356,I5-S,eligible (neighbour only),0,0,0.015,0.015,0.806,passed,1,9
+1118413,I5-S,eligible (neighbour only),13,0,0.014,0.023,1.134,passed,1,20
+1118428,I5-S,modelling,0,0,0.015,0.015,1.099,passed,1,11
+1118472,I5-S,eligible (neighbour only),0,0,0.016,0.015,1.02,passed,1,8
+1118442,I5-S,modelling,0,0,11.52,0.015,1.151,passed,1,9
+1122601,I5-S,not used,2027,4,11.521,1.374,0.141,failed (under-counting),1,3
+1114240,I5-S,eligible (neighbour only),346,0,0.016,0.015,1.409,passed,1,37
+1118465,I5-S,eligible (neighbour only),0,0,0.014,0.015,1.393,passed,1,24
+1114254,I5-S,eligible (neighbour only),0,0,0.016,0.015,1.007,passed,1,15
+1118076,I5-S,eligible (neighbour only),0,0,0.015,0.015,0.748,passed,1,17
+1117755,I5-S,eligible (neighbour only),0,0,0.015,0.015,0.948,passed,1,12
+1114268,I5-S,modelling,0,0,0.015,0.015,0.802,passed,1,4
+1117774,I5-S,eligible (neighbour only),0,0,0.015,0.015,0.941,passed,1,9
+1117789,I5-S,eligible (neighbour only),0,0,0.016,0.015,1.298,passed,1,10
+1117810,I5-S,eligible (neighbour only),0,0,0.016,0.015,0.771,passed,1,20
+1117683,I5-S,modelling,0,0,0.018,0.015,0.905,passed,1,16
+1108417,I5-S,eligible (neighbour only),0,0,0.014,0.015,1.112,passed,1,13
+1117734,I5-S,eligible (neighbour only),0,0,0.014,0.015,1.094,passed,1,11
+1108605,I5-S,eligible (neighbour only),18,0,0.014,0.015,1.05,passed,1,16
+1118702,I5-S,eligible (neighbour only),0,0,0.014,0.015,1.068,passed,1,19
+1108609,I5-S,eligible (neighbour only),0,0,0.013,0.015,0.88,passed,1,12
+1117871,I5-S,modelling,0,0,0.014,0.015,1.043,passed,1,4
+1108615,I5-S,holdout,0,0,0.014,0.015,1.004,passed,1,14
+1117818,I5-S,modelling,0,0,0.014,0.015,1.103,passed,1,15
+1126426,I5-S,modelling,0,0,0.016,0.015,1.02,passed,1,16
+1114806,I5-S,not used,0,0,13.35,26.755,1.088,passed,1,16
+1108711,I5-S,eligible (neighbour only),0,0,0.014,0.015,1.065,passed,1,11
+1108693,I5-S,modelling,0,0,0.016,0.015,0.958,passed,1,23
+1119307,I5-S,eligible (neighbour only),0,0,0.016,0.015,0.854,passed,1,18
+1118529,I5-S,eligible (neighbour only),0,0,0.015,0.015,0.936,passed,1,17
+1108667,I5-S,eligible (neighbour only),0,0,0.015,0.015,1.063,passed,1,28
+1119817,I5-S,eligible (neighbour only),0,0,0.014,0.015,0.891,passed,1,62
+1108669,I5-S,eligible (neighbour only),552,0,0.014,0.107,1.021,passed,1,12
+1108452,I5-S,eligible (neighbour only),40,0,0.015,0.015,0.931,passed,1,11
+1108498,I5-S,eligible (neighbour only),1232,0,0.014,0.298,0.811,passed,1,13
+1122544,I5-S,eligible (neighbour only),0,0,0.015,0.015,1.089,passed,1,38
+1120754,I5-S,eligible (neighbour only),147,0,0.013,0.061,0.609,passed,1,13
+1122567,I5-S,eligible (neighbour only),138,0,0.015,0.061,0.67,passed,1,1
+1122560,I5-S,eligible (neighbour only),0,0,0.014,0.015,1.425,passed,1,30
+1122583,I5-S,eligible (neighbour only),0,0,0.015,0.015,1.097,passed,1,24
+1108434,I5-S,eligible (neighbour only),0,0,0.013,0.015,1.54,passed,1,21
+1119834,I5-S,eligible (neighbour only),0,0,0.014,0.015,1.381,passed,1,23
+1119528,I5-S,eligible (neighbour only),0,0,33.251,0.015,1.143,passed,1,12
+1119842,I5-S,modelling,0,0,33.251,0.015,1.062,passed,1,52
+1108468,I5-S,eligible (neighbour only),0,0,0.015,0.015,1.049,passed,1,25
+1108471,I5-S,eligible (neighbour only),0,0,0.015,0.015,1.119,passed,1,15
+1119653,I5-S,eligible (neighbour only),55,1,11.52,0.053,0.903,passed,1,67
+1108473,I5-S,modelling,0,0,0.016,0.015,0.943,passed,1,21
+1119666,I5-S,eligible (neighbour only),62,0,0.015,0.061,1.051,passed,1,14
+1108475,I5-S,eligible (neighbour only),0,0,0.013,0.015,1.011,passed,1,15
+1108477,I5-S,eligible (neighbour only),0,0,0.013,0.015,0.981,passed,1,22
+1108479,I5-S,eligible (neighbour only),0,0,0.013,0.015,0.916,passed,1,15
+1119877,I5-S,eligible (neighbour only),0,0,0.014,0.015,1.095,passed,1,16
+1108723,I5-S,eligible (neighbour only),175,0,0.014,0.015,0.969,passed,1,23
+1119897,I5-S,eligible (neighbour only),0,0,0.013,0.015,0.765,passed,1,86
+1108725,I5-S,holdout,0,0,0.013,0.015,1.007,passed,1,21
+1119909,I5-S,eligible (neighbour only),0,0,0.013,0.015,1.134,passed,1,46
+1108680,I5-S,eligible (neighbour only),0,0,0.013,0.015,1.022,passed,1,10
+1119915,I5-S,eligible (neighbour only),0,0,0.013,0.015,1.025,passed,1,12
+1108685,I5-S,eligible (neighbour only),0,0,0.012,0.015,0.906,passed,1,7
+1108661,I5-S,eligible (neighbour only),0,0,0.013,0.015,1.035,passed,1,12
+1108560,I5-S,eligible (neighbour only),0,0,0.012,0.015,1.041,passed,1,7
+1108657,I5-S,eligible (neighbour only),0,0,0.012,0.015,0.971,passed,1,15
+1108463,I5-S,eligible (neighbour only),0,0,0.013,0.015,1.098,passed,1,30
+1108461,I5-S,eligible (neighbour only),0,0,0.013,0.015,1.047,passed,1,14
+1108459,I5-S,eligible (neighbour only),18,0,0.013,0.015,0.918,passed,1,20
+1108672,I5-S,eligible (neighbour only),0,0,0.012,0.015,0.895,passed,1,16
+1115348,I5-S,eligible (neighbour only),1,1,11.519,0.015,0.796,passed,1,18
+1122257,I5-S,eligible (neighbour only),0,0,0.013,0.015,0.856,passed,1,27
+1119954,I5-S,eligible (neighbour only),0,0,0.013,0.015,0.887,passed,1,39
+1119966,I5-S,eligible (neighbour only),0,0,0.014,0.015,0.958,passed,1,143
+1119978,I5-S,eligible (neighbour only),0,0,0.014,0.015,1.02,passed,1,45
+1119997,I5-S,eligible (neighbour only),0,0,0.013,0.015,1.023,passed,1,38
+1121702,I5-S,eligible (neighbour only),0,0,0.013,0.015,1.012,passed,1,31
+1121712,I5-S,eligible (neighbour only),0,0,0.014,0.015,1.056,passed,1,13
+1121722,I5-S,eligible (neighbour only),0,0,11.519,0.015,,not assessed (no same-direction neighbour),1,20
+1121734,I5-S,eligible (neighbour only),0,0,0.015,0.015,,not assessed (no same-direction neighbour),0,44
+1111514,I8-E,eligible (neighbour only),1255,0,0.015,0.633,0.702,passed,1,19
+1108728,I8-E,eligible (neighbour only),647,0,0.016,0.534,0.764,passed,1,18
+1114540,I8-E,eligible (neighbour only),109,0,0.016,0.092,0.705,passed,1,19
+1113486,I8-E,eligible (neighbour only),21,0,0.016,0.031,0.922,passed,1,99
+1115356,I8-E,modelling,288,1,0.015,0.198,1.023,passed,1,1
+1115413,I8-E,eligible (neighbour only),0,0,0.015,0.015,1.001,passed,1,5
+1115432,I8-E,eligible (neighbour only),0,0,0.015,0.015,1.315,passed,1,3
+1115438,I8-E,eligible (neighbour only),0,0,0.016,0.015,1.346,passed,1,5
+1111551,I8-E,not used,124,0,20.467,19.864,1.09,passed,1,356
+1115420,I8-E,eligible (neighbour only),44,1,14.808,0.015,0.822,passed,1,10
+1115426,I8-E,eligible (neighbour only),0,0,0.015,0.015,0.819,passed,1,21
+1111566,I8-E,holdout,0,0,0.014,0.015,0.927,passed,1,4
+1115444,I8-E,eligible (neighbour only),173,0,0.015,0.015,1.125,passed,1,7
+1116783,I8-E,eligible (neighbour only),0,0,0.014,0.015,0.849,passed,1,5
+1111565,I8-E,modelling,12,0,0.015,0.015,1.048,passed,1,11
+1111549,I8-E,eligible (neighbour only),0,0,0.018,0.015,1.03,passed,1,17
+1115450,I8-E,eligible (neighbour only),0,0,0.014,0.015,0.942,passed,1,448
+1108366,I8-E,eligible (neighbour only),236,0,0.015,0.046,0.862,passed,1,27
+1118752,I8-E,not used,0,0,6.045,12.103,1.056,passed,1,6
+1111564,I8-E,modelling,0,0,0.016,0.015,1.088,passed,1,5
+1114573,I8-E,eligible (neighbour only),0,0,0.016,0.015,1.013,passed,1,8
+1111535,I8-E,eligible (neighbour only),288,1,0.016,0.198,1.018,passed,1,14
+1111534,I8-E,eligible (neighbour only),136,0,0.015,0.031,0.873,passed,1,42
+1115463,I8-E,eligible (neighbour only),0,0,0.939,0.679,0.949,passed,1,359
+1111530,I8-E,eligible (neighbour only),91,0,0.015,0.015,0.778,passed,1,10
+1111532,I8-E,eligible (neighbour only),206,0,0.015,0.038,1.311,passed,1,17
+1111531,I8-E,eligible (neighbour only),86,0,0.015,0.053,1.108,passed,1,7
+1122637,I8-E,modelling,0,0,0.015,0.015,0.942,passed,1,11
+1122636,I8-E,eligible (neighbour only),0,0,0.015,0.015,1.034,passed,1,7
+1122645,I8-E,eligible (neighbour only),0,0,0.016,0.015,1.034,passed,1,8
+1122646,I8-E,eligible (neighbour only),0,0,0.015,0.015,1.132,passed,1,12
+1115620,I8-E,modelling,63,0,0.015,0.061,1.122,passed,1,27
+1115477,I8-E,eligible (neighbour only),22,0,0.016,0.031,0.997,passed,1,16
+1116593,I8-E,eligible (neighbour only),216,0,14.808,0.168,1.09,passed,1,14
+1116594,I8-E,eligible (neighbour only),29,0,14.809,0.038,0.957,passed,1,14
+1115624,I8-E,eligible (neighbour only),0,0,0.015,0.015,0.948,passed,1,15
+1115486,I8-E,eligible (neighbour only),54,0,0.015,0.053,0.968,passed,1,10
+1115490,I8-E,modelling,0,0,0.015,0.015,0.941,passed,1,8
+1115628,I8-E,eligible (neighbour only),0,0,0.015,0.015,0.965,passed,1,11
+1114546,I8-W,eligible (neighbour only),44,0,0.015,0.061,0.784,passed,1,20
+1116574,I8-W,eligible (neighbour only),395,0,0.016,0.053,1.075,passed,1,13
+1115528,I8-W,eligible (neighbour only),454,2,14.808,0.221,1.067,passed,1,12
+1115517,I8-W,eligible (neighbour only),24,0,0.015,0.015,1.144,passed,1,11
+1115555,I8-W,modelling,61,0,0.015,0.023,1.097,passed,1,12
+1115565,I8-W,eligible (neighbour only),80,0,0.015,0.015,1.053,passed,1,13
+1111552,I8-W,eligible (neighbour only),0,0,10.608,0.015,1.081,passed,1,2
+1116165,I8-W,eligible (neighbour only),364,0,10.608,0.053,1.04,passed,1,10
+1115548,I8-W,modelling,0,0,0.014,0.015,1.147,passed,1,6
+1111540,I8-W,eligible (neighbour only),0,0,0.015,0.015,1.065,passed,1,6
+1115572,I8-W,eligible (neighbour only),0,0,0.016,0.015,1.089,passed,1,11
+1111541,I8-W,eligible (neighbour only),0,0,0.015,0.015,0.84,passed,1,5
+1115578,I8-W,eligible (neighbour only),0,0,0.015,0.015,0.97,passed,1,9
+1111550,I8-W,not used,0,0,6.054,12.103,0.944,passed,1,11
+1122623,I8-W,modelling,0,0,0.018,0.015,0.836,passed,1,8
+1115584,I8-W,eligible (neighbour only),0,0,0.016,0.015,0.933,passed,1,13
+1115592,I8-W,eligible (neighbour only),0,0,0.016,0.015,0.938,passed,1,18
+1115600,I8-W,eligible (neighbour only),0,0,0.037,0.023,1.094,passed,1,12
+1127052,I8-W,not used,120,0,89.407,100.0,,not assessed (no same-direction neighbour),1,32
+1118760,I8-W,not used,0,0,6.043,12.103,0.947,passed,1,8
+1108333,I8-W,not used,103640,0,0.015,44.94,1.4,passed,1,26
+1127026,I8-W,not used,955,0,85.206,100.0,,not assessed (no same-direction neighbour),1,60
+1118767,I8-W,eligible (neighbour only),14,0,0.014,0.023,1.262,passed,1,6
+1108341,I8-W,holdout,15,0,0.015,0.023,1.1,passed,1,5
+1108343,I8-W,eligible (neighbour only),274,0,0.015,0.023,0.854,passed,1,10
+1108345,I8-W,eligible (neighbour only),0,0,0.016,0.015,0.847,passed,1,7
+1108423,I8-W,eligible (neighbour only),15,0,0.016,0.023,0.692,passed,1,9
+1108347,I8-W,eligible (neighbour only),628,2,0.015,0.229,0.752,passed,1,26
+1115608,I8-W,eligible (neighbour only),0,0,0.035,0.023,1.114,passed,1,10
+1108385,I8-W,modelling,14,0,0.015,0.015,1.056,passed,1,1
+1108351,I8-W,modelling,0,0,0.015,0.015,1.323,passed,1,7
+1108356,I8-W,eligible (neighbour only),21,0,0.015,0.031,1.17,passed,1,53
+1111561,I8-W,eligible (neighbour only),21,0,0.015,0.031,1.076,passed,1,5
+1108387,I8-W,eligible (neighbour only),0,0,0.016,0.015,0.838,passed,1,5
+1108353,I8-W,eligible (neighbour only),19,0,0.015,0.015,1.118,passed,1,21
+1111563,I8-W,not used,0,0,6.861,13.744,0.752,passed,1,4
+1108358,I8-W,eligible (neighbour only),0,0,0.015,0.015,1.189,passed,1,9
+1115612,I8-W,eligible (neighbour only),17,0,0.015,0.031,1.247,passed,1,7
+1115537,I8-W,eligible (neighbour only),0,0,0.016,0.015,0.675,passed,1,4
+1115616,I8-W,eligible (neighbour only),14,0,0.015,0.031,1.324,passed,1,8
+1115541,I8-W,eligible (neighbour only),13,0,0.016,0.015,0.795,passed,1,197
+1111569,I8-W,eligible (neighbour only),14,0,0.014,0.015,1.267,passed,1,2
+1108389,I8-W,eligible (neighbour only),382,0,0.015,0.267,1.022,passed,1,9
+1108419,I8-W,eligible (neighbour only),24,0,0.016,0.015,0.857,passed,1,12
+1111575,I8-W,eligible (neighbour only),24,0,0.015,0.015,0.867,passed,1,3
+1113364,I8-W,eligible (neighbour only),0,0,0.016,0.015,,not assessed (no same-direction neighbour),0,4
+1108421,I8-W,modelling,0,0,0.016,0.015,0.761,passed,1,12
+1126484,SR11-E,not used,55,0,85.206,100.0,,not assessed (no same-direction neighbour),1,0
+1126497,SR11-W,not used,12,0,85.206,100.0,,not assessed (no same-direction neighbour),1,0
+1126505,SR11-W,not used,56,0,85.207,100.0,,not assessed (no same-direction neighbour),1,0
+1126517,SR11-W,not used,244,0,85.206,100.0,,not assessed (no same-direction neighbour),1,3
+1119689,I15-N,modelling,17,0,0.014,0.015,0.689,passed,1,6
+1119694,I15-N,eligible (neighbour only),0,0,0.016,0.015,1.125,passed,1,57
+1119808,I15-N,eligible (neighbour only),0,0,0.015,0.015,1.122,passed,1,6
+1118886,I15-N,eligible (neighbour only),0,0,0.015,0.015,1.217,passed,1,6
+1123114,I15-N,eligible (neighbour only),68,0,0.024,0.069,0.944,passed,1,306
+1118923,I15-N,modelling,33,0,0.015,0.046,0.881,passed,1,7
+1108747,I15-N,eligible (neighbour only),29,0,0.014,0.038,0.757,passed,1,10
+1108749,I15-N,eligible (neighbour only),39,0,0.014,0.046,0.892,passed,1,6
+1108751,I15-N,eligible (neighbour only),29,0,0.016,0.038,0.999,passed,1,8
+1119715,I15-N,not used,118,0,6.86,13.79,0.86,passed,1,5
+1117890,I15-N,eligible (neighbour only),0,0,0.015,0.015,1.163,passed,1,13
+1108676,I15-N,eligible (neighbour only),0,0,0.014,0.015,0.898,passed,1,20
+1108528,I15-N,eligible (neighbour only),0,0,0.015,0.015,1.118,passed,1,14
+1114044,I15-N,modelling,0,0,0.014,0.015,1.117,passed,1,9
+1115649,I15-N,eligible (neighbour only),0,0,0.014,0.015,0.85,passed,1,15
+1108655,I15-N,eligible (neighbour only),0,0,0.014,0.015,1.179,passed,1,9
+1115656,I15-N,eligible (neighbour only),0,0,0.014,0.015,1.024,passed,1,10
+1108531,I15-N,modelling,0,0,0.014,0.015,1.132,passed,1,11
+1115663,I15-N,eligible (neighbour only),0,0,0.013,0.015,0.967,passed,1,11
+1108534,I15-N,eligible (neighbour only),0,0,0.013,0.015,0.94,passed,1,18
+1115672,I15-N,eligible (neighbour only),47,0,0.014,0.053,1.006,passed,1,20
+1115713,I15-N,eligible (neighbour only),21,0,0.013,0.031,0.995,passed,1,27
+1120611,I15-N,eligible (neighbour only),21,0,1.303,1.145,0.856,passed,1,13
+1115721,I15-N,eligible (neighbour only),300,1,0.834,0.672,0.868,passed,1,5
+1117909,I15-N,eligible (neighbour only),4896,17,0.015,0.015,0.905,passed,1,98
+1108536,I15-N,holdout,0,0,15.431,0.015,1.128,passed,1,8
+1122469,I15-N,modelling,0,0,0.016,0.015,0.833,passed,1,3
+1120167,I15-N,eligible (neighbour only),17,0,0.019,0.031,0.975,passed,1,6
+1108439,I15-N,eligible (neighbour only),0,0,0.017,0.015,0.97,passed,1,6
+1115739,I15-N,eligible (neighbour only),937,0,0.105,0.641,1.027,passed,1,7
+1108415,I15-N,eligible (neighbour only),0,0,0.014,0.015,1.013,passed,1,12
+1115749,I15-N,eligible (neighbour only),0,0,0.02,0.015,0.993,passed,1,14
+1108717,I15-N,eligible (neighbour only),0,0,0.013,0.015,1.127,passed,1,15
+1108585,I15-N,eligible (neighbour only),0,0,0.015,0.015,1.103,passed,1,17
+1122487,I15-N,eligible (neighbour only),467,0,0.014,0.404,0.961,passed,1,47
+1113985,I15-N,eligible (neighbour only),0,0,0.015,0.015,1.081,passed,1,16
+1123003,I15-N,not used,0,0,7.168,13.782,1.071,passed,1,385
+1123002,I15-N,not used,0,0,6.866,13.744,0.952,passed,1,11
+1108590,I15-N,eligible (neighbour only),0,0,0.015,0.015,1.109,passed,1,8
+1123029,I15-N,eligible (neighbour only),0,0,0.017,0.015,0.969,passed,1,11
+1123031,I15-N,eligible (neighbour only),284,0,0.057,0.191,0.906,passed,1,224
+1108592,I15-N,eligible (neighbour only),0,0,0.016,0.015,1.036,passed,1,15
+1120994,I15-N,eligible (neighbour only),0,0,0.015,0.015,0.999,passed,1,12
+1121001,I15-N,eligible (neighbour only),0,0,0.016,0.015,0.98,passed,1,6
+1108597,I15-N,eligible (neighbour only),0,0,0.016,0.015,1.082,passed,1,16
+1121037,I15-N,eligible (neighbour only),0,0,0.017,0.015,0.934,passed,1,14
+1121038,I15-N,eligible (neighbour only),0,0,0.015,0.015,1.151,passed,1,3
+1108595,I15-N,eligible (neighbour only),0,0,0.014,0.015,1.033,passed,1,14
+1121105,I15-N,eligible (neighbour only),0,0,0.015,0.015,1.077,passed,1,2
+1121099,I15-N,eligible (neighbour only),79,0,0.017,0.015,0.832,passed,1,16
+1108562,I15-N,holdout,29,0,0.014,0.015,0.979,passed,1,14
+1108767,I15-N,modelling,0,0,0.016,0.015,1.258,passed,1,11
+1125872,I15-N,eligible (neighbour only),5757,0,0.016,4.243,0.98,passed,1,1934
+1108769,I15-N,not used,0,0,11.153,22.352,1.071,passed,1,14
+1125886,I15-N,modelling,0,0,0.015,0.015,0.993,passed,1,5
+1108771,I15-N,eligible (neighbour only),0,0,0.015,0.015,1.203,passed,1,12
+1108773,I15-N,eligible (neighbour only),0,0,0.016,0.015,1.023,passed,1,11
+1119736,I15-N,eligible (neighbour only),0,0,0.016,0.015,0.999,passed,1,14
+1119743,I15-N,eligible (neighbour only),0,0,0.014,0.015,1.004,passed,1,59
+1119749,I15-N,eligible (neighbour only),50,0,0.013,0.046,1.03,passed,1,64
+1119762,I15-N,modelling,0,0,0.014,0.015,0.887,passed,1,61
+1126812,I15-N,not used,0,0,49.047,98.352,1.1,passed,1,25
+1119774,I15-N,modelling,0,0,0.014,0.015,0.985,passed,1,49
+1119780,I15-N,eligible (neighbour only),0,0,0.014,0.015,1.012,passed,1,65
+1121751,I15-N,eligible (neighbour only),0,0,0.015,0.015,,not assessed (no same-direction neighbour),0,8
+1127045,I15-N,not used,0,0,88.494,100.0,,not assessed (no same-direction neighbour),1,2
+1121757,I15-N,eligible (neighbour only),12,0,0.016,0.015,0.83,passed,0,45
+1126722,I15-N,not used,1150,2,6.862,14.476,1.205,passed,1,10
+1121763,I15-N,eligible (neighbour only),0,0,0.014,0.015,,not assessed (no same-direction neighbour),0,4
+1119683,I15-S,eligible (neighbour only),400,0,0.016,0.214,1.158,passed,1,31
+1122942,I15-S,not used,0,0,6.861,13.744,0.972,passed,1,3
+1117920,I15-S,not used,192,0,6.861,13.744,1.369,passed,1,8
+1123165,I15-S,eligible (neighbour only),332,0,0.015,0.114,0.823,passed,1,5
+1118900,I15-S,eligible (neighbour only),280,0,0.015,0.084,0.795,passed,1,10
+1108753,I15-S,eligible (neighbour only),0,0,0.016,0.015,1.111,passed,1,9
+1108755,I15-S,eligible (neighbour only),12,0,0.014,0.023,0.867,passed,1,7
+1108757,I15-S,modelling,0,0,0.015,0.015,0.964,passed,1,9
+1119707,I15-S,not used,0,0,6.861,13.744,1.102,passed,1,19
+1115763,I15-S,eligible (neighbour only),33,0,0.016,0.038,1.089,passed,1,15
+1117931,I15-S,not used,12,0,6.935,6.326,1.125,passed,1,136
+1108715,I15-S,eligible (neighbour only),0,0,0.015,0.015,1.09,passed,1,9
+1115771,I15-S,eligible (neighbour only),0,0,0.014,0.015,1.054,passed,1,7
+1108465,I15-S,eligible (neighbour only),24,0,0.013,0.031,1.128,passed,1,53
+1115779,I15-S,eligible (neighbour only),0,0,0.014,0.015,0.966,passed,1,12
+1108523,I15-S,eligible (neighbour only),0,0,0.014,0.015,1.016,passed,1,12
+1115787,I15-S,modelling,0,0,0.014,0.015,0.867,passed,1,12
+1108521,I15-S,eligible (neighbour only),0,0,0.014,0.015,0.983,passed,1,10
+1115794,I15-S,eligible (neighbour only),14,0,0.015,0.031,0.552,passed,1,15
+1115802,I15-S,eligible (neighbour only),0,0,0.014,0.015,0.99,passed,1,1
+1115811,I15-S,not used,0,0,0.015,0.015,0.157,failed (under-counting),1,1
+1117899,I15-S,eligible (neighbour only),0,0,0.03,0.023,2.342,passed,1,11
+1108607,I15-S,modelling,0,0,0.082,0.023,1.636,passed,1,7
+1115820,I15-S,eligible (neighbour only),0,0,0.016,0.015,1.102,passed,1,4
+1122272,I15-S,modelling,0,0,0.037,0.023,1.219,passed,1,16
+1108495,I15-S,eligible (neighbour only),0,0,0.072,0.046,1.176,passed,1,21
+1122479,I15-S,eligible (neighbour only),937,0,2.259,2.305,0.873,passed,1,8
+1108491,I15-S,eligible (neighbour only),0,0,0.016,0.015,1.132,passed,1,163
+1115838,I15-S,eligible (neighbour only),0,0,0.387,0.122,0.969,passed,1,4
+1108450,I15-S,eligible (neighbour only),0,0,0.015,0.015,1.151,passed,1,7
+1108489,I15-S,eligible (neighbour only),0,0,0.016,0.015,1.008,passed,1,11
+1122494,I15-S,eligible (neighbour only),0,0,0.015,0.015,0.863,passed,1,7
+1108429,I15-S,eligible (neighbour only),0,0,0.016,0.015,0.927,passed,1,12
+1123030,I15-S,holdout,0,0,0.017,0.015,1.061,passed,1,12
+1123006,I15-S,eligible (neighbour only),0,0,0.033,0.015,0.881,passed,1,5
+1108425,I15-S,eligible (neighbour only),0,0,0.014,0.015,1.1,passed,1,4
+1108519,I15-S,eligible (neighbour only),0,0,0.016,0.015,1.114,passed,1,4
+1108538,I15-S,eligible (neighbour only),0,0,0.015,0.015,0.957,passed,1,6
+1121034,I15-S,eligible (neighbour only),0,0,0.015,0.015,1.051,passed,1,5
+1121035,I15-S,eligible (neighbour only),0,0,0.014,0.015,0.985,passed,1,12
+1121131,I15-S,eligible (neighbour only),79,0,0.016,0.015,0.983,passed,1,12
+1121125,I15-S,eligible (neighbour only),0,0,0.015,0.015,1.047,passed,1,2
+1108541,I15-S,eligible (neighbour only),0,0,0.015,0.015,1.018,passed,1,4
+1121112,I15-S,eligible (neighbour only),0,0,0.015,0.015,1.051,passed,1,4
+1121118,I15-S,eligible (neighbour only),0,0,0.015,0.015,1.06,passed,1,17
+1108543,I15-S,eligible (neighbour only),0,0,0.014,0.015,1.083,passed,1,7
+1121066,I15-S,modelling,0,0,0.014,0.015,0.968,passed,1,8
+1108545,I15-S,holdout,0,0,0.015,0.015,1.052,passed,1,6
+1125865,I15-S,modelling,0,0,0.016,0.015,0.928,passed,1,4
+1108516,I15-S,eligible (neighbour only),0,0,0.016,0.015,1.083,passed,1,3
+1125879,I15-S,not used,0,0,62.563,100.0,,not assessed (no same-direction neighbour),1,0
+1108558,I15-S,eligible (neighbour only),0,0,0.015,0.015,0.933,passed,1,4
+1108556,I15-S,eligible (neighbour only),0,0,0.015,0.015,0.871,passed,1,1
+1125265,I15-S,modelling,0,0,0.016,0.015,0.965,passed,1,5
+1108554,I15-S,eligible (neighbour only),0,0,0.014,0.015,0.852,passed,1,7
+1119756,I15-S,eligible (neighbour only),43,0,0.015,0.046,0.747,passed,1,43
+1119768,I15-S,modelling,0,0,0.016,0.015,1.2,passed,1,73
+1121748,I15-S,eligible (neighbour only),13,0,0.014,0.015,,not assessed (no same-direction neighbour),0,34
+1118557,SR52-E,eligible (neighbour only),0,0,0.016,0.015,0.848,passed,1,2
+1118567,SR52-E,modelling,0,0,0.015,0.015,1.179,passed,1,6
+1114141,SR52-E,not used,0,0,85.206,100.0,,not assessed (no same-direction neighbour),1,0
+1118575,SR52-E,eligible (neighbour only),324,1,0.015,0.214,1.4,passed,1,29
+1118636,SR52-E,eligible (neighbour only),0,0,0.016,0.015,0.6,passed,1,34
+1121774,SR52-E,not used,0,0,21.929,43.964,1.003,passed,1,4
+1121794,SR52-E,eligible (neighbour only),0,0,0.015,0.015,1.061,passed,1,10
+1126575,SR52-E,eligible (neighbour only),0,0,0.015,0.015,0.974,passed,1,10
+1114520,SR52-E,eligible (neighbour only),0,0,0.015,0.015,1.041,passed,1,5
+1121806,SR52-E,eligible (neighbour only),0,0,0.016,0.015,0.992,passed,1,12
+1126770,SR52-E,not used,0,0,20.925,41.949,0.977,passed,1,21
+1114529,SR52-E,modelling,0,0,0.015,0.015,0.87,passed,1,3
+1114511,SR52-E,eligible (neighbour only),15,0,0.107,0.023,1.184,passed,1,11
+1114162,SR52-W,modelling,114,0,0.015,0.114,,not assessed (no same-direction neighbour),1,12
+1126257,SR52-W,modelling,124,0,0.016,0.114,,not assessed (no same-direction neighbour),1,2
+1118552,SR52-W,eligible (neighbour only),15,0,0.015,0.031,1.055,passed,1,3
+1118562,SR52-W,eligible (neighbour only),0,0,0.015,0.015,1.053,passed,1,11
+1114166,SR52-W,eligible (neighbour only),89,0,0.015,0.092,1.198,passed,1,5
+1121771,SR52-W,eligible (neighbour only),0,0,0.015,0.015,0.791,passed,1,17
+1118591,SR52-W,eligible (neighbour only),0,0,0.015,0.015,0.837,passed,1,9
+1114177,SR52-W,eligible (neighbour only),29,0,0.014,0.015,1.359,passed,1,15
+1118630,SR52-W,modelling,0,0,0.015,0.015,0.696,passed,1,10
+1126253,SR52-W,eligible (neighbour only),0,0,0.015,0.015,0.741,passed,1,6
+1121783,SR52-W,eligible (neighbour only),0,0,0.015,0.015,0.985,passed,1,26
+1126587,SR52-W,eligible (neighbour only),98,0,0.015,0.015,0.855,passed,1,104
+1121803,SR52-W,holdout,0,0,0.015,0.015,1.386,passed,1,18
+1126583,SR52-W,eligible (neighbour only),41,0,0.016,0.046,0.832,passed,1,16
+1121815,SR52-W,eligible (neighbour only),0,0,0.016,0.015,0.896,passed,1,13
+1111527,SR52-W,eligible (neighbour only),0,0,0.015,0.015,1.013,passed,1,47
+1111526,SR52-W,eligible (neighbour only),55,0,0.015,0.053,1.028,passed,1,10
+1114515,SR52-W,eligible (neighbour only),0,0,0.015,0.015,1.092,passed,1,11
+1108689,SR54-E,eligible (neighbour only),0,0,0.015,0.015,1.11,passed,1,2
+1108731,SR54-E,eligible (neighbour only),0,0,0.014,0.015,1.125,passed,1,1
+1108733,SR54-E,eligible (neighbour only),0,0,0.015,0.015,,not assessed (no same-direction neighbour),1,2
+1108691,SR54-W,eligible (neighbour only),0,0,0.014,0.015,1.063,passed,1,6
+1108735,SR54-W,eligible (neighbour only),0,0,0.014,0.015,0.94,passed,1,7
+1108737,SR54-W,eligible (neighbour only),0,0,0.015,0.015,0.86,passed,1,4
+1125207,SR56-E,modelling,0,0,0.016,0.015,2.056,passed,1,5
+1125201,SR56-E,eligible (neighbour only),0,0,0.016,0.015,0.667,passed,1,13
+1125559,SR56-E,eligible (neighbour only),0,0,0.015,0.015,0.92,passed,1,5
+1125737,SR56-E,eligible (neighbour only),0,0,0.015,0.015,0.995,passed,1,10
+1125527,SR56-E,eligible (neighbour only),0,0,0.014,0.015,1.382,passed,1,9
+1108741,SR56-E,modelling,0,0,0.015,0.015,1.092,passed,1,8
+1125733,SR56-E,eligible (neighbour only),0,0,0.015,0.015,1.558,passed,1,15
+1108739,SR56-E,eligible (neighbour only),0,0,0.015,0.015,1.033,passed,1,12
+1125689,SR56-E,eligible (neighbour only),509,0,0.015,0.252,0.893,passed,1,5
+1113740,SR56-E,eligible (neighbour only),0,0,0.014,0.015,1.025,passed,1,3
+1125668,SR56-E,not used,44,0,0.016,0.038,0.218,failed (under-counting),1,4
+1125721,SR56-E,eligible (neighbour only),0,0,0.015,0.015,1.15,passed,1,9
+1125610,SR56-E,not used,223,0,0.015,0.13,0.1,failed (under-counting),1,1
+1125531,SR56-W,eligible (neighbour only),0,0,0.015,0.015,1.212,passed,1,4
+1126292,SR56-W,eligible (neighbour only),56,0,0.014,0.015,0.983,passed,1,5
+1125631,SR56-W,eligible (neighbour only),0,0,0.015,0.015,1.434,passed,1,2
+1125672,SR56-W,not used,1814,0,8.139,16.903,0.08,failed (under-counting),1,4
+1125219,SR56-W,eligible (neighbour only),36,0,0.015,0.015,0.943,passed,1,8
+1125546,SR56-W,eligible (neighbour only),12,0,0.016,0.015,1.08,passed,1,4
+1113720,SR56-W,eligible (neighbour only),26,0,0.015,0.015,1.539,passed,1,8
+1113760,SR56-W,eligible (neighbour only),112,0,0.106,0.031,0.826,passed,1,18
+1125575,SR56-W,eligible (neighbour only),62,0,0.015,0.015,0.986,passed,1,6
+1108743,SR56-W,modelling,0,0,0.014,0.015,12.567,passed,1,3
+1113771,SR56-W,eligible (neighbour only),2,0,0.106,0.015,,not assessed (no same-direction neighbour),1,5
+1112989,SR78-E,modelling,300,0,0.015,0.015,0.946,passed,1,5
+1119414,SR78-E,holdout,0,0,0.016,0.015,1.048,passed,1,10
+1108639,SR78-E,eligible (neighbour only),230,0,0.016,0.16,0.991,passed,1,3
+1116167,SR78-E,eligible (neighbour only),62,0,0.014,0.015,1.037,passed,1,4
+1108637,SR78-E,eligible (neighbour only),0,0,0.015,0.015,1.026,passed,1,7
+1108328,SR78-E,eligible (neighbour only),42,0,0.014,0.053,1.069,passed,1,7
+1115897,SR78-E,eligible (neighbour only),0,0,0.015,0.015,0.512,passed,1,13
+1108649,SR78-E,eligible (neighbour only),0,0,0.014,0.015,0.85,passed,1,5
+1108635,SR78-E,eligible (neighbour only),101,0,0.014,0.015,0.995,passed,1,82
+1108633,SR78-E,eligible (neighbour only),0,0,0.015,0.015,1.173,passed,1,8
+1108645,SR78-E,eligible (neighbour only),0,0,0.015,0.015,0.908,passed,1,5
+1108549,SR78-E,eligible (neighbour only),0,0,0.015,0.015,0.975,passed,1,4
+1116449,SR78-E,eligible (neighbour only),41,0,0.014,0.015,0.984,passed,1,10
+1108601,SR78-E,eligible (neighbour only),13,0,0.014,0.031,0.858,passed,1,291
+1108699,SR78-E,eligible (neighbour only),1,0,0.015,0.015,0.993,passed,1,18
+1108702,SR78-E,modelling,0,0,0.014,0.015,1.097,passed,1,6
+1115692,SR78-E,eligible (neighbour only),0,0,0.015,0.015,1.067,passed,1,3
+1108706,SR78-E,modelling,32,0,0.015,0.038,1.353,passed,1,10
+1126016,SR78-E,eligible (neighbour only),0,0,0.015,0.015,1.494,passed,1,11
+1126027,SR78-E,eligible (neighbour only),13465,0,0.016,4.96,0.607,passed,1,4
+1112996,SR78-W,modelling,0,0,0.015,0.015,0.719,passed,1,10
+1108619,SR78-W,holdout,0,0,0.014,0.015,1.36,passed,1,7
+1108621,SR78-W,eligible (neighbour only),0,0,0.014,0.015,1.167,passed,1,9
+1116318,SR78-W,eligible (neighbour only),42,0,0.015,0.053,0.774,passed,1,4
+1108401,SR78-W,eligible (neighbour only),0,0,0.014,0.015,1.183,passed,1,1
+1108760,SR78-W,eligible (neighbour only),56,0,0.014,0.015,0.944,passed,1,4
+1108623,SR78-W,eligible (neighbour only),0,0,0.016,0.015,0.975,passed,1,4
+1108625,SR78-W,eligible (neighbour only),0,0,0.016,0.015,1.097,passed,1,3
+1118260,SR78-W,modelling,0,0,0.014,0.015,0.871,passed,1,9
+1108627,SR78-W,eligible (neighbour only),261,0,0.014,0.183,1.079,passed,1,6
+1108629,SR78-W,eligible (neighbour only),101,0,0.014,0.015,1.159,passed,1,3
+1108643,SR78-W,eligible (neighbour only),60,0,0.014,0.015,0.887,passed,1,3
+1108631,SR78-W,eligible (neighbour only),0,0,0.015,0.015,1.109,passed,1,3
+1116431,SR78-W,eligible (neighbour only),0,0,0.016,0.015,0.902,passed,1,3
+1108762,SR78-W,eligible (neighbour only),0,0,0.015,0.015,1.083,passed,1,2
+1108599,SR78-W,eligible (neighbour only),0,0,0.014,0.015,1.028,passed,1,5
+1108697,SR78-W,modelling,0,0,0.014,0.015,1.077,passed,1,5
+1108700,SR78-W,eligible (neighbour only),0,0,0.014,0.015,1.43,passed,1,4
+1108704,SR78-W,modelling,3,0,0.016,0.015,1.043,passed,1,1
+1126022,SR78-W,eligible (neighbour only),0,0,0.015,0.015,1.204,passed,1,6
+1126035,SR78-W,eligible (neighbour only),14,0,0.015,0.031,0.731,passed,1,14
+1108708,SR78-W,eligible (neighbour only),14,0,0.015,0.031,0.708,passed,1,15
+1113641,SR78-W,eligible (neighbour only),6344,0,0.015,2.03,0.41,passed,1,43
+1119449,SR78-W,eligible (neighbour only),5694,0,0.015,2.007,0.649,passed,1,126
+1108380,SR94-E,modelling,0,0,0.013,0.015,0.947,passed,1,11
+1108378,SR94-E,modelling,0,0,0.013,0.015,1.019,passed,1,10
+1122956,SR94-E,eligible (neighbour only),0,0,0.013,0.015,1.141,passed,1,6
+1122951,SR94-E,eligible (neighbour only),0,0,0.013,0.015,1.186,passed,1,13
+1108376,SR94-E,eligible (neighbour only),0,0,0.015,0.015,1.197,passed,1,16
+1111568,SR94-E,eligible (neighbour only),14,0,0.015,0.023,0.901,passed,1,14
+1111559,SR94-E,eligible (neighbour only),0,0,0.016,0.015,0.803,passed,1,9
+1111567,SR94-E,eligible (neighbour only),0,0,0.013,0.015,0.842,passed,1,39
+1118648,SR94-E,eligible (neighbour only),0,0,0.014,0.015,0.932,passed,1,10
+1108374,SR94-E,eligible (neighbour only),0,0,0.013,0.015,0.941,passed,1,10
+1108505,SR94-E,eligible (neighbour only),0,0,0.016,0.015,1.004,passed,1,14
+1126373,SR94-E,holdout,33,0,0.015,0.015,1.259,passed,1,16
+1108503,SR94-E,eligible (neighbour only),72,0,0.016,0.015,0.989,passed,1,15
+1113966,SR94-E,eligible (neighbour only),12,0,0.013,0.015,1.237,passed,1,11
+1108501,SR94-E,eligible (neighbour only),12,0,0.013,0.015,1.573,passed,1,12
+1113181,SR94-E,eligible (neighbour only),12,0,0.106,0.015,0.604,passed,1,9
+1118989,SR94-W,modelling,0,0,0.013,0.015,0.573,passed,1,15
+1111558,SR94-W,modelling,0,0,0.013,0.015,1.175,passed,1,12
+1108285,SR94-W,eligible (neighbour only),13,0,0.012,0.015,1.185,passed,1,9
+1108287,SR94-W,not used,50089,0,0.012,17.911,1.079,passed,1,8418
+1108289,SR94-W,eligible (neighbour only),12,0,0.015,0.031,1.064,passed,1,5
+1108291,SR94-W,eligible (neighbour only),0,0,0.016,0.015,1.041,passed,1,2
+1108293,SR94-W,eligible (neighbour only),0,0,0.013,0.015,1.171,passed,1,4
+1108295,SR94-W,eligible (neighbour only),0,0,0.015,0.015,0.83,passed,1,12
+1108297,SR94-W,eligible (neighbour only),0,0,0.013,0.015,1.166,passed,1,49
+1108302,SR94-W,modelling,0,0,0.013,0.015,1.177,passed,1,5
+1108304,SR94-W,eligible (neighbour only),357,0,0.013,0.015,1.158,passed,1,2
+1108306,SR94-W,eligible (neighbour only),72,0,0.013,0.015,1.072,passed,1,11
+1108308,SR94-W,eligible (neighbour only),143,0,0.013,0.015,0.948,passed,1,22
+1108311,SR94-W,not used,23085,0,0.012,9.73,0.926,passed,1,1081
+1108313,SR94-W,holdout,0,0,0.012,0.015,0.963,passed,1,5
+1108315,SR94-W,eligible (neighbour only),0,0,0.013,0.015,1.024,passed,1,1
+1108317,SR94-W,eligible (neighbour only),0,0,0.012,0.015,0.981,passed,1,3
+1113173,SR94-W,eligible (neighbour only),0,0,0.013,0.015,0.791,passed,1,0
+1113126,SR94-W,eligible (neighbour only),0,0,0.013,0.015,0.623,passed,1,5
+1120121,SR94-W,eligible (neighbour only),0,0,0.013,0.015,0.52,passed,1,4
+1112964,SR125-N,modelling,0,0,0.015,0.015,0.799,passed,1,3
+1113267,SR125-N,holdout,0,0,0.014,0.015,0.774,passed,1,1
+1113266,SR125-N,eligible (neighbour only),0,0,0.014,0.015,0.777,passed,1,3
+1113147,SR125-N,eligible (neighbour only),0,0,0.015,0.015,1.126,passed,1,3
+1113292,SR125-N,eligible (neighbour only),0,0,0.106,0.015,1.138,passed,1,2
+1113297,SR125-N,modelling,16,0,0.015,0.015,0.953,passed,1,12
+1113017,SR125-N,eligible (neighbour only),164,0,0.107,0.114,0.849,passed,1,2
+1113159,SR125-N,eligible (neighbour only),0,0,0.015,0.015,1.064,passed,1,1
+1113301,SR125-N,eligible (neighbour only),150,0,0.015,0.015,1.229,passed,1,4
+1113308,SR125-N,eligible (neighbour only),173,0,0.107,0.031,0.782,passed,1,10
+1113187,SR125-N,eligible (neighbour only),0,0,0.106,0.015,0.667,passed,1,18
+1108372,SR125-N,modelling,0,0,0.015,0.015,1.688,passed,1,4
+1108299,SR125-N,eligible (neighbour only),1,1,14.809,0.015,1.189,passed,1,19
+1111555,SR125-N,eligible (neighbour only),0,0,0.015,0.015,1.159,passed,1,2
+1111557,SR125-N,eligible (neighbour only),0,0,0.016,0.015,1.293,passed,1,3
+1113915,SR125-N,eligible (neighbour only),65,0,0.015,0.061,1.206,passed,1,9
+1113222,SR125-N,eligible (neighbour only),61,0,0.015,0.061,1.544,passed,1,12
+1113894,SR125-N,eligible (neighbour only),61,0,0.016,0.061,1.653,passed,1,20
+1113327,SR125-N,eligible (neighbour only),0,0,0.107,0.015,0.457,passed,1,21
+1113413,SR125-S,modelling,1250,0,0.015,0.427,0.643,passed,1,8
+1114006,SR125-S,eligible (neighbour only),0,0,0.106,0.015,,not assessed (no same-direction neighbour),1,6
+1114018,SR125-S,eligible (neighbour only),0,0,0.014,0.015,1.012,passed,1,4
+1108323,SR125-S,eligible (neighbour only),0,0,14.809,0.015,1.448,passed,1,3
+1113138,SR125-S,eligible (neighbour only),46,0,0.015,0.053,1.194,passed,1,4
+1108326,SR125-S,modelling,1250,0,0.015,0.427,0.718,passed,1,7
+1111554,SR125-S,eligible (neighbour only),0,0,0.016,0.015,0.719,passed,1,13
+1111556,SR125-S,eligible (neighbour only),0,0,0.015,0.015,1.056,passed,1,8
+1113904,SR125-S,eligible (neighbour only),16,0,0.016,0.023,0.731,passed,1,7
+1113218,SR125-S,eligible (neighbour only),0,0,0.016,0.015,0.483,passed,1,15
+1113335,SR125-S,eligible (neighbour only),0,0,0.107,0.015,1.145,passed,1,32
+1121818,SR163-N,eligible (neighbour only),0,0,0.013,0.015,1.188,passed,1,18
+1114450,SR163-N,eligible (neighbour only),87,0,0.012,0.069,0.685,passed,1,46
+1114457,SR163-N,eligible (neighbour only),58,0,0.012,0.053,1.273,passed,1,14
+1114471,SR163-N,eligible (neighbour only),23,0,0.016,0.015,0.911,passed,1,8
+1116139,SR163-N,eligible (neighbour only),0,0,0.013,0.015,0.733,passed,1,10
+1108564,SR163-N,eligible (neighbour only),0,0,0.013,0.015,0.949,passed,1,7
+1116145,SR163-N,eligible (neighbour only),0,0,0.012,0.015,1.154,passed,1,9
+1108567,SR163-N,eligible (neighbour only),0,0,0.016,0.015,0.964,passed,1,9
+1116098,SR163-N,modelling,0,0,0.015,0.015,1.117,passed,1,16
+1108570,SR163-N,eligible (neighbour only),65,0,0.013,0.015,,not assessed (no same-direction neighbour),1,26
+1113279,SR163-S,eligible (neighbour only),0,0,0.014,0.015,1.043,passed,1,7
+1111539,SR163-S,eligible (neighbour only),314,0,0.014,0.084,0.939,passed,1,9
+1108331,SR163-S,eligible (neighbour only),0,0,0.013,0.015,0.945,passed,1,21
+1111520,SR163-S,eligible (neighbour only),29,0,0.012,0.015,1.17,passed,1,6
+1121821,SR163-S,eligible (neighbour only),0,0,0.013,0.015,0.834,passed,1,28
+1114463,SR163-S,eligible (neighbour only),226,0,0.016,0.046,0.925,passed,1,13
+1111509,SR163-S,eligible (neighbour only),122,0,0.012,0.061,0.842,passed,1,12
+1114478,SR163-S,eligible (neighbour only),86,0,0.014,0.031,0.912,passed,1,19
+1116092,SR163-S,eligible (neighbour only),0,0,0.106,0.015,0.91,passed,1,12
+1108486,SR163-S,modelling,0,0,0.015,0.015,0.993,passed,1,11
+1108484,SR163-S,eligible (neighbour only),16,0,0.013,0.015,0.998,passed,1,9
+1116105,SR163-S,modelling,0,0,0.02,0.015,1.025,passed,1,43
+1116158,SR163-S,eligible (neighbour only),0,0,0.015,0.015,1.046,passed,1,9
+1108721,SR163-S,eligible (neighbour only),0,0,0.016,0.015,0.909,passed,1,8
+1111525,SR163-S,eligible (neighbour only),76,0,0.016,0.015,1.017,passed,1,5
+1119784,I805-N,eligible (neighbour only),53,0,0.015,0.046,1.195,passed,1,23
+1119797,I805-N,eligible (neighbour only),0,0,0.015,0.015,0.561,passed,1,77
+1118663,I805-N,eligible (neighbour only),0,0,0.015,0.015,0.358,passed,1,52
+1118677,I805-N,eligible (neighbour only),0,0,0.015,0.015,0.765,passed,1,3
+1126361,I805-N,eligible (neighbour only),0,0,0.016,0.015,0.946,passed,1,8
+1126368,I805-N,eligible (neighbour only),0,0,0.016,0.015,0.82,passed,1,2
+1122699,I805-N,eligible (neighbour only),149,0,0.015,0.015,0.819,passed,1,7
+1116061,I805-N,eligible (neighbour only),149,0,0.013,0.015,0.974,passed,1,4
+1115905,I805-N,eligible (neighbour only),0,0,0.015,0.015,0.902,passed,1,3
+1116055,I805-N,eligible (neighbour only),0,0,0.014,0.015,0.842,passed,1,3
+1122693,I805-N,eligible (neighbour only),0,0,0.014,0.015,0.969,passed,1,22
+1120025,I805-N,eligible (neighbour only),19,0,0.016,0.031,0.817,passed,1,83
+1116413,I805-N,eligible (neighbour only),0,0,0.015,0.015,0.776,passed,1,12
+1120256,I805-N,modelling,0,0,0.016,0.015,1.349,passed,1,5
+1108448,I805-N,eligible (neighbour only),0,0,0.014,0.015,0.819,passed,1,7
+1125457,I805-N,eligible (neighbour only),288,1,0.015,0.198,1.05,passed,1,23
+1108441,I805-N,eligible (neighbour only),0,0,0.015,0.015,1.124,passed,1,18
+1126553,I805-N,modelling,185,0,0.016,0.137,1.147,passed,1,12
+1122928,I805-N,eligible (neighbour only),0,0,0.014,0.015,0.918,passed,1,8
+1122929,I805-N,eligible (neighbour only),0,0,0.015,0.015,0.976,passed,1,17
+1111572,I805-N,eligible (neighbour only),0,0,0.015,0.015,0.911,passed,1,14
+1121253,I805-N,holdout,0,0,0.014,0.015,1.013,passed,1,15
+1118908,I805-N,eligible (neighbour only),1323,0,0.015,0.015,0.945,passed,1,42
+1118915,I805-N,eligible (neighbour only),15,0,0.013,0.015,1.108,passed,1,16
+1123124,I805-N,eligible (neighbour only),0,0,0.017,0.015,0.827,passed,1,20
+1121288,I805-N,eligible (neighbour only),0,0,0.013,0.015,0.953,passed,1,6
+1116112,I805-N,modelling,0,0,0.014,0.015,1.082,passed,1,11
+1113460,I805-N,modelling,0,0,0.015,0.015,1.029,passed,1,9
+1108572,I805-N,eligible (neighbour only),0,0,0.016,0.015,1.046,passed,1,21
+1116119,I805-N,eligible (neighbour only),0,0,0.016,0.015,1.091,passed,1,25
+1116126,I805-N,eligible (neighbour only),0,0,0.014,0.015,0.892,passed,1,52
+1116133,I805-N,eligible (neighbour only),0,0,0.015,0.015,0.917,passed,1,24
+1115240,I805-N,eligible (neighbour only),0,0,0.014,0.015,0.926,passed,1,30
+1118020,I805-N,eligible (neighbour only),0,0,0.015,0.015,1.027,passed,1,25
+1117850,I805-N,eligible (neighbour only),0,0,0.014,0.015,1.023,passed,1,29
+1108577,I805-N,eligible (neighbour only),348,0,0.015,0.237,0.961,passed,1,24
+1126175,I805-N,eligible (neighbour only),0,0,0.016,0.015,0.856,passed,1,20
+1126184,I805-N,eligible (neighbour only),0,0,0.015,0.015,0.944,passed,1,26
+1108580,I805-N,eligible (neighbour only),71,0,12.801,0.015,1.308,passed,1,26
+1111553,I805-N,eligible (neighbour only),0,0,0.015,0.015,1.357,passed,1,16
+1115964,I805-N,eligible (neighbour only),0,0,0.015,0.015,1.304,passed,1,12
+1126319,I805-N,eligible (neighbour only),0,0,0.106,0.015,1.097,passed,1,21
+1108653,I805-N,eligible (neighbour only),0,0,0.015,0.015,1.258,passed,1,12
+1123089,I805-N,eligible (neighbour only),298,0,0.016,0.015,1.051,passed,1,40
+1125913,I805-N,modelling,727,0,0.016,0.038,0.668,passed,1,12
+1125912,I805-N,modelling,710,0,0.016,0.069,0.873,passed,1,6
+1123088,I805-N,eligible (neighbour only),116,0,0.016,0.015,1.285,passed,1,10
+1123081,I805-N,modelling,422,0,0.016,0.298,0.631,passed,1,8
+1123084,I805-N,eligible (neighbour only),575,0,0.016,0.29,0.953,passed,1,7
+1119790,I805-S,eligible (neighbour only),414,1,0.013,0.275,0.622,passed,1,326
+1118656,I805-S,eligible (neighbour only),354,1,0.015,0.221,1.072,passed,1,16
+1118670,I805-S,eligible (neighbour only),397,1,0.015,0.244,0.902,passed,1,25
+1119804,I805-S,eligible (neighbour only),0,0,0.015,0.015,1.839,passed,1,24
+1122706,I805-S,eligible (neighbour only),149,0,0.014,0.015,1.463,passed,1,20
+1115912,I805-S,eligible (neighbour only),149,0,0.013,0.015,1.411,passed,1,15
+1115979,I805-S,eligible (neighbour only),0,0,0.014,0.015,1.154,passed,1,16
+1115972,I805-S,eligible (neighbour only),0,0,0.106,0.015,1.115,passed,1,18
+1126790,I805-S,not used,556,0,28.596,57.601,1.241,passed,1,251
+1120291,I805-S,eligible (neighbour only),0,0,0.014,0.015,1.001,passed,1,27
+1120018,I805-S,eligible (neighbour only),0,0,0.107,0.015,1.096,passed,1,128
+1116424,I805-S,eligible (neighbour only),0,0,0.015,0.015,1.062,passed,1,12
+1121401,I805-S,eligible (neighbour only),0,0,0.015,0.015,1.085,passed,1,16
+1120040,I805-S,modelling,0,0,0.016,0.015,1.142,passed,1,20
+1121394,I805-S,not used,0,0,4.764,9.539,0.897,passed,1,4
+1121387,I805-S,not used,17,0,4.764,9.554,0.677,passed,1,29
+1126006,I805-S,eligible (neighbour only),13,0,0.015,0.015,1.218,passed,1,5
+1125944,I805-S,eligible (neighbour only),0,0,0.017,0.015,0.942,passed,1,36
+1120683,I805-S,eligible (neighbour only),0,0,0.014,0.015,0.986,passed,1,15
+1111548,I805-S,eligible (neighbour only),0,0,0.013,0.015,0.885,passed,1,15
+1117979,I805-S,eligible (neighbour only),763,1,0.014,0.504,1.214,passed,1,15
+1125925,I805-S,eligible (neighbour only),576,2,0.015,0.382,1.202,passed,1,5
+1111547,I805-S,eligible (neighbour only),0,0,0.015,0.015,0.977,passed,1,33
+1111546,I805-S,eligible (neighbour only),0,0,0.014,0.015,0.849,passed,1,20
+1111545,I805-S,eligible (neighbour only),0,0,0.014,0.015,0.769,passed,1,20
+1111544,I805-S,eligible (neighbour only),184,0,0.014,0.137,1.122,passed,1,22
+1118894,I805-S,eligible (neighbour only),0,0,0.016,0.015,1.181,passed,1,13
+1119383,I805-S,modelling,0,0,0.016,0.015,1.162,passed,1,139
+1123210,I805-S,not used,15,0,9.874,19.788,0.904,passed,1,19
+1111543,I805-S,eligible (neighbour only),0,0,0.015,0.015,0.785,passed,1,24
+1111542,I805-S,modelling,0,0,0.016,0.015,0.848,passed,1,27
+1115921,I805-S,modelling,0,0,0.02,0.015,1.039,passed,1,27
+1108391,I805-S,eligible (neighbour only),0,0,0.015,0.015,1.124,passed,1,28
+1115929,I805-S,eligible (neighbour only),0,0,0.015,0.015,1.106,passed,1,23
+1115937,I805-S,eligible (neighbour only),0,0,0.016,0.015,1.081,passed,1,24
+1108393,I805-S,eligible (neighbour only),0,0,0.015,0.015,0.951,passed,1,41
+1115946,I805-S,eligible (neighbour only),0,0,0.014,0.015,0.946,passed,1,31
+1111570,I805-S,eligible (neighbour only),0,0,0.015,0.015,0.975,passed,1,17
+1115246,I805-S,eligible (neighbour only),0,0,0.014,0.015,0.938,passed,1,14
+1117857,I805-S,eligible (neighbour only),0,0,0.013,0.015,1.107,passed,1,2
+1118013,I805-S,modelling,0,0,0.019,0.015,0.885,passed,1,13
+1118957,I805-S,eligible (neighbour only),0,0,0.017,0.015,0.921,passed,1,20
+1108398,I805-S,eligible (neighbour only),0,0,0.015,0.015,0.973,passed,1,11
+1108410,I805-S,modelling,0,0,0.015,0.015,1.3,passed,1,14
+1108764,I805-S,holdout,0,0,0.014,0.015,0.953,passed,1,13
+1108413,I805-S,eligible (neighbour only),0,0,0.015,0.015,0.736,passed,1,27
+1113473,I805-S,eligible (neighbour only),0,0,0.015,0.015,0.957,passed,1,13
+1125769,I805-S,modelling,0,0,0.016,0.015,1.091,passed,1,16
+1123072,I805-S,eligible (neighbour only),3127,0,11.521,0.931,0.891,passed,1,14
+1123064,I805-S,eligible (neighbour only),1156,1,11.521,0.71,0.821,passed,1,46
+1123069,I805-S,eligible (neighbour only),2593,0,11.521,0.87,1.075,passed,1,22
+1125836,I905-E,eligible (neighbour only),0,0,0.015,0.015,0.74,passed,1,40
+1125835,I905-E,eligible (neighbour only),423,0,0.015,0.015,0.82,passed,1,46
+1125812,I905-E,eligible (neighbour only),0,0,0.014,0.015,1.107,passed,1,42
+1125805,I905-E,eligible (neighbour only),96,0,0.015,0.015,1.313,passed,1,66
+1125799,I905-E,eligible (neighbour only),129,0,0.015,0.015,0.812,passed,1,37
+1125794,I905-E,eligible (neighbour only),141,0,0.015,0.015,0.691,passed,1,43
+1123302,I905-E,eligible (neighbour only),160,0,0.015,0.015,0.62,passed,1,43
+1123265,I905-E,not used,53686,26,0.015,9.799,0.936,passed,1,191
+1123282,I905-E,modelling,95,0,0.015,0.015,0.693,passed,1,331
+1122380,I905-E,eligible (neighbour only),352,0,0.014,0.015,0.626,passed,1,247
+1123270,I905-E,not used,22497,73,20.924,44.49,1.416,passed,1,23
+1126526,I905-W,modelling,27,0,0.016,0.015,0.629,passed,1,5
+1125829,I905-W,eligible (neighbour only),0,0,0.016,0.015,1.569,passed,1,26
+1125348,I905-W,eligible (neighbour only),0,0,0.016,0.015,1.27,passed,1,17
+1125353,I905-W,eligible (neighbour only),0,0,0.015,0.015,1.125,passed,1,16
+1125359,I905-W,eligible (neighbour only),0,0,0.014,0.015,1.013,passed,1,4
+1123287,I905-W,modelling,0,0,0.016,0.015,0.786,passed,1,23
+1123276,I905-W,eligible (neighbour only),0,0,0.015,0.015,1.128,passed,1,8
+1122394,I905-W,eligible (neighbour only),0,0,0.016,0.015,0.813,passed,1,22
+1123261,I905-W,eligible (neighbour only),0,0,0.015,0.015,0.729,passed,1,50
+1123256,I905-W,eligible (neighbour only),98,0,0.015,0.015,,not assessed (no same-direction neighbour),0,104
+1122412,I905-W,eligible (neighbour only),0,0,0.015,0.015,0.618,passed,1,6

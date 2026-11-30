@@ -1,0 +1,8 @@
+,val MAE,val MAE: change vs all,"val MAE, holiday & adjacent days","val MAE, holiday & adjacent days: change vs all","val MAE, holdout sensors","val MAE, holdout sensors: change vs all"
+all features,121.32,0.0,154.95,0.0,124.62,0.0
+without historical-profile features (= previous version),145.76,24.44,186.33,31.38,156.49,31.88
+without neighbour deviation (nbr_anom_0),121.39,0.07,156.13,1.18,125.46,0.85
+neighbour deviation from same freeway-direction only,121.55,0.23,157.69,2.74,124.82,0.2
+without all spatial features,121.29,-0.03,155.81,0.85,124.38,-0.23
+without holiday_type & holiday_adjacent,121.67,0.35,158.57,3.62,125.25,0.64
+"without month (month, month_sin, month_cos)",122.03,0.7,155.29,0.34,126.03,1.42
