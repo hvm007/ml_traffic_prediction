@@ -9,3 +9,6 @@ report/*.aux
 report/*.log
 report/*.out
 report/report.pdf
+
+# raw LargeST files (download from Kaggle, see README)
+data/
