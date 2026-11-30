@@ -1,0 +1,37 @@
+model,set,MAE,RMSE,MAPE_%(y>100),train_time_s
+persistence (y=lag_0),val,488.1,721.8,23.8,
+same hour last week,val,250.2,534.4,11.1,
+historical avg (train weekday-hour median),val,249.9,496.0,10.9,
+normal level x current deviation,val,150.5,261.8,6.3,
+persistence (y=lag_0),test,489.4,723.3,23.6,
+same hour last week,test,247.8,513.8,10.8,
+historical avg (train weekday-hour median),test,260.4,491.1,11.4,
+normal level x current deviation,test,149.8,267.4,6.3,
+persistence (y=lag_0),test_holdout_sensors,508.8,731.9,23.6,
+same hour last week,test_holdout_sensors,252.1,506.1,10.1,
+historical avg (train weekday-hour median),test_holdout_sensors,267.0,486.8,13.7,
+normal level x current deviation,test_holdout_sensors,150.6,250.2,6.0,
+PCA (n=43) + LinearRegression,val,178.6,302.2,9.3,2.7
+PCA (n=43) + LinearRegression,test,176.0,297.4,9.2,2.7
+PCA (n=43) + LinearRegression,test_holdout_sensors,178.6,290.1,8.5,2.7
+"Linear Regression, no PCA [reference]",val,139.5,236.7,6.5,3.5
+"Linear Regression, no PCA [reference]",test,138.9,238.8,6.4,3.5
+"Linear Regression, no PCA [reference]",test_holdout_sensors,139.8,227.7,6.0,3.5
+"Decision Tree (depth=12, leaf=20)",val,132.7,228.5,5.7,28.2
+"Decision Tree (depth=12, leaf=20)",test,134.2,237.3,5.7,28.2
+"Decision Tree (depth=12, leaf=20)",test_holdout_sensors,136.3,226.1,5.5,28.2
+"Random Forest (depth=None, leaf=5; val-best, 315 MB, not shipped)",val,118.7,206.1,5.0,124.7
+"Random Forest (depth=None, leaf=5; val-best, 315 MB, not shipped)",test,121.8,215.3,5.1,124.7
+"Random Forest (depth=None, leaf=5; val-best, 315 MB, not shipped)",test_holdout_sensors,124.8,206.8,5.0,124.7
+"Random Forest (depth=None, leaf=20; best under 95 MB, shipped)",val,120.5,209.7,5.1,135.0
+"Random Forest (depth=None, leaf=20; best under 95 MB, shipped)",test,122.7,217.2,5.2,135.0
+"Random Forest (depth=None, leaf=20; best under 95 MB, shipped)",test_holdout_sensors,124.8,207.7,5.0,135.0
+HistGradientBoosting (leaves=127),val,114.8,197.6,4.9,111.8
+HistGradientBoosting (leaves=127),test,119.2,210.4,5.1,111.8
+HistGradientBoosting (leaves=127),test_holdout_sensors,123.9,205.8,5.0,111.8
+LightGBM (leaves=255),val,114.4,197.3,4.9,40.6
+LightGBM (leaves=255),test,119.3,210.7,5.0,40.6
+LightGBM (leaves=255),test_holdout_sensors,124.6,206.3,5.0,40.6
+XGBoost (depth=8),val,114.5,197.8,4.9,66.9
+XGBoost (depth=8),test,119.5,212.2,5.0,66.9
+XGBoost (depth=8),test_holdout_sensors,126.3,210.4,5.1,66.9

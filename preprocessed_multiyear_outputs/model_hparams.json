@@ -1,0 +1,69 @@
+{
+ "pca_lr": {
+  "n_components": 0.99,
+  "components_kept": 43
+ },
+ "decision_tree": {
+  "max_depth": 12,
+  "min_samples_leaf": 20
+ },
+ "random_forest": {
+  "max_depth": null,
+  "min_samples_leaf": 20,
+  "val_MAE": 120.53086008186813,
+  "size_mb": 84.24305820465088,
+  "fit_s": 134.97476387023926,
+  "n_estimators": 60,
+  "max_features": 0.5
+ },
+ "random_forest_valbest": {
+  "max_depth": null,
+  "min_samples_leaf": 5,
+  "val_MAE": 118.72467938846928,
+  "size_mb": 314.53414154052734,
+  "fit_s": 124.71247959136963,
+  "n_estimators": 60,
+  "max_features": 0.5,
+  "trees_plateau_val_MAE": {
+   "5": 129.1,
+   "10": 123.7,
+   "20": 120.8,
+   "30": 119.7,
+   "40": 119.2,
+   "50": 118.9,
+   "60": 118.7
+  }
+ },
+ "hgb": {
+  "max_leaf_nodes": 127,
+  "learning_rate": 0.1,
+  "best_iter": 1576
+ },
+ "lightgbm": {
+  "num_leaves": 255,
+  "learning_rate": 0.1,
+  "best_iter": 1314
+ },
+ "xgboost": {
+  "max_depth": 8,
+  "learning_rate": 0.1,
+  "best_iter": 1715
+ },
+ "names": {
+  "pca_lr": "PCA (n=43) + LinearRegression",
+  "decision_tree": "Decision Tree (depth=12, leaf=20)",
+  "random_forest_valbest": "Random Forest (depth=None, leaf=5; val-best, 315 MB, not shipped)",
+  "random_forest": "Random Forest (depth=None, leaf=20; best under 95 MB, shipped)",
+  "hgb": "HistGradientBoosting (leaves=127)",
+  "lightgbm": "LightGBM (leaves=255)",
+  "xgboost": "XGBoost (depth=8)"
+ },
+ "versions": {
+  "python": "3.14.8",
+  "scikit-learn": "1.9.1",
+  "lightgbm": "4.6.0",
+  "xgboost": "3.4.1",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3"
+ }
+}
