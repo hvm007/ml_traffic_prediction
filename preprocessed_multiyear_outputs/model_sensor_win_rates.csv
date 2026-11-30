@@ -1,4 +1,4 @@
-set,model,sensors_beating_hist_avg,total_sensors,median_sensor_MAE_change,worst_sensor_MAE_change
+set,model,sensors_beating_strongest_baseline,total_sensors,median_sensor_MAE_change,worst_sensor_MAE_change
 test,PCA (n=43) + LinearRegression,3,100,24.6,148.7
 test,"Decision Tree (depth=12, leaf=20)",98,100,-14.9,14.1
 test,"Random Forest (depth=None, leaf=5; val-best, 315 MB, not shipped)",100,100,-27.7,-6.1

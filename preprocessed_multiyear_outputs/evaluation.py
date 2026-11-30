@@ -43,7 +43,7 @@ def historical_average_baseline(df, flow_clean, train_end=_CONFIG["train_end"]):
 
     Prediction = the sensor's median flow for the same weekday-hour slot of target_time,
     computed on clean hourly flow from 1 Jan up to train_end only. Falls back to lag_week
-    where a slot has no training data. Reproduces baselines.csv exactly (test MAE 318.0).
+    where a slot has no training data. Reproduces baselines.csv exactly (test MAE 260.4).
     """
     slot = lambda idx: idx.dayofweek * 24 + idx.hour
     tr = flow_clean[flow_clean.index <= train_end]
@@ -88,7 +88,7 @@ def day_bootstrap(y_true, preds, days, ref=None, n_boot=2000, seed=42):
 
 
 if __name__ == "__main__":
-    # Self-check: persistence on test must give MAE 452.6, RMSE 666.4, MAPE 23.5
+    # Self-check: persistence on test must give MAE 489.4, RMSE 723.3, MAPE 23.6
     test = pd.read_parquet(Path(__file__).parent / "features_test.parquet")
     r = evaluate(test["target"], test["lag_0"])
     print({k: round(v, 1) for k, v in r.items()})

@@ -1,5 +1,6 @@
-# Python 3.13 (tested with 3.13.18)
-# The saved model_*.joblib files were written with exactly these versions.
+# Python 3.13 or newer (the models were trained with Python 3.14.8).
+# The saved model_*.joblib files were written with exactly these versions of scikit-learn, LightGBM and XGBoost.
+# (They also load and reproduce the reported scores with newer pandas / numpy / LightGBM patch versions on Python 3.12.)
 # Loading them with other scikit-learn / LightGBM / XGBoost versions can fail or warn.
 numpy==2.5.3
 pandas==3.0.5

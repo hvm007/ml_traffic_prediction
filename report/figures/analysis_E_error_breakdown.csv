@@ -1,0 +1,67 @@
+group,bucket,model,n,MAE,bias
+period,Night (00-05),LightGBM,215724,55.95,-4.05
+period,Night (00-05),Random Forest,215724,57.13,1.39
+period,Night (00-05),Decision Tree,215724,67.34,6.03
+period,Night (00-05),PCA + LR,215724,115.27,-20.0
+period,Night (00-05),Usual level x deviation,215724,87.5,25.86
+period,Night (00-05),Historical average,215724,132.29,-46.77
+period,AM peak (06-09),LightGBM,144028,141.48,4.1
+period,AM peak (06-09),Random Forest,144028,142.56,7.82
+period,AM peak (06-09),Decision Tree,144028,159.12,7.8
+period,AM peak (06-09),PCA + LR,144028,220.61,43.08
+period,AM peak (06-09),Usual level x deviation,144028,186.8,14.32
+period,AM peak (06-09),Historical average,144028,330.12,81.38
+period,Midday (10-13),LightGBM,144029,131.4,-2.48
+period,Midday (10-13),Random Forest,144029,134.94,-6.96
+period,Midday (10-13),Decision Tree,144029,146.14,-7.96
+period,Midday (10-13),PCA + LR,144029,174.13,-1.31
+period,Midday (10-13),Usual level x deviation,144029,156.08,-12.49
+period,Midday (10-13),Historical average,144029,281.73,-35.63
+period,PM peak (14-18),LightGBM,180037,173.1,8.59
+period,PM peak (14-18),Random Forest,180037,177.94,15.71
+period,PM peak (14-18),Decision Tree,180037,190.59,18.96
+period,PM peak (14-18),PCA + LR,180037,231.35,16.37
+period,PM peak (14-18),Usual level x deviation,180037,202.98,21.35
+period,PM peak (14-18),Historical average,180037,353.96,62.62
+period,Evening (19-23),LightGBM,179996,113.79,1.32
+period,Evening (19-23),Random Forest,179996,120.12,1.98
+period,Evening (19-23),Decision Tree,179996,128.47,-1.38
+period,Evening (19-23),PCA + LR,179996,159.19,0.9
+period,Evening (19-23),Usual level x deviation,179996,136.86,-19.54
+period,Evening (19-23),Historical average,179996,247.48,-29.5
+day_type,Holiday,LightGBM,23636,138.27,8.34
+day_type,Holiday,Random Forest,23636,187.09,30.33
+day_type,Holiday,Decision Tree,23636,225.78,37.19
+day_type,Holiday,PCA + LR,23636,498.21,50.67
+day_type,Holiday,Usual level x deviation,23636,271.05,-36.24
+day_type,Holiday,Historical average,23636,940.19,721.16
+day_type,Weekday,LightGBM,594129,123.58,1.23
+day_type,Weekday,Random Forest,594129,125.15,2.21
+day_type,Weekday,Decision Tree,594129,136.83,0.98
+day_type,Weekday,PCA + LR,594129,176.43,4.78
+day_type,Weekday,Usual level x deviation,594129,156.35,10.74
+day_type,Weekday,Historical average,594129,244.72,-13.26
+day_type,Weekend,LightGBM,246049,107.0,0.88
+day_type,Weekend,Random Forest,246049,110.44,6.41
+day_type,Weekend,Decision Tree,246049,119.08,12.11
+day_type,Weekend,PCA + LR,246049,143.98,3.14
+day_type,Weekend,Usual level x deviation,246049,122.5,2.61
+day_type,Weekend,Historical average,246049,232.96,-27.24
+change,Stable (bottom 50%),LightGBM,432583,90.45,-9.1
+change,Stable (bottom 50%),Random Forest,432583,90.45,-8.2
+change,Stable (bottom 50%),Decision Tree,432583,99.61,-6.76
+change,Stable (bottom 50%),PCA + LR,432583,140.94,1.01
+change,Stable (bottom 50%),Usual level x deviation,432583,107.58,-12.59
+change,Stable (bottom 50%),Historical average,432583,224.48,7.58
+change,Moderate (50-90%),LightGBM,344865,126.92,7.4
+change,Moderate (50-90%),Random Forest,344865,131.91,10.05
+change,Moderate (50-90%),Decision Tree,344865,143.95,9.66
+change,Moderate (50-90%),PCA + LR,344865,176.08,26.16
+change,Moderate (50-90%),Usual level x deviation,344865,159.97,5.53
+change,Moderate (50-90%),Historical average,344865,278.21,8.03
+change,Sudden (top 10%),LightGBM,86366,232.96,29.26
+change,Sudden (top 10%),Random Forest,86366,246.96,42.7
+change,Sudden (top 10%),Decision Tree,86366,268.58,46.68
+change,Sudden (top 10%),PCA + LR,86366,351.23,-53.84
+change,Sudden (top 10%),Usual level x deviation,86366,321.13,112.37
+change,Sudden (top 10%),Historical average,86366,369.16,-41.48
