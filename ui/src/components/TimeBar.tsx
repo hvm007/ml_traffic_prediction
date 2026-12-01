@@ -51,7 +51,7 @@ export default function TimeBar({ d, h, setH, playing, setPlaying, speed, setSpe
         for (let k = day; k < day + 24; k++) if (!Number.isNaN(d.netActual[k])) { sum += d.netActual[k]; n++; }
         if (n) days.push({ day, mean: sum / n, weekend: [0, 6].includes(dt.getUTCDay()) });
       }
-      if (day >= h0 && dt.getUTCDay() === 1) ticks.push({ hh: day, label: String(dt.getUTCDate()), major: false });
+      if (day >= h0 && dt.getUTCDay() === 1 && w / ((h1 - h0) / 24) > 9) ticks.push({ hh: day, label: String(dt.getUTCDate()), major: false });   // Monday numbers only when there is room
       if (day >= h0 && dt.getUTCDate() === 1) ticks.push({ hh: day, label: fmtDay(day).split(" ").slice(1).join(" "), major: true });
     }
     // a Monday label that sits right next to a month label would overprint it
@@ -69,8 +69,24 @@ export default function TimeBar({ d, h, setH, playing, setPlaying, speed, setSpe
 
   const jumps = [
     { label: "Normal Monday", hh: dateToHour("2019-11-18") + 7 },
-    ...d.m.holidays.map((x) => ({ label: x.name, hh: x.hour + 16 })),
+    ...d.m.holidays.filter((x) => x.type === 1).map((x) => ({ label: x.name, hh: x.hour + 16 })),   // the four major holidays
   ];
+
+  // holiday names along the top, skipping any that would overprint the previous one
+  const holLabels = useMemo(() => {
+    const out: { date: string; name: string; px: number; end: boolean }[] = [];
+    let last = -1e9;
+    for (const hol_ of d.m.holidays) {
+      const px = x(hol_.hour) + 4, wd = hol_.name.length * 5.6;
+      const end = px + wd > w - 2;
+      const left = end ? px - 8 - wd : px;
+      if (left < last + 6) continue;
+      out.push({ date: hol_.date, name: hol_.name, px: end ? px - 8 : px, end });
+      last = end ? px - 8 : left + wd;
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [d, w]);
 
   return (
     <div className="timebar">
@@ -110,6 +126,7 @@ export default function TimeBar({ d, h, setH, playing, setPlaying, speed, setSpe
           {jumps.map((j) => (
             <button key={j.label} className="chip" onClick={() => setH(j.hh)}>{j.label}</button>
           ))}
+          <span className="chipnote">strip under the chart: forecast error per hour, brighter = worse</span>
         </div>
         {geom && (
           <svg viewBox={`0 0 ${w} ${H}`} width={w} height={H} style={{ marginLeft: 0 }}>
@@ -122,8 +139,10 @@ export default function TimeBar({ d, h, setH, playing, setPlaying, speed, setSpe
               <g key={x_.date}>
                 <rect x={x(x_.hour)} y={PAD.t} width={x(x_.hour + 24) - x(x_.hour)} height={geom.ih} fill="#ffb454" opacity="0.12" />
                 <line x1={x(x_.hour)} x2={x(x_.hour)} y1={PAD.t - 4} y2={PAD.t + geom.ih} stroke="#ffb454" strokeWidth="1" opacity="0.8" />
-                <text x={x(x_.hour) + 4} y={PAD.t - 5} fill="#ffb454" fontSize="10.5" opacity="0.9">{x_.name}</text>
               </g>
+            ))}
+            {holLabels.map((l) => (
+              <text key={l.date} x={l.px} y={PAD.t - 5} fill="#ffb454" fontSize="10.5" opacity="0.9" textAnchor={l.end ? "end" : "start"}>{l.name}</text>
             ))}
             {geom.ticks.map((t) => (
               <text key={t.hh + t.label} x={x(t.hh)} y={H - 3} fill={t.major ? "#a6b0bd" : "#566170"} fontSize="10" fontFamily="IBM Plex Mono" textAnchor={t.major ? "start" : "middle"}>
@@ -133,7 +152,6 @@ export default function TimeBar({ d, h, setH, playing, setPlaying, speed, setSpe
             {strip.map((v, k) => Number.isNaN(v) ? null : (
               <rect key={k} x={x(h0 + k)} y={PAD.t + geom.ih + 4} width={Math.max(0.8, x(h0 + k + 1) - x(h0 + k) + 0.4)} height={STRIP_H} fill={STRIP.color(v)} />
             ))}
-            <text x={x(dateToHour("2019-12-04"))} y={PAD.t - 5} fill="#7c8795" fontSize="10.5">▾ forecast error per hour, brighter = worse</text>
             <line x1={x(h)} x2={x(h)} y1={PAD.t - 2} y2={PAD.t + geom.ih + 4 + STRIP_H} stroke="#4cc9f0" strokeWidth="1.5" />
             <circle cx={x(h)} cy={Number.isNaN(d.netActual[h]) ? PAD.t : geom.y(d.netActual[h])} r="3.5" fill="#4cc9f0" />
           </svg>

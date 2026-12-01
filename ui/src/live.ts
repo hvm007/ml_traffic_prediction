@@ -50,3 +50,24 @@ export async function livePredict(body: LiveRequest, signal: AbortSignal): Promi
   if (!r.ok) throw new Error(j.error ?? `server error ${r.status}`);
   return j;
 }
+
+export interface ShapResult {
+  features: string[];
+  /** contribution of each feature to the prediction, veh/h (same order as `features`) */
+  values: number[];
+  /** the model's average prediction; bias + sum(values) = prediction */
+  bias: number;
+  prediction: number;
+}
+
+export async function liveShap(body: { sensor: number; hour: number }, signal: AbortSignal): Promise<ShapResult> {
+  const r = await fetch("/api/shap", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error ?? `server error ${r.status}`);
+  return j;
+}

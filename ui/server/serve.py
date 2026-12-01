@@ -4,12 +4,13 @@ Live prediction server for the UI.
 Run from the repo root (same environment as the experiments):
     .venv/bin/python ui/server/serve.py            # listens on http://127.0.0.1:8000
 
-For one (sensor, hour) it takes the model-ready feature row from preprocessed_outputs/features_*.parquet
+For one (sensor, hour) it takes the model-ready feature row from preprocessed_multiyear_outputs/features_*.parquet
 (the same rows the models were benchmarked on), optionally applies a "what if" to the latest reading, and
 calls the trained model's .predict() right now. Nothing here is cached or looked up: the number that
 comes back is the model's output for that request.
 
     GET  /api/health
+    POST /api/shap     {"sensor": 1123114, "hour": 1000}   TreeSHAP of the LightGBM prediction (why it predicts what it does)
     POST /api/predict  {"sensor": 1123114, "hour": 1000, "model": "lightgbm",
                         "what_if": {"lag_0": 3000, "is_holiday": 1}}      (what_if is optional)
 
@@ -30,12 +31,12 @@ import pandas as pd
 warnings.filterwarnings("ignore")
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "preprocessed_outputs"
+DATA = ROOT / "preprocessed_multiyear_outputs"
 HOST, PORT = "127.0.0.1", 8000
 
 cfg = json.load(open(DATA / "config.json"))
 FEATS, CATS = cfg["features"], cfg["cat_features"]
-T0 = pd.Timestamp("2019-10-25 00:00")  # same time axis as the UI: hour 0 = 25 Oct 2019 00:00
+T0 = pd.Timestamp("2019-01-01 00:00")  # same time axis as the UI: hour 0 = 1 Jan 2019 00:00 (the test year)
 
 MODELS = {  # key (as in the UI manifest) -> (file, needs categorical dtype)
     "lightgbm": ("model_lightgbm.joblib", True),
@@ -60,7 +61,9 @@ def get_model(key):
 
 # ---------------------------------------------------------------- feature rows (test period, modelling + holdout sensors)
 print("Loading feature rows ...", flush=True)
-cat_dtype = {c: pd.CategoricalDtype(sorted(pd.read_parquet(DATA / "features_train.parquet", columns=[c])[c].unique())) for c in CATS}
+_tr = pd.read_parquet(DATA / "features_train.parquet", columns=CATS)
+cat_dtype = {c: pd.CategoricalDtype(sorted(_tr[c].unique())) for c in CATS}
+del _tr
 test = pd.read_parquet(DATA / "features_test.parquet")
 hold = pd.read_parquet(DATA / "features_holdout_sensors.parquet")
 rows = pd.concat([test, hold[hold["split"] == "test"]], ignore_index=True)
@@ -77,10 +80,14 @@ LAG0_MAX = 20000.0
 def apply_what_if(row: pd.DataFrame, what_if: dict):
     """Change the latest reading and/or the holiday flag, and recompute every input that is derived from them.
 
-    lag_0 feeds diff_1, roll_mean_3, roll_std_3, roll_mean_24, roll_std_24, roll_max_24 and nbr_diff_0, so those are
-    updated too (the 24 h mean and std exactly, from their definitions). roll_max_24 is exact unless the old reading
-    was the 24 h maximum and the new one is lower; then the best bound from the last four readings is used and the
-    field is reported as approximate.
+    lag_0 feeds diff_1, roll_mean_3, roll_std_3, roll_mean_24, roll_std_24, roll_max_24, nbr_diff_0, anom_0 and
+    prof_x_anom, so those are updated too (the 24 h mean and std exactly, from their definitions; anom_0 and
+    prof_x_anom exactly, because the sensor's normal level is a column of the row). roll_max_24 is exact unless
+    the old reading was the 24 h maximum and the new one is lower; then the best bound from the last four readings
+    is used and the field is reported as approximate.
+
+    The holiday switch sets is_holiday together with holiday_type (1 = major holiday when switched on, 0 when off) and
+    clears holiday_adjacent, so the three holiday inputs stay consistent.
     """
     changed, approx = [], []
     r = row.iloc[0]
@@ -103,10 +110,16 @@ def apply_what_if(row: pd.DataFrame, what_if: dict):
             row["roll_max_24"] = max(new, l1, l2, l3)
             approx.append("roll_max_24")
         row["nbr_diff_0"] = float(r["nbr_0"]) - new
-        changed += ["lag_0", "diff_1", "roll_mean_3", "roll_std_3", "roll_mean_24", "roll_std_24", "roll_max_24", "nbr_diff_0"]
+        row["anom_0"] = new / max(float(r["prof_now"]), 1.0) - 1.0
+        row["prof_x_anom"] = float(r["prof_target"]) * (1.0 + float(row["anom_0"].iloc[0]))
+        changed += ["lag_0", "diff_1", "roll_mean_3", "roll_std_3", "roll_mean_24", "roll_std_24", "roll_max_24", "nbr_diff_0",
+                    "anom_0", "prof_x_anom"]
     if "is_holiday" in what_if:
-        row["is_holiday"] = int(what_if["is_holiday"])
-        changed.append("is_holiday")
+        on = int(what_if["is_holiday"])
+        row["is_holiday"] = on
+        row["holiday_type"] = 1 if on else 0
+        row["holiday_adjacent"] = 0
+        changed += ["is_holiday", "holiday_type", "holiday_adjacent"]
     return changed, approx
 
 
@@ -134,7 +147,7 @@ def handle_predict(body: dict):
     except (KeyError, TypeError, ValueError):
         return 400, {"error": "need integer 'sensor' and 'hour'"}
     if (s, h) not in rows.index:
-        return 404, {"error": f"no model-ready row for sensor {s} at hour {h} (predictions exist for {H_MIN}..{H_MAX}, i.e. Nov–Dec 2019)"}
+        return 404, {"error": f"no model-ready row for sensor {s} at hour {h} (predictions exist for {H_MIN}..{H_MAX}, i.e. the whole of 2019)"}
 
     what_if = body.get("what_if") or {}
     clean = {}
@@ -158,6 +171,27 @@ def handle_predict(body: dict):
         out["changed"], out["approximate"] = changed, approx
     out["inputs"] = {k: float(base_row[k].iloc[0]) for k in SHOW}
     return 200, out
+
+
+def handle_shap(body: dict):
+    """TreeSHAP (exact, from LightGBM itself) for the recorded inputs of one sensor-hour: one contribution per feature
+    in veh/h, plus the bias, so that bias + sum(contributions) equals the model's prediction."""
+    try:
+        s, h = int(body["sensor"]), int(body["hour"])
+    except (KeyError, TypeError, ValueError):
+        return 400, {"error": "need integer 'sensor' and 'hour'"}
+    if (s, h) not in rows.index:
+        return 404, {"error": f"no model-ready row for sensor {s} at hour {h}"}
+    row = rows.loc[[(s, h)]]
+    X = row[FEATS].copy()
+    for c in CATS:
+        X[c] = X[c].astype(cat_dtype[c])
+    model = get_model("lightgbm")
+    t = time.perf_counter()
+    with _lock:
+        c = np.asarray(model.predict(X, pred_contrib=True), dtype=float)[0]   # [n_features + 1], last = bias
+    return 200, {"features": FEATS, "values": [float(v) for v in c[:-1]], "bias": float(c[-1]),
+                 "prediction": float(c.sum()), "latency_ms": round((time.perf_counter() - t) * 1000, 2)}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -184,12 +218,13 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, {"error": "not found"})
 
     def do_POST(self):
-        if self.path.split("?")[0] != "/api/predict":
+        route = self.path.split("?")[0]
+        if route not in ("/api/predict", "/api/shap"):
             return self._send(404, {"error": "not found"})
         try:
             n = int(self.headers.get("Content-Length", 0))
             body = json.loads(self.rfile.read(n) or b"{}")
-            code, obj = handle_predict(body)
+            code, obj = (handle_predict if route == "/api/predict" else handle_shap)(body)
         except (ValueError, TypeError, json.JSONDecodeError) as e:
             code, obj = 400, {"error": f"bad request: {e}"}
         except Exception as e:  # keep the server alive; the UI shows the message

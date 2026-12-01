@@ -64,7 +64,7 @@ function NetworkPanel({ d, h, model, setModel, onSelect }: Props) {
       </div>
 
       <div className="sec">
-        <h3 className="cap">Accuracy · test period<span className="hint">MAE, veh/h</span></h3>
+        <h3 className="cap">Accuracy · test year 2019<span className="hint">MAE, veh/h</span></h3>
         <table className="tbl">
           <thead><tr className="cap"><th>Model</th><th /><th>Seen</th><th>Unseen</th></tr></thead>
           <tbody>
@@ -116,7 +116,7 @@ function Verdict({ d, s, h, model }: { d: Dataset; s: number; h: number; model: 
     <div className={`verdict ${wins ? "win" : "lose"}`}>
       <b>{labelOf(d, model)}</b> was {p >= a ? "over" : "under"} by <b>{fmtInt(err)}</b> veh/h{pct}.{" "}
       {best && (wins
-        ? <>It beat all three baselines; the closest, <i>{best.label.toLowerCase()}</i>, was off by {fmtInt(best.err)}.</>
+        ? <>It beat all {d.m.baselines.length} baselines; the closest, <i>{best.label.toLowerCase()}</i>, was off by {fmtInt(best.err)}.</>
         : <>A simple rule, <i>{best.label.toLowerCase()}</i>, was closer here (off by {fmtInt(best.err)}).</>)}
     </div>
   );
@@ -202,7 +202,7 @@ function SensorPanel({ d, h, setH, model, selected, onSelect, playing }: Props &
       </div>
 
       <div className="sec">
-        <h3 className="cap">This sensor, whole test period<span className="hint">MAE veh/h</span></h3>
+        <h3 className="cap">This sensor, whole of 2019<span className="hint">MAE veh/h</span></h3>
         <table className="tbl">
           <tbody>
             {[...d.m.models, ...d.m.baselines]

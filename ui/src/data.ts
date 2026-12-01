@@ -31,7 +31,7 @@ export interface Manifest {
   baselines: { key: string; label: string; resultName?: string }[];
   sensors: Sensor[];
   sensorMae: Record<string, (number | null)[]>;
-  holidays: { date: string; name: string; hour: number }[];
+  holidays: { date: string; name: string; hour: number; type: number }[];
   results: ResultRow[];
 }
 
@@ -47,7 +47,7 @@ export interface Dataset {
   netMax: number;
 }
 
-const T0_UTC = Date.UTC(2019, 9, 25, 0);
+const T0_UTC = Date.UTC(2019, 0, 1, 0); // hour 0 = 1 Jan 2019 00:00, the start of the test year
 
 async function bin(url: string): Promise<Int16Array> {
   const r = await fetch(url);
@@ -86,17 +86,6 @@ export async function loadDataset(): Promise<Dataset> {
   return { m, ns, nt, actual, typical, pred, netActual, netMax };
 }
 
-let shapCache: Int16Array | null = null;
-export async function loadShap(d: Dataset): Promise<Int16Array> {
-  if (!shapCache) {
-    const a = await bin("/data/shap_lightgbm.bin");
-    // the dev server answers a missing file with index.html, so check the size before trusting it
-    if (a.length !== d.ns * d.m.nTest * (d.m.features.length + 1)) throw new Error("shap file missing or wrong size");
-    shapCache = a;
-  }
-  return shapCache;
-}
-
 // ------------------------------------------------------------------ accessors
 export function valueAt(d: Dataset, arr: Int16Array, s: number, h: number): number | null {
   if (h < 0 || h >= d.nt) return null;
@@ -104,10 +93,11 @@ export function valueAt(d: Dataset, arr: Int16Array, s: number, h: number): numb
   return v === d.m.missing ? null : v;
 }
 
-/** Typical flow (median for this weekday and hour, Jan–Aug) at hour index h. */
+/** Typical flow (the sensor's median for this weekday and hour over the training years) at hour index h. */
 export function typicalAt(d: Dataset, s: number, h: number): number {
-  // 2019-10-25 is a Friday (Mon = 0), so hour-of-week of h = (4*24 + h) mod 168
-  return d.typical[s * 168 + ((96 + h) % 168)];
+  const t = hourToDate(h);
+  // hour of the week with Monday 00:00 = 0, the layout of typical.bin
+  return d.typical[s * 168 + ((t.getUTCDay() + 6) % 7) * 24 + t.getUTCHours()];
 }
 
 /** Ids of the sensors in display order of the data arrays. */

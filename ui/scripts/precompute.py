@@ -7,15 +7,12 @@ Run from the repo root:
 Writes to ui/public/data/:
     manifest.json      sensors, time axis, models, metrics, holidays, file layout
     actual.bin         Int16  [sensor][hour]   real flow (-32768 = missing)
-    typical.bin        Int16  [sensor][168]    weekday x hour median, Jan-Aug (the historical-average baseline)
-    pred_<name>.bin    Int16  [sensor][hour]   1-hour-ahead predictions raw model output, can be slightly negative (-32768 = none, i.e. before 1 Nov)
-    shap_lightgbm.bin  Int16  [sensor][test hour][32]  TreeSHAP contributions (last column = bias)
-                       written only by `--shap-only` (slow, optional)
+    typical.bin        Int16  [sensor][168]    weekday x hour median over the training period (the historical-average baseline)
+    pred_<name>.bin    Int16  [sensor][hour]   1-hour-ahead predictions, raw model output (can be slightly negative)
 
-Time axis: hourly, hour h = 2019-10-25 00:00 + h hours. A value at hour h is the flow in the
-hour *starting* at that time (same convention as `target_time` in the feature tables).
+Time axis: hourly, hour h = 2019-01-01 00:00 + h hours (the whole test year, 8,760 hours). A value at hour h is the
+flow in the hour *starting* at that time (same convention as `target_time` in the feature tables).
 Predictions are stored at the hour they predict (target_time), i.e. the model ran one hour earlier.
-Only the test period (Nov-Dec) carries predictions; October is there for look-back context.
 """
 import json
 import sys
@@ -29,7 +26,7 @@ import pandas as pd
 warnings.filterwarnings("ignore")
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "preprocessed_outputs"
+DATA = ROOT / "preprocessed_multiyear_outputs"
 OUT = ROOT / "ui" / "public" / "data"
 OUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(DATA))
@@ -38,11 +35,11 @@ from evaluation import evaluate  # noqa: E402
 cfg = json.load(open(DATA / "config.json"))
 FEATS, CATS = cfg["features"], cfg["cat_features"]
 
-T0 = pd.Timestamp("2019-10-25 00:00")
+T0 = pd.Timestamp("2019-01-01 00:00")
 T_END = pd.Timestamp("2019-12-31 23:00")
 HOURS = pd.date_range(T0, T_END, freq="h")
 NT = len(HOURS)
-TEST_START = pd.Timestamp("2019-11-01 00:00")
+TEST_START = T0                      # the whole of 2019 is the test period
 TEST_HOURS = pd.date_range(TEST_START, T_END, freq="h")
 NTEST = len(TEST_HOURS)
 TEST_OFF = int((TEST_START - T0) / pd.Timedelta("1h"))
@@ -51,7 +48,7 @@ TEST_OFF = int((TEST_START - T0) / pd.Timedelta("1h"))
 test = pd.read_parquet(DATA / "features_test.parquet")
 hold = pd.read_parquet(DATA / "features_holdout_sensors.parquet")
 hold_test = hold[hold["split"] == "test"]
-train = pd.read_parquet(DATA / "features_train.parquet")
+train = pd.read_parquet(DATA / "features_train.parquet", columns=CATS)   # only for the category lists
 
 model_sensors = [int(s) for s in cfg["model_sensors"]]
 holdout_sensors = [int(s) for s in cfg["holdout_sensors"]]
@@ -76,27 +73,6 @@ def features(df, categorical):
         for c in CATS:
             X[c] = X[c].astype(cat_dtype[c])
     return X
-
-
-# ---------------------------------------------------------------- SHAP-only mode (slow: ~30-60 min, ~2700 trees)
-# `precompute.py --shap-only` writes shap_lightgbm.bin and exits. The UI works without it (the
-# "Why this prediction" panel just says the explanation is unavailable).
-if "--shap-only" in sys.argv:
-    import time
-    t_start = time.time()
-    lgbm = joblib.load(DATA / "model_lightgbm.joblib")
-    X = features(rows, True)
-    shap = np.zeros((NS, NTEST, len(FEATS) + 1), dtype=np.int16)
-    S, T = rows["s"].to_numpy(), rows["t"].to_numpy() - TEST_OFF
-    CH = 10000
-    for i in range(0, len(rows), CH):
-        c = lgbm.predict(X.iloc[i:i + CH], pred_contrib=True)  # [n][32], last column = bias
-        shap[S[i:i + CH], T[i:i + CH]] = np.clip(np.rint(c), -32000, 32000).astype(np.int16)
-        print(f"  shap {min(i + CH, len(rows))}/{len(rows)}  ({(time.time() - t_start) / 60:.1f} min)", flush=True)
-    (OUT / "shap_lightgbm.bin").write_bytes(shap.tobytes())
-    print("wrote shap_lightgbm.bin")
-    sys.exit(0)
-
 
 # ---------------------------------------------------------------- sensor metadata
 meta = (rows.sort_values("target_time").groupby("sensor")
@@ -123,8 +99,8 @@ def to_i16(a):
     return out
 
 
-# typical flow: weekday x hour median over Jan-Aug (training period only)
-tr = flow.loc["2019-01-01":"2019-08-31"]
+# typical flow: weekday x hour median over the training period only (Jan 2017 - Jun 2018); the historical-average baseline
+tr = flow.loc[cfg["train_start"]:cfg["train_end"]]
 typical = np.zeros((NS, 168))
 for k, s in enumerate(sensors):
     col = tr[s]
@@ -144,7 +120,8 @@ MODELS = {  # key -> (file, label, categorical input?)
 HP = json.load(open(DATA / "model_hparams.json"))
 LABEL_IN_RESULTS = {k: HP["names"][k] for k in MODELS}
 BASELINE_IN_RESULTS = {"persistence": "persistence (y=lag_0)", "last_week": "same hour last week",
-                       "hist_avg": "historical avg (train weekday-hour median)"}
+                       "hist_avg": "historical avg (train weekday-hour median)",
+                       "normal_dev": "normal level x current deviation"}
 
 series = {}  # name -> float array [NS][NT]
 y = rows["target"].to_numpy(float)
@@ -180,6 +157,7 @@ series["persistence"] = scatter(rows["lag_0"].to_numpy(float))
 series["last_week"] = scatter(rows["lag_week"].to_numpy(float))
 hist = typical[rows["s"].to_numpy(), (rows["dow"].to_numpy() * 24 + rows["hour"].to_numpy())]
 series["hist_avg"] = scatter(hist)
+series["normal_dev"] = scatter(rows["prof_x_anom"].to_numpy(float))
 for key, label in BASELINE_IN_RESULTS.items():
     p = series[key][rows["s"].to_numpy(), rows["t"].to_numpy()]
     m_mask = ~rows["is_holdout"].to_numpy()
@@ -194,7 +172,7 @@ if not check_ok:
 
 # ---------------------------------------------------------------- per-sensor metrics (test period)
 sensor_metrics = {}
-for key in list(MODELS) + ["persistence", "last_week", "hist_avg"]:
+for key in list(MODELS) + list(BASELINE_IN_RESULTS):
     a = series[key]
     mae = []
     for k in range(NS):
@@ -203,10 +181,14 @@ for key in list(MODELS) + ["persistence", "last_week", "hist_avg"]:
     sensor_metrics[key] = mae
 
 # ---------------------------------------------------------------- holidays (from the is_holiday column)
-NAMES = {"2019-11-11": "Veterans Day", "2019-11-28": "Thanksgiving", "2019-12-25": "Christmas"}
-hol_days = sorted(set(pd.to_datetime(rows.loc[rows["is_holiday"] == 1, "target_time"]).dt.strftime("%Y-%m-%d")))
-holidays = [{"date": d, "name": NAMES.get(d, "Holiday"),
-             "hour": int((pd.Timestamp(d) - T0) / pd.Timedelta("1h"))} for d in hol_days]
+NAMES = {"2019-01-01": "New Year's Day", "2019-01-21": "MLK Day", "2019-02-18": "Presidents' Day", "2019-05-27": "Memorial Day",
+         "2019-07-04": "Independence Day", "2019-09-02": "Labor Day", "2019-10-14": "Columbus Day", "2019-11-11": "Veterans Day",
+         "2019-11-28": "Thanksgiving", "2019-12-25": "Christmas"}
+hrows = rows[rows["is_holiday"] == 1].assign(day=pd.to_datetime(rows["target_time"]).dt.strftime("%Y-%m-%d"))
+hol_type = hrows.groupby("day")["holiday_type"].agg(lambda x: int(x.mode().iloc[0]))   # 1 major, 2 long-weekend Monday, 3 minor
+assert set(hol_type.index) == set(NAMES), f"holidays in the data differ from the name list: {sorted(set(hol_type.index) ^ set(NAMES))}"
+holidays = [{"date": d, "name": NAMES[d], "type": int(hol_type[d]),
+             "hour": int((pd.Timestamp(d) - T0) / pd.Timedelta("1h"))} for d in sorted(hol_type.index)]
 
 # ---------------------------------------------------------------- write
 (OUT / "actual.bin").write_bytes(to_i16(actual).tobytes())
@@ -226,7 +208,8 @@ manifest = {
     "models": [{"key": k, "label": v[1], "resultName": LABEL_IN_RESULTS[k]} for k, v in MODELS.items()],
     "baselines": [{"key": "persistence", "label": "Persistence (next = now)", "resultName": BASELINE_IN_RESULTS["persistence"]},
                   {"key": "last_week", "label": "Same hour last week", "resultName": BASELINE_IN_RESULTS["last_week"]},
-                  {"key": "hist_avg", "label": "Historical average", "resultName": BASELINE_IN_RESULTS["hist_avg"]}],
+                  {"key": "hist_avg", "label": "Historical average", "resultName": BASELINE_IN_RESULTS["hist_avg"]},
+                  {"key": "normal_dev", "label": "Usual level x current deviation", "resultName": BASELINE_IN_RESULTS["normal_dev"]}],
     "sensors": [{"id": s, "lat": round(float(meta.loc[s, "lat"]), 6), "lng": round(float(meta.loc[s, "lng"]), 6),
                  "fwy": str(meta.loc[s, "fwy"]), "dir": str(meta.loc[s, "dir"]),
                  "lanes": int(meta.loc[s, "lanes"]), "holdout": bool(meta.loc[s, "holdout"])} for s in sensors],

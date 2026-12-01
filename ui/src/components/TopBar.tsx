@@ -57,7 +57,7 @@ export default function TopBar({ d, view, setView, metric, setMetric, model, set
         </select>
       </div>
       <div className="sp" />
-      <div className="stat">Test period <b className="num">1 Nov – 31 Dec 2019</b> · {d.ns - nHold} sensors + {nHold} holdout</div>
+      <div className="stat">Test year <b className="num">2019</b> (trained on 2017 – mid-2018) · {d.ns - nHold} sensors + {nHold} holdout</div>
     </header>
   );
 }

@@ -77,7 +77,8 @@ export default function LivePanel({ d, s, h, model, playing }: Props) {
   const pred = fresh ? Math.max(0, fresh.prediction) : null;
   const base = fresh ? Math.max(0, fresh.baseline) : null;
   const edited = act.lag0 != null || act.hol != null;
-  const holiday = act.hol ?? (fresh ? fresh.inputs.is_holiday === 1 : false);
+  const recordedHol = fresh ? fresh.inputs.is_holiday === 1 : false;
+  const holiday = act.hol ?? recordedHol;
   const identical = fresh && !edited && stored != null && Math.abs(base! - stored) < 1;
   const set = (lag0: number | null, hol: boolean | null) => setWi({ key, lag0, hol });
 
@@ -125,7 +126,7 @@ export default function LivePanel({ d, s, h, model, playing }: Props) {
               <div className="slide-ends"><span>0</span><span>{fmtInt(maxLag)}</span></div>
             </div>
             <label className="wi-check">
-              <input type="checkbox" checked={holiday} disabled={!fresh} onChange={(e) => set(act.lag0, e.target.checked)} />
+              <input type="checkbox" checked={holiday} disabled={!fresh} onChange={(e) => set(act.lag0, e.target.checked === recordedHol ? null : e.target.checked)} />
               The predicted hour is a public holiday
             </label>
             <div className="note">
