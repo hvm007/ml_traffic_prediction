@@ -1,0 +1,25 @@
+set,variant,MAE,RMSE,MAPE_%(y>100),delta_MAE,delta_ci_low,delta_ci_high,n_features,best_iter,train_time_s
+test,Full (all 43 features),119.26,210.67,5.02,0.0,0.0,0.0,43,1314,
+test,Without recent_lags (-5),119.71,211.7,5.04,0.45,0.31,0.6,38,1496,84.7
+test,Without seasonal_lags (-2),122.08,214.31,5.15,2.82,2.41,3.19,41,1218,73.2
+test,Without profile (-6),124.68,218.22,5.23,5.42,4.74,6.17,37,3740,164.3
+test,Without rolling (-5),119.99,212.54,5.04,0.73,0.57,0.88,38,1361,218.2
+test,Without calendar (-10),122.55,215.43,5.13,3.29,2.88,3.68,33,1450,80.1
+test,Without holiday (-3),120.21,212.14,5.09,0.95,0.53,1.4,40,1352,82.0
+test,Without spatial (-5),119.56,211.75,5.04,0.3,0.06,0.56,38,1606,81.5
+test,Without static (-5),120.06,212.57,5.05,0.8,0.63,0.97,38,1337,75.8
+test,Without quality (-2),119.24,210.75,5.03,-0.02,-0.15,0.11,41,1330,94.7
+test,PCA (43 comps) -> LightGBM,132.24,224.79,6.04,12.98,12.3,13.74,43,3611,162.5
+test_holdout_sensors,Full (all 43 features),124.6,206.33,4.97,0.0,0.0,0.0,43,1314,
+test_holdout_sensors,Without recent_lags (-5),125.05,207.11,5.02,0.46,0.15,0.74,38,1496,84.7
+test_holdout_sensors,Without seasonal_lags (-2),129.01,211.88,5.21,4.41,3.89,4.94,41,1218,73.2
+test_holdout_sensors,Without profile (-6),150.48,245.73,5.83,25.88,24.34,27.57,37,3740,164.3
+test_holdout_sensors,Without rolling (-5),124.43,206.64,4.98,-0.17,-0.48,0.14,38,1361,218.2
+test_holdout_sensors,Without calendar (-10),129.03,211.64,5.14,4.43,3.89,4.92,33,1450,80.1
+test_holdout_sensors,Without holiday (-3),126.27,208.57,5.07,1.67,1.17,2.25,40,1352,82.0
+test_holdout_sensors,Without spatial (-5),126.1,209.24,5.06,1.5,1.14,1.89,38,1606,81.5
+test_holdout_sensors,Without static (-5),124.37,206.43,4.96,-0.23,-0.55,0.11,38,1337,75.8
+test_holdout_sensors,Without quality (-2),125.47,207.31,5.01,0.87,0.59,1.15,41,1330,94.7
+test_holdout_sensors,PCA (43 comps) -> LightGBM,149.3,235.29,6.49,24.7,23.68,25.77,43,3611,162.5
+test,"Compact: without recent_lags, rolling, static (28 feats)",121.66,216.4,5.11,2.4,2.07,2.77,28,1110,41.1
+test_holdout_sensors,"Compact: without recent_lags, rolling, static (28 feats)",125.18,208.69,4.99,0.58,0.13,1.04,28,1110,41.1

@@ -1,0 +1,394 @@
+% Traffic flow prediction on San Diego freeways -- ML project report, PID 4 (Traffic Prediction), team TrafficIN
+% Build:  cd report && pdflatex report.tex && pdflatex report.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{titlesec}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\urlstyle{same}
+\setlist{nosep,leftmargin=1.4em,topsep=3pt,itemsep=1pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\captionsetup[sub]{font=footnotesize}
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\renewcommand{\arraystretch}{1.08}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\pagestyle{plain}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\repo}{https://github.com/hvm007/ml_traffic_prediction}
+
+\begin{document}
+
+% ------------------------------------------------------------------ title
+\begin{center}
+{\LARGE\bfseries Predicting Next-Hour Traffic Flow on San Diego Freeways\par}
+\vspace{5pt}
+{\large Machine Learning Project Report \quad\textbar\quad PID 4: Traffic Prediction\par}
+\vspace{3pt}
+{\large Team \textbf{TrafficIN}\par}
+\vspace{6pt}
+\begin{tabular}{lll}
+Het Chavadia (BT2024052) & Harshvardhan Mishra (BT2024251) & Rudra Patel (BT2024178)\\
+Abhigjna Goru (IMT2024081) & Tanisha Deepak Balani (BT2024267) & \\
+\end{tabular}
+\vspace{4pt}
+
+Repository: \url{\repo} \qquad November 2026
+\end{center}
+
+\begin{abstract}
+\noindent We predict the traffic flow (vehicles per hour) that each freeway sensor in San Diego will record in the next hour, using only information available at prediction time. The data are three years (2017--2019) of loop-detector counts from the Caltrans Performance Measurement System (PeMS), District 11. After cleaning detector faults and building 43 past-only features, we train one model for 100 sensors on January 2017 -- June 2018, tune it on July--December 2018 and score it once on all of 2019, so that every season and holiday has been seen in training before it is tested; 20 further sensors stay completely unseen. The three boosting models (HistGradientBoosting, LightGBM, XGBoost) are practically tied on test with a mean absolute error of about 119 veh/h (MAPE 5\%), 20\% below the strongest baseline (the sensor's usual level scaled by the current deviation) and 54\% below the historical average, and the shipped Random Forest beats that baseline at every one of the 100 test sensors and 20 unseen sensors. Six additional analyses (ablation, patterns, efficiency, robustness, error analysis and interpretability) show that the sensor's usual level for the weekday and hour carries most of the signal (decisive at unseen sensors), that PCA does not help, that the models are sensitive to faulty latest readings, and that the remaining error is concentrated in sudden changes, rush-hour peaks and holidays. A map-based interface replays and explains the predictions and runs the trained model live.
+\end{abstract}
+
+% ------------------------------------------------------------------ 1
+\section{Task, data and approach}
+For every sensor we predict the number of vehicles in the next hour. A row at hour $T$ covers the readings from $T$ to $T{+}55$ min and predicts the hour starting at \code{target_time} $=T+1$\,h, so every input is complete when the prediction is made. One global model is trained on 100 sensors. Another 20 sensors are never used for training, tuning or as neighbours; they measure how well the model transfers to new locations.
+
+\emph{Data.} The original source is the Caltrans Performance Measurement System (PeMS) \cite{pems}, District 11 (San Diego), which we use through the San Diego extracts of the LargeST benchmark \cite{largest} on Kaggle (\code{liuxu77/largest}). They contain 716 freeway loop detectors on 13 freeways (26 freeway-directions, 2--8 lanes) with one vehicle count every 5 minutes for 2017, 2018 and 2019 (105,120 timestamps per year, none missing or duplicated), each sensor's location, freeway, direction and lanes, and a road-network matrix linking neighbouring sensors. Weather and incident data are not included. The raw files are too large for the repository; the processed tables are in it.
+
+\emph{Evaluation.} Models are compared with the mean absolute error (MAE) and root mean squared error (RMSE), both in veh/h, and the mean absolute percentage error (MAPE), computed only where the true flow exceeds 100 veh/h because small night-time values would inflate it. One shared function computes all metrics. As required by the brief, we benchmark PCA (with linear regression), a Decision Tree, a Random Forest \cite{rf} and three boosting variants (LightGBM \cite{lgbm}, XGBoost \cite{xgb}, HistGradientBoosting) against four baselines: persistence (next hour equals this hour), the same hour last week, the historical median for that weekday and hour, and the \emph{usual level scaled by the current deviation} (the sensor's usual flow for the target weekday and hour, multiplied by how far the latest hour is from its usual level), which turns out to be a strong rule. Figure~\ref{fig:pipeline} summarises the pipeline.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, align=center, font=\footnotesize, text width=24.8mm, minimum height=19mm, inner sep=2pt},
+  arr/.style={-{Stealth[length=2mm]}, semithick}]
+\node[box] (a) {\textbf{Raw data}\\PeMS, 716 sensors\\5-min counts\\2017--2019};
+\node[box, right=2.6mm of a] (b) {\textbf{Cleaning}\\faults masked\\hourly flow\\past-only gap filling};
+\node[box, right=2.6mm of b] (c) {\textbf{Features}\\43 past-only\\lags, usual level,\\calendar, spatial};
+\node[box, right=2.6mm of c] (d) {\textbf{Split}\\train 2017--Jun 2018\\val Jul--Dec 2018\\test 2019};
+\node[box, right=2.6mm of d] (e) {\textbf{Models}\\six models and\\four baselines,\\tuned on validation};
+\node[box, right=2.6mm of e] (f) {\textbf{Evaluation}\\test scored once\\analyses A--F\\user interface};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\u) -- (\v);
+\end{tikzpicture}
+\caption{Pipeline. Every step after cleaning uses only information available at prediction time.}
+\label{fig:pipeline}
+\end{figure}
+
+% ------------------------------------------------------------------ 2
+\section{Exploratory data analysis}
+The exploratory analysis only describes the data; nothing was fitted on the validation or test years.
+
+\emph{Quality.} There are no missing or duplicate timestamps; the only readings empty for every sensor are the daylight-saving hour each spring. Over all 716 sensors 2.7\%, 1.4\% and 2.2\% of the readings are missing in 2017, 2018 and 2019, but a typical sensor misses only 0.01--0.02\%: the gaps come from a few detectors that are offline for long periods, so 657 sensors have at most 5\% missing in every year and sensor selection must look at all training years (seven sensors that are fine in 2019 were mostly offline in 2017). No count is negative and the maximum is 999 every year (a limit of the source format).
+
+\emph{Patterns.} Weekdays peak at 07:00 (4,551 veh/h) and 15:00 (5,028); weekends have one midday peak at 13:00 and 84\% of weekday volume; the quietest hour is 02:00. The weekday profiles of different years correlate at 0.9997 or more, each month's level differs by at most about 3\% between years and there is no growth trend, so the years can be combined (Figure~\ref{fig:eda}). Weekday volume is lowest in December and January and highest in June--July. Correlation with the value one hour earlier is 0.93, falls to 0.57 at three hours and rises to 0.90 at 24 hours and 0.97 at one week, which motivates the lags of the same hour yesterday and last week.
+
+\emph{Sensors.} Mean flow per sensor ranges from 164 to 5,780 veh/h (median 3,084), and the two carriageways of a freeway carry opposite commutes: most westbound (90 of 125) and northbound (128 of 227) sensors peak in the morning, most eastbound (78 of 106) and southbound (121 of 199) in the afternoon. A global model therefore needs location, direction and the sensor's own usual level. For a typical sensor the weekday average changes by less than 1\% from year to year; seven sensors change by more than 25\%, which points to detector or lane changes.
+
+\emph{Holidays.} Each holiday lowers traffic by about the same amount every year (Christmas by 38--43\%, Independence Day by about 32\%, Memorial Day and Labor Day by about 25\%, the minor holidays by 1--9\%). Thanksgiving 2019 ($-42\%$) was deeper than in 2017 and 2018 ($-31\%$, $-32\%$), so the test year's biggest holiday is still harder than those seen in training.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.50\textwidth}\includegraphics[width=\linewidth]{figures/eda3y_2_profiles_by_year.png}\end{subfigure}\hfill
+  \begin{subfigure}[b]{0.46\textwidth}\includegraphics[width=\linewidth]{figures/eda3y_5_sensor_map.png}\end{subfigure}\\[3pt]
+  \includegraphics[width=0.97\textwidth]{figures/eda3y_3_daily_volume.png}
+  \caption{Top left: average hourly flow on weekdays and weekends in each year. Top right: usable sensors coloured by their 2019 mean flow. Bottom: daily volume per sensor, 2017--2019, with the training, validation and test periods; red dots mark federal holidays.}
+  \label{fig:eda}
+\end{figure}
+
+% ------------------------------------------------------------------ 3
+\section{Preprocessing and feature engineering}
+\emph{Cleaning.} On the 5-minute data, a reading is set to missing if it is negative, exceeds 3,000 veh/h per lane (250 per 5 minutes and lane), belongs to a stuck detector (the same non-zero value for at least 12 readings) or a dead detector (zero for at least 12 readings), or falls on a partial-outage day (daily volume below 30\% of the sensor's usual for that weekday, adjusted for the network's level so that real holidays are kept). Together 348,093 readings (0.15\%) were flagged, stuck-detector readings occur at 87 sensors and dead-detector readings at 175. Hourly flow is 12 times the mean of the valid 5-minute counts, kept only if at least 9 of the 12 are valid. Over-capacity readings come from only seven sensors that are flagged for much of the period, which points to a wrong lane count rather than real traffic (Figure~\ref{fig:quality}); the largest values are smoothly distributed up to the 999 limit, so no cap was applied.
+
+\emph{Sensor selection and gap filling.} Using the training period only, 671 of the 716 sensors were eligible (at most 5\% missing, and flow per lane at least 25\% of same-direction neighbours); 41 were excluded for missing data and four for under-counting. The 100 modelling sensors are allocated to the freeway-directions in proportion to the eligible sensors; the 20 holdout sensors are drawn from the rest, excluding any sensor within 100 m of a modelling sensor on the same freeway. Gaps in the inputs are filled from the past only (forward fill up to 3 hours, then the median of the same weekday and hour in earlier weeks). Targets are never filled.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.50\textwidth}\includegraphics[width=\linewidth]{figures/03_fault_examples.png}\caption{A sensor whose counts exceed its lanes' capacity (excluded) and a stuck detector (flat line, masked).}\end{subfigure}\hfill
+  \begin{subfigure}[t]{0.47\textwidth}\includegraphics[width=\linewidth]{figures/eda3y_1_missing_over_time.png}\caption{Missing readings over time: a few detectors are offline for long periods.}\end{subfigure}
+  \caption{Data quality: detector faults and missing data.}
+  \label{fig:quality}
+\end{figure}
+
+\emph{Features.} Each row has 43 features, all computed from the past (Table~\ref{tab:features}). The most useful addition is the sensor's usual level for the weekday and hour (the median of the same slot in all earlier weeks) and the current deviation from it: a validation-only check (default boosting model) shows that without these six profile features validation MAE rises from 121.2 to 145.9 ($+24.7$; $+31.4$ on holidays and the days around them). The month is a feature because training now covers every month (January to June twice) and every month of validation and test also occurs in training.
+
+\begin{table}[H]
+\centering\small
+\caption{The 43 input features.}
+\label{tab:features}
+\begin{tabularx}{\textwidth}{@{}p{26mm}L@{}}
+\toprule
+Group & Features\\
+\midrule
+Recent lags (5) & \code{lag_0} (latest hour), \code{lag_1}, \code{lag_2}, \code{lag_3}, \code{diff_1} (latest change)\\
+Seasonal lags (2) & \code{lag_day}, \code{lag_week}: flow 24\,h and 168\,h before the predicted hour\\
+Usual level (6) & \code{prof_now}, \code{prof_target}: the sensor's median flow for this weekday and hour in earlier weeks; \code{anom_0}, \code{anom_1}, \code{anom_week}: latest, previous and last-week flow relative to it; \code{prof_x_anom} (usual level $\times$ current deviation)\\
+Rolling (5) & mean and standard deviation over 3\,h; mean, standard deviation and maximum over 24\,h (windows end at the latest hour)\\
+Calendar (10) & hour, weekday, month, weekend flag, and sine and cosine of hour, weekday and month\\
+Holiday (3) & federal holiday flag, its type (major, long-weekend Monday, minor) and the days around Thanksgiving, Christmas and New Year\\
+Spatial (5) & road-weighted mean flow of about 18 neighbours now and an hour earlier, their difference to the sensor, their deviation from their own usual level, \code{has_road_nbrs}\\
+Static and quality (7) & lanes, latitude, longitude, freeway and direction (categorical); flags for imputed inputs\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------------------------ 4
+\section{Leakage prevention and split design}
+\emph{Split.} The split is chronological by target time, so no hour appears in two sets (Figure~\ref{fig:split}, Table~\ref{tab:split}); validation follows training and test follows validation. In addition, the 20 holdout sensors give a sensor-level test of generalisation to new locations. Every holiday type of the test year occurs in training (14 federal holidays in training, 6 in validation, 10 in test).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=4.65mm,y=6mm,font=\footnotesize]
+  \fill[black!50] (0.2,1) rectangle (18,1.9);  \node[white] at (9.1,1.45) {Training: 8 Jan 2017 -- 30 Jun 2018 (100 sensors)};
+  \fill[black!28] (18,1) rectangle (24,1.9);   \node at (21,1.45) {Validation};
+  \fill[black!72] (24,1) rectangle (36,1.9);   \node[white] at (30,1.45) {Test: all of 2019};
+  \fill[black!15] (24,0) rectangle (36,0.75);  \node[anchor=east] at (23.8,0.38) {20 unseen sensors, scored on 2019};
+  \foreach \m/\l in {0/2017,12/2018,24/2019}
+     \node[black!60] at (\m+6,-0.45) {\l};
+  \draw[black!40] (0,-0.1) -- (36,-0.1);
+  \foreach \x in {12,24} \draw[black!40] (\x,-0.1) -- (\x,-0.3);
+\end{tikzpicture}
+\caption{Chronological split with a sensor-level holdout. Each season and holiday of 2019 occurs in training.}
+\label{fig:split}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Data sets.}
+\label{tab:split}
+\begin{tabularx}{\textwidth}{@{}p{30mm}p{42mm}rL@{}}
+\toprule
+Set & Target period & Rows & Used for\\
+\midrule
+Training & 8 Jan 2017 -- 30 Jun 2018 & 1,293,042 & fitting\\
+Validation & 1 Jul -- 31 Dec 2018 & 441,454 & hyperparameters, early stopping\\
+Test & 1 Jan -- 31 Dec 2019 & 863,814 & final scores for the 100 sensors\\
+Holdout sensors & same test year & 171,137 & 20 unseen sensors\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Leakage checks.} Every feature was rebuilt independently from the hourly flow tables and matched on all rows of all four tables (a rebuild restricted to ten test sensors differs by at most $9\times10^{-6}$ of a feature's standard deviation). The target is always the real, never-imputed flow at \code{target_time}; \code{lag_day} and \code{lag_week} are the flows 24 and 168 hours before the predicted hour, which are still in the past; the usual-level features use only earlier weeks (including the current week would match only 42--81\% of rows). A perturbation test changes the data after a cut-off hour and finds all 43 features before it bit-for-bit identical, for three cut-offs in 2017, 2018 and 2019. Sensor selection, cleaning thresholds and the historical-average baseline use the training period only; hyperparameters are chosen on validation only; the test year and holdout sensors are scored once. Holdout sensors are never used as neighbours, so their data enter no training input. Cleaning is applied retrospectively (the stuck-run and outage-day rules look at later readings), which makes the inputs cleaner than in real time; rebuilding all inputs with a causal, real-time cleaning mask changes 6.9\% of the rows but the validation MAE only from 121.23 to 121.37.
+
+% ------------------------------------------------------------------ 5
+\section{Model configurations and tuning}
+All models use the same 43 features, target and splits. Every setting was chosen on validation MAE only; all trials are listed in \code{model_tuning_log.csv}. The boosting models use a learning rate of 0.1 and stop early on validation MAE (cap 5,000 rounds, never reached).
+
+\begin{table}[H]
+\centering\small
+\caption{Search space and selected configuration of each model.}
+\label{tab:tuning}
+\begin{tabularx}{\textwidth}{@{}p{30mm}p{44mm}Lrr@{}}
+\toprule
+Model & Grid searched & Selected & Val MAE & File\\
+\midrule
+PCA + linear reg. & 5--25 components; 95\%, 99\% variance & 43 components (99\%) & 178.6 & 0.03 MB\\
+Decision Tree & depth \{8,12,16,20\} $\times$ leaf \{5,20,50\} & depth 12, leaf 20 & 132.7 & 0.4 MB\\
+Random Forest & depth \{12,16,20,none\} $\times$ leaf \{5,20\}; 60 trees & depth none, leaf 20 (best under 95 MB; leaf 5 is 1.8 better but 315 MB) & 120.5 & 84 MB\\
+HistGradientBoosting & leaves \{31,63,127\} & 127 leaves, 1,576 iterations & 114.8 & 23 MB\\
+LightGBM & leaves \{63,127,255\} & 255 leaves, 1,314 trees & 114.4 & 27 MB\\
+XGBoost & depth \{8,10,12\} & depth 8, 1,715 trees & 114.5 & 28 MB\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+PCA hurts: validation MAE falls as more components are kept (5 components: 267.4; 43 components: 178.6), and plain linear regression on all features is better still (139.5), because PCA keeps the directions of largest input variance rather than the ones that predict the target. The Random Forest depends mostly on depth and has converged by about 50 trees. All nine boosting configurations lie between 114.4 and 115.4, so their capacity setting barely matters.
+
+% ------------------------------------------------------------------ 6
+\section{Evaluation results}
+Figure~\ref{fig:results} and Table~\ref{tab:results} give the scores of all models and baselines.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/results_overview.png}
+  \caption{Test MAE of every model and baseline with 95\% day-level bootstrap intervals (where computed), together with validation and unseen-sensor MAE.}
+  \label{fig:results}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Results. MAE and RMSE in veh/h. Test: 100 modelling sensors, all of 2019. Unseen: 20 holdout sensors, same year. An unshipped 315 MB forest scores 121.8 on test.}
+\label{tab:results}
+\begin{tabularx}{\textwidth}{@{}Lrrrrr@{}}
+\toprule
+Model / baseline & Val MAE & Test MAE & Test RMSE & Test MAPE (\%) & Unseen MAE\\
+\midrule
+HistGradientBoosting & 114.8 & \textbf{119.2} & \textbf{210.4} & 5.1 & \textbf{123.9}\\
+LightGBM & \textbf{114.4} & 119.3 & 210.7 & \textbf{5.0} & 124.6\\
+XGBoost & 114.5 & 119.5 & 212.2 & \textbf{5.0} & 126.3\\
+Random Forest (shipped, 84 MB) & 120.5 & 122.7 & 217.2 & 5.2 & 124.8\\
+Decision Tree & 132.7 & 134.2 & 237.3 & 5.7 & 136.3\\
+Linear regression, no PCA (reference) & 139.5 & 138.9 & 238.8 & 6.4 & 139.8\\
+PCA + linear regression & 178.6 & 176.0 & 297.4 & 9.2 & 178.6\\
+\midrule
+Baseline: usual level $\times$ current deviation & 150.5 & 149.8 & 267.4 & 6.3 & 150.6\\
+Baseline: historical average & 249.9 & 260.4 & 491.1 & 11.4 & 267.0\\
+Baseline: same hour last week & 250.2 & 247.8 & 513.8 & 10.8 & 252.1\\
+Baseline: persistence & 488.1 & 489.4 & 723.3 & 23.6 & 508.8\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The three boosting models are best and practically tied on test. A paired day-level bootstrap against HistGradientBoosting gives $+0.1$ MAE for LightGBM (95\% CI $-0.04$ to $+0.25$) and $+0.35$ for XGBoost ($+0.19$ to $+0.49$, detectable but only 0.3\%), and three LightGBM seeds give 119.26, 119.60 and 119.60. On unseen sensors XGBoost is somewhat worse ($+2.35$, CI $+2.0$ to $+2.7$) and the shipped Random Forest ties with the boosters ($+0.84$, CI $-0.27$ to $+2.08$).
+
+The strongest baseline, the usual level scaled by the current deviation, is hard to beat by much, and it is the right yardstick. Boosting reduces its test MAE from 149.8 to 119.2 ($-30.7$, CI $-33.5$ to $-28.3$, a 20\% reduction); against the historical average (260.4) the reduction is 54\%. Every tree model is significantly better than this baseline: the shipped Random Forest beats it at all 100 test sensors and all 20 unseen sensors, LightGBM at 99 of 100 and 19 of 20 (the median sensor gains 30 veh/h), the Decision Tree at 98 of 100. PCA with linear regression is 26 veh/h \emph{worse} than the baseline (CI $+21$ to $+32$) and beats it at only 3 sensors, and plain linear regression without PCA is 37 veh/h better than with PCA, so PCA only loses information here. The Random Forest is $+3.5$ behind boosting (CI $+2.5$ to $+4.6$) and a single Decision Tree $+15$.
+
+Test is only slightly harder than validation (119.2 against 114.8) and validation also chose the number of boosting trees, so it is slightly optimistic. Absolute-MAE intervals are wide because some days are much harder than others, so models are compared through paired differences on the same days.
+
+% ------------------------------------------------------------------ 7
+\section{Additional analyses}
+All six activities of the brief were carried out on the saved models and the frozen 2017--2019 data (notebook \code{preprocessed_multiyear_outputs/analysis_and_visualization/03_analyses.ipynb}): A feature analysis and ablation, B pattern visualization, C efficiency, D robustness, E error analysis and F interpretability. Differences between models or feature sets come with day-level bootstrap intervals (whole days resampled).
+
+\subsection{A: Feature analysis and ablation}
+Each feature group was removed in turn and LightGBM was retrained with the benchmark protocol (same settings, early stopping on validation) and scored on the test year and on the 20 unseen sensors. Two extra variants answer the question of PCA and feature selection: PCA components fed to LightGBM, and a compact model without the groups that matter least.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/full_A_ablation.png}
+  \caption{Change in MAE when a feature group is removed (LightGBM, bars with 95\% intervals; red = significantly worse). Left: 2019, 100 sensors; right: 20 unseen sensors.}
+  \label{fig:a}
+\end{figure}
+
+On the seen sensors every group can be partly replaced by the others, so the losses are small: the usual-level (profile) group costs $+5.4$ veh/h (interval 4.7 to 6.2), the calendar group $+3.3$ and the seasonal lags $+2.8$, while recent lags ($+0.5$), rolling statistics ($+0.7$), spatial features ($+0.3$) and the quality flags ($-0.02$, no change) matter little. At \emph{unseen} sensors the usual-level group is decisive: removing it raises the error from 124.6 to 150.5 ($+25.9$), because it is the only clue to a new sensor's normal level. Feeding PCA components to LightGBM costs $+13.0$ on test and $+24.7$ at unseen sensors, so PCA hurts a non-linear model as well as the linear one. A compact 28-feature model without recent lags, rolling and static features loses only $+2.4$ on test ($+0.6$ at unseen sensors), so the feature set could be simplified at little cost.
+
+\subsection{B: Traffic patterns and predictions}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/full_B_profiles.png}
+  \caption{Average hourly profile in 2019, actual and predicted, for weekdays, weekends and the ten holidays.}
+  \label{fig:b}
+\end{figure}
+The tree models reproduce the weekday double peak and the smooth weekend curve almost exactly (Figure~\ref{fig:b}). The holiday profile separates the models: boosting and forest follow the actual curve, whereas PCA with linear regression predicts a rush-hour peak that does not exist on a holiday and under-predicts the night. The same is seen around Thanksgiving 2019 (\code{figures/full_B_actual_vs_pred.png} in the repository): the models follow the normal days and the holiday dip closely.
+
+\subsection{C: Efficiency}
+\begin{table}[H]
+\centering\small
+\caption{Cost of each model: training time, scoring time, size (12-thread PC).}
+\label{tab:eff}
+\begin{tabularx}{\textwidth}{@{}Lrrrrr@{}}
+\toprule
+Model & Test MAE & Training (s) & One prediction (ms) & All 863,814 test rows (s) & File (MB)\\
+\midrule
+PCA + Linear Regression & 176.0 & 2.7 & 4.2 & 1.7 & 0.03\\
+Decision Tree & 134.2 & 28 & 0.5 & 0.4 & 0.4\\
+Random Forest (shipped) & 122.7 & 135 & 15.0 & 2.7 & 84\\
+HistGradientBoosting & 119.2 & 112 & 15.6 & 16.3 & 23\\
+LightGBM & 119.3 & 41 & 2.7 & 9.9 & 27\\
+XGBoost & 119.5 & 67 & 4.3 & 7.4 & 28\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Among the three equally accurate boosting models, LightGBM trains fastest (41 s) and answers a single request fastest (2.7 ms), which suits the interface. The validation-best Random Forest (leaf size 5) would be 315 MB for 0.9 veh/h lower MAE and was therefore not shipped; the 84 MB forest is the largest file in the repository. Every model is fast enough for live use.
+
+\subsection{D: Robustness and sensitivity}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/full_D_robustness.png}
+  \caption{Test MAE under noisy readings (left), a missing latest reading (middle) and less training history (right).}
+  \label{fig:d}
+\end{figure}
+Three stress tests were applied identically to all six models (Figure~\ref{fig:d}). \emph{Noise:} multiplicative noise on the readings that feed the lag, neighbour and rolling features raises every error; with 5\% noise LightGBM goes from 119.3 to 147.1 ($+23\%$), with 10\% to 208 and with 20\% to 348. This is the price of the dominant feature (usual level times current deviation) being built directly from the latest reading. Boosting stays the most robust; the Decision Tree degrades most (410 at 20\%) and falls behind PCA with linear regression (366). \emph{Missing latest reading} (replaced by the previous hour, flagged): LightGBM reaches 147.5, 188.4 and 258.1 when 10, 25 and 50\% of the rows are affected, still ahead of the Random Forest (154, 200, 277) and the Decision Tree (167, 215, 296). \emph{Training history:} using only the latest 25, 50, 75 and 100\% of the training months gives 128.9, 123.3, 120.4 and 119.3 on test (133.4, 127.9, 125.2, 124.6 at unseen sensors); the curve flattens but more history still helps, which supports using the extra years. A real deployment therefore needs sensor-health monitoring: the model is accurate on clean inputs but sensitive to faulty latest readings.
+
+\subsection{E: Error analysis}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/analysis_E_error_analysis.png}
+  \caption{Test MAE by time of day, by day type and by the size of the actual change in the next hour.}
+  \label{fig:e}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Test MAE (veh/h) by condition.}
+\label{tab:errors}
+\begin{tabularx}{\textwidth}{@{}Lrrrrr@{}}
+\toprule
+Condition & LightGBM & Random Forest & Decision Tree & PCA + LR & Usual level $\times$ dev.\\
+\midrule
+Night (00--05) / AM peak (06--09) & 55.9 / 141.5 & 57.1 / 142.6 & 67.3 / 159.1 & 115.3 / 220.6 & 87.5 / 186.8\\
+Midday (10--13) / PM peak (14--18) & 131.4 / 173.1 & 134.9 / 177.9 & 146.1 / 190.6 & 174.1 / 231.4 & 156.1 / 203.0\\
+Weekday / weekend & 123.6 / 107.0 & 125.1 / 110.4 & 136.8 / 119.1 & 176.4 / 144.0 & 156.4 / 122.5\\
+Holiday (10 days) & 138.3 & 187.1 & 225.8 & 498.2 & 271.0\\
+Stable hour / sudden change (top 10\%) & 90.5 / 233.0 & 90.5 / 247.0 & 99.6 / 268.6 & 140.9 / 351.2 & 107.6 / 321.1\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Errors are largest at the rush-hour peaks and smallest at night, following traffic volume (Figure~\ref{fig:e}, Table~\ref{tab:errors}). Sudden changes cause the largest errors: LightGBM's MAE of 233 on the 10\% hours with the biggest actual change is 2.6 times that of a stable hour, and the strongest baseline suffers more (321, over-predicting by 112 veh/h on average). Holidays separate the models most clearly. The historical average predicts a normal day and reaches 940 veh/h MAE on the ten holidays, whereas LightGBM stays at 138 with almost no bias ($+8$ veh/h) because the latest readings and the holiday flags show the unusual level; the Random Forest (187) and especially PCA with linear regression (498) are much worse, and the strongest baseline under-predicts holidays ($-36$ veh/h). Error grows with traffic volume (correlation 0.58 between a sensor's MAE and its mean flow); relative to its flow the worst sensor is 1123282 (I-905 East, 16.7\%). One modelling sensor (1119842) goes offline on 1 January 2019 and has only 24 test hours, so its MAE is not representative. The ranking LightGBM, Random Forest, Decision Tree, PCA with linear regression holds in every condition.
+
+\subsection{F: Interpretability}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/full_F_interpretability.png}
+  \caption{Left: mean absolute TreeSHAP value (LightGBM, XGBoost; 5,000 random test rows). Middle: increase of test MAE when a feature is shuffled (LightGBM, Random Forest). Right: SHAP value of \code{lag_0} and \code{lag_week} against their value.}
+  \label{fig:f}
+\end{figure}
+Three measures agree on the ranking of the features (Spearman correlation 0.79 to 0.96 between TreeSHAP, permutation importance and gain \cite{shap}). One feature dominates: \code{prof_x_anom}, the sensor's usual level for the target hour times the current deviation, with a mean absolute SHAP value of 1,574 veh/h, 98.5\% of LightGBM's gain and a permutation loss of $+1{,}518$ veh/h; the next are \code{prof_now} (86), \code{lag_0} (49), \code{lag_day} (47), \code{lag_week} (41) and \code{prof_target} (34). The SHAP value of \code{lag_0} rises with the value of the latest reading (correlation 0.94, right panel): the model starts from the usual flow and moves it up or down by the latest reading, and the lags, hour of day and neighbours refine this. One model-specific detail: the Random Forest relies on \code{prof_target} ($+164$) rather than \code{prof_now}, because a forest cannot form the product itself. The holiday and quality flags have a small average importance because few rows are affected, but they matter on those rows (analyses A and E). All findings are consistent: the usual level carries most of the signal, which is also why the strongest baseline is strong.
+
+% ------------------------------------------------------------------ 8
+\section{User interface}
+SD Flow (React, TypeScript and MapLibre; folder \code{ui/}) lets a user choose a sensor and a time and see the predicted traffic next to recent trends. The user can replay the test year (1 January to 31 December 2019) at 0.25 to 72 hours per second, or jump to a normal Monday or one of the four major holidays. The map shows the actual flow, a model's prediction or its error; all six models can be selected and are shown next to the four baselines and an accuracy table for seen and unseen sensors. For the selected sensor a three-day chart shows actual, predicted and usual flow, and an optional SHAP panel (generated by \code{precompute.py --shap-only}) shows which features pushed a LightGBM prediction up or down.
+
+A small local Python server loads the saved model files and runs the model live: for the selected sensor and hour it calls \code{model.predict()} on the recorded feature row and returns the result in milliseconds, identical to the stored value. A what-if control changes the latest hour's flow or the holiday flag, and every input derived from them (change, 3-hour and 24-hour mean and spread, neighbour difference, deviation from the usual level) is recomputed so that the model sees consistent inputs. The interface never re-implements a model: an offline script scores every saved model for all 120 sensors and refuses to write any data unless the results reproduce \code{model_results.csv}, so the interface always shows the numbers in this report. This is a backtest on recorded 2019 data: there is no real-time sensor feed, so the interface does not forecast future traffic.
+
+% ------------------------------------------------------------------ 9
+\section{Limitations and conclusions}
+\emph{Limitations.} The data contain no weather, incident or event information. Thanksgiving 2019 reduced traffic more than in the training years, and the days around holidays are only partly flagged, so holiday errors remain the largest. Cleaning uses whole-day rules, so the inputs are slightly cleaner than a real-time system would see (a causal mask changes validation MAE by only 0.14). The study covers three years, one city and a one-hour horizon. A few sensors go offline during 2019 (two modelling sensors and one holdout sensor have long gaps), so they contribute few test hours. Twenty holdout sensors give only a noisy estimate for new locations, and the neighbour features rely on the same road graph. Validation scores are slightly optimistic because validation chose the number of boosting trees.  Sensitivity to noisy or missing latest readings is high (analysis D), so a real deployment would need input monitoring.
+
+\emph{Conclusions.} Training on January 2017 -- June 2018 and testing on all of 2019 means every season and holiday was seen before it was tested. A single boosted model on 100 sensors and 43 past-only features predicts next-hour flow with a test MAE of about 119 veh/h (MAPE 5.0\%), 20\% below the strongest baseline and 54\% below the historical average, and it beats the strongest baseline at nearly every test and unseen sensor. HistGradientBoosting, LightGBM and XGBoost are tied on test; LightGBM is used in the interface (best validation score, fastest to train), while XGBoost transfers slightly less well to new locations. The Random Forest ($+3.5$) and the Decision Tree ($+15$) are behind, and PCA helps no model. The sensor's usual level for the weekday and hour and the deviation of the latest hour from it carry most of the signal; calendar and holiday information matters on holidays. The remaining error is concentrated in sudden changes, rush-hour peaks and holidays, and accuracy depends on clean latest readings (noise of 5\% raises the error by 23\%). Natural next steps are weather and incident data, longer horizons, the 2020--2021 data as a stress test and a live data feed.
+
+% ------------------------------------------------------------------ 10
+\section{Code and data availability}
+All code, processed data, trained models and results are in the GitHub repository \url{\repo}.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{50mm}L@{}}
+\toprule
+Item & Link\\
+\midrule
+Repository & \url{\repo}\\
+Setup, requirements and reproduction steps & \href{\repo/blob/main/README.md}{\nolinkurl{README.md}}, \href{\repo/blob/main/requirements.txt}{\nolinkurl{requirements.txt}}\\
+Cleaning, features, split and baselines & \href{\repo/blob/main/traffic_eda_preprocessing_multiyear.ipynb}{\nolinkurl{traffic_eda_preprocessing_multiyear.ipynb}}\\
+Exploratory analysis and checks & \href{\repo/blob/main/preprocessed_multiyear_outputs/01_eda.ipynb}{\nolinkurl{preprocessed_multiyear_outputs/01_eda.ipynb}}\\
+Model tuning and benchmarking & \href{\repo/blob/main/preprocessed_multiyear_outputs/02_models.ipynb}{\nolinkurl{preprocessed_multiyear_outputs/02_models.ipynb}}; results in \href{\repo/blob/main/preprocessed_multiyear_outputs/model_results.csv}{\nolinkurl{model_results.csv}}\\
+Analyses A--F & \href{\repo/blob/main/preprocessed_multiyear_outputs/analysis_and_visualization/03_analyses.ipynb}{\nolinkurl{analysis_and_visualization/03_analyses.ipynb}}; tables and figures in the same folder\\
+Error analysis and SHAP figures (quick version) & \href{\repo/blob/main/report/make_analysis_figures.py}{\nolinkurl{report/make_analysis_figures.py}}\\
+User interface & \href{\repo/tree/main/ui}{\nolinkurl{ui/}}, instructions in \href{\repo/blob/main/ui/README.md}{\nolinkurl{ui/README.md}}\\
+Dataset (Kaggle) & \url{https://www.kaggle.com/datasets/liuxu77/largest}\\
+LargeST paper and code & \url{https://arxiv.org/abs/2306.08259}, \url{https://github.com/liuxu77/LargeST}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+To reproduce the results, install Python 3.13 or newer with the pinned \code{requirements.txt} (the saved models need exactly these versions) and run \code{traffic_eda_preprocessing_multiyear.ipynb} (which needs the raw Kaggle data), then \code{01_eda.ipynb}, \code{02_models.ipynb} and \code{analysis_and_visualization/03_analyses.ipynb} (about 40 minutes). The interface runs with \code{cd ui && npm install && npm run dev}, and the optional live server with \code{python ui/server/serve.py}.
+
+\begin{thebibliography}{9}\small
+\bibitem{largest} X.~Liu et al. LargeST: A benchmark dataset for large-scale traffic forecasting. \emph{NeurIPS 2023, Datasets and Benchmarks Track}. \url{https://arxiv.org/abs/2306.08259}
+\bibitem{pems} California Department of Transportation. Performance Measurement System (PeMS). \url{https://dot.ca.gov/programs/traffic-operations/mpr/pems-source}
+\bibitem{lgbm} G.~Ke et al. LightGBM: A highly efficient gradient boosting decision tree. \emph{NeurIPS 2017}.
+\bibitem{xgb} T.~Chen and C.~Guestrin. XGBoost: A scalable tree boosting system. \emph{KDD 2016}.
+\bibitem{rf} L.~Breiman. Random forests. \emph{Machine Learning} 45, 2001.
+\bibitem{shap} S.~M.~Lundberg et al. From local explanations to global understanding with explainable AI for trees. \emph{Nature Machine Intelligence} 2, 2020.
+\end{thebibliography}
+
+\end{document}

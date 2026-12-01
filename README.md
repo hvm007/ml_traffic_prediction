@@ -2,7 +2,7 @@
 
 **PID 4: Traffic Prediction** · Team **TrafficIN**: Het Chavadia, Harshvardhan Mishra, Rudra Patel, Abhigjna Goru, Tanisha Deepak Balani
 
-Report: [`report/PID4_TrafficIN.pdf`](report/PID4_TrafficIN.pdf)
+Report: [`report/PID4_TrafficIN.pdf`](report/PID4_TrafficIN.pdf) (8 pages) · with all six analyses A–F: [`report/PID4_TrafficIN_full.pdf`](report/PID4_TrafficIN_full.pdf) (10 pages)
 
 Predict the **traffic flow in the next hour** (vehicles/hour) at freeway sensors in San Diego, using only
 information that is available at the time of the prediction: the sensor's own recent readings and its usual level for that
@@ -38,7 +38,7 @@ validation (Jul–Dec 2018) only. Full table, tuning log and confidence interval
   LightGBM is used in the interface (best validation score, fastest to train, native TreeSHAP).
 - Boosting cuts the error of the strongest baseline by **20%** (and of the historical average by 54%); the shipped Random Forest beats the strongest baseline at all 100 test sensors and all 20 unseen sensors, LightGBM at 99 of 100 and 19 of 20.
 - PCA + Linear Regression is worse than the strongest baseline, and plain linear regression without PCA is 37 veh/h better: PCA only loses information here.
-- Analyses A (feature ablation), E (error analysis) and F (interpretability): section 7 of the report; the figures are drawn by `report/make_analysis_figures.py`.
+- Analyses A–F (ablation, patterns, efficiency, robustness, error analysis, interpretability): `preprocessed_multiyear_outputs/analysis_and_visualization/03_analyses.ipynb` (about 40 min to run) and section 7 of the full report; `report/make_analysis_figures.py` is a quick version of E and F.
 
 ## Dataset
 

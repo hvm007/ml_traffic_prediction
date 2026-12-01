@@ -1,0 +1,78 @@
+group,bucket,model,n_rows,MAE,RMSE,MAPE_%(y>100),mean_error
+period,Night (00-05),PCA + LR,215724,115.27,219.19,17.46,-20.0
+period,Night (00-05),Decision Tree,215724,67.34,147.65,8.47,6.03
+period,Night (00-05),Random Forest,215724,57.13,118.88,7.46,1.39
+period,Night (00-05),HGB,215724,56.48,115.57,7.36,-4.13
+period,Night (00-05),LightGBM,215724,55.95,114.28,7.23,-4.05
+period,Night (00-05),XGBoost,215724,56.3,116.95,7.28,-4.57
+period,Night (00-05),Strongest baseline,215724,87.5,205.53,9.91,25.86
+period,AM peak (06-09),PCA + LR,144028,220.61,374.72,7.42,43.08
+period,AM peak (06-09),Decision Tree,144028,159.12,254.15,4.9,7.8
+period,AM peak (06-09),Random Forest,144028,142.56,228.28,4.36,7.82
+period,AM peak (06-09),HGB,144028,140.67,227.8,4.2,5.23
+period,AM peak (06-09),LightGBM,144028,141.48,229.5,4.2,4.1
+period,AM peak (06-09),XGBoost,144028,141.65,230.52,4.21,2.66
+period,AM peak (06-09),Strongest baseline,144028,186.8,295.61,5.67,14.32
+period,Midday (10-13),PCA + LR,144029,174.13,275.22,4.58,-1.31
+period,Midday (10-13),Decision Tree,144029,146.14,242.46,3.77,-7.96
+period,Midday (10-13),Random Forest,144029,134.94,225.88,3.48,-6.96
+period,Midday (10-13),HGB,144029,131.19,220.31,3.41,-2.54
+period,Midday (10-13),LightGBM,144029,131.4,220.57,3.41,-2.48
+period,Midday (10-13),XGBoost,144029,131.77,222.58,3.43,-3.17
+period,Midday (10-13),Strongest baseline,144029,156.08,263.19,4.0,-12.49
+period,PM peak (14-18),PCA + LR,180037,231.35,366.85,5.58,16.37
+period,PM peak (14-18),Decision Tree,180037,190.59,315.33,4.45,18.96
+period,PM peak (14-18),Random Forest,180037,177.94,295.06,4.15,15.71
+period,PM peak (14-18),HGB,180037,172.32,283.42,3.98,8.74
+period,PM peak (14-18),LightGBM,180037,173.1,284.46,3.99,8.59
+period,PM peak (14-18),XGBoost,180037,173.25,286.2,4.0,8.54
+period,PM peak (14-18),Strongest baseline,180037,202.98,340.14,4.65,21.35
+period,Evening (19-23),PCA + LR,179996,159.19,243.67,8.4,0.9
+period,Evening (19-23),Decision Tree,179996,128.47,214.16,5.99,-1.38
+period,Evening (19-23),Random Forest,179996,120.12,199.78,5.64,1.98
+period,Evening (19-23),HGB,179996,114.26,188.89,5.46,1.38
+period,Evening (19-23),LightGBM,179996,113.79,187.96,5.42,1.32
+period,Evening (19-23),XGBoost,179996,113.95,188.63,5.44,1.37
+period,Evening (19-23),Strongest baseline,179996,136.86,226.95,6.22,-19.54
+day_type,Holiday,PCA + LR,23636,498.21,733.96,36.79,50.67
+day_type,Holiday,Decision Tree,23636,225.78,354.52,13.82,37.19
+day_type,Holiday,Random Forest,23636,187.09,298.86,11.68,30.33
+day_type,Holiday,HGB,23636,137.64,224.5,8.04,9.86
+day_type,Holiday,LightGBM,23636,138.27,224.54,7.98,8.34
+day_type,Holiday,XGBoost,23636,138.75,228.13,8.05,7.18
+day_type,Holiday,Strongest baseline,23636,271.05,421.01,16.18,-36.24
+day_type,Weekday,PCA + LR,594129,176.43,288.94,8.46,4.78
+day_type,Weekday,Decision Tree,594129,136.83,242.89,5.41,0.98
+day_type,Weekday,Random Forest,594129,125.15,222.66,4.92,2.21
+day_type,Weekday,HGB,594129,123.47,218.82,4.91,1.36
+day_type,Weekday,LightGBM,594129,123.58,219.27,4.87,1.23
+day_type,Weekday,XGBoost,594129,123.81,220.82,4.89,0.64
+day_type,Weekday,Strongest baseline,594129,156.35,276.17,6.13,10.74
+day_type,Weekend,PCA + LR,246049,143.98,239.21,8.35,3.14
+day_type,Weekend,Decision Tree,246049,119.08,207.64,5.66,12.11
+day_type,Weekend,Random Forest,246049,110.44,193.29,5.21,6.41
+day_type,Weekend,HGB,246049,106.97,186.84,5.11,1.14
+day_type,Weekend,LightGBM,246049,107.0,186.75,5.08,0.88
+day_type,Weekend,XGBoost,246049,107.25,187.94,5.12,0.71
+day_type,Weekend,Strongest baseline,246049,122.5,223.33,5.84,2.61
+change,Stable (bottom 50%),PCA + LR,432583,140.94,241.77,10.98,1.01
+change,Stable (bottom 50%),Decision Tree,432583,99.61,164.79,5.75,-6.76
+change,Stable (bottom 50%),Random Forest,432583,90.45,146.82,5.18,-8.2
+change,Stable (bottom 50%),HGB,432583,90.4,147.55,5.14,-9.0
+change,Stable (bottom 50%),LightGBM,432583,90.45,147.86,5.06,-9.1
+change,Stable (bottom 50%),XGBoost,432583,90.85,150.07,5.1,-9.74
+change,Stable (bottom 50%),Strongest baseline,432583,107.58,182.32,6.27,-12.59
+change,Moderate (50-90%),PCA + LR,344865,176.08,284.0,7.15,26.16
+change,Moderate (50-90%),Decision Tree,344865,143.95,224.95,5.4,9.66
+change,Moderate (50-90%),Random Forest,344865,131.91,205.86,4.92,10.05
+change,Moderate (50-90%),HGB,344865,126.81,200.44,4.74,7.62
+change,Moderate (50-90%),LightGBM,344865,126.92,200.7,4.73,7.4
+change,Moderate (50-90%),XGBoost,344865,127.07,201.57,4.74,7.02
+change,Moderate (50-90%),Strongest baseline,344865,159.97,256.64,5.95,5.53
+change,Sudden (top 10%),PCA + LR,86366,351.23,519.57,8.67,-53.84
+change,Sudden (top 10%),Decision Tree,86366,268.58,474.32,6.79,46.68
+change,Sudden (top 10%),Random Forest,86366,246.96,441.33,6.31,42.7
+change,Sudden (top 10%),HGB,86366,232.62,416.16,5.92,29.96
+change,Sudden (top 10%),LightGBM,86366,232.96,416.61,5.92,29.26
+change,Sudden (top 10%),XGBoost,86366,232.82,418.64,5.91,29.15
+change,Sudden (top 10%),Strongest baseline,86366,321.13,534.59,8.02,112.37
